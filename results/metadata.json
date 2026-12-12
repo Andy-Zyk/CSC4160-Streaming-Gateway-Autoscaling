@@ -1,0 +1,61 @@
+{
+  "experiment_date": "2026-12-12",
+  "environment": {
+    "platform": "Docker Desktop on macOS, linux/arm64",
+    "cluster": "K3s v1.34.3+k3s1, one node, overlayfs",
+    "logical_cpus": 10,
+    "allocatable_memory_KiB": 8124452,
+    "python_image": "python:3.13-slim",
+    "aiohttp": "3.14.5",
+    "metrics_server_resolution_s": 15,
+    "hpa_sync_s": 2,
+    "prometheus": "v3.5.0",
+    "grafana": "12.3.1",
+    "k3s_binary_sha256": "fa37b06df7ae82b46de6679a8682b6ece2adf531709bed6299086716c1038147",
+    "k3s_arm64_airgap_sha256": "b6cb3c06f19859d3a5fba54b305097e89d2a86b5bce9e8360a46b9d2e67da565"
+  },
+  "formal": {
+    "source_commit": "b3688c5544a7ec79c1ff48a1ab8adcac54a9cb95",
+    "seeds": [
+      4161,
+      4162,
+      4163,
+      4164,
+      4165
+    ],
+    "pilot_seed_excluded": 4000,
+    "runner_image_index": "sha256:0d4f47a66ca20bf73305fa3e3ec3d6045b42c28d456cdf33fe9a13690fe5c8fe",
+    "service_source_sha256": "579c86c336d963a313333cbe9b0a808e2d0b3d8b97c1eabbb3c11346eaa951e2"
+  },
+  "replication": {
+    "source_commit": "21dc46db539cc5566a3349a4066fe47fed88f4bb",
+    "seeds": [
+      4211,
+      4212,
+      4213,
+      4214,
+      4215
+    ],
+    "image_index": "sha256:f85d880ccbbd8e80aec46b52a4ae61526acfc8ccc0c55c8174c27acc2c2d1c95"
+  },
+  "verification": {
+    "refactored_controller_commit": "44079e0dc08a6ba44cb532a4b73aca7be12ce4f4",
+    "image_index": "sha256:7be140af1dfb6ed0cad654f9af691e42fa946b134ea27b18e819bd6f6f8f0e18",
+    "service_check": {
+      "requests": 384,
+      "complete": 384,
+      "rps": 32,
+      "ready_trajectory": [
+        1,
+        4,
+        1
+      ]
+    }
+  },
+  "limitations": [
+    "All lanes used separate Deployments with shared node resources. Main and follow-up suites partially overlapped. Additional verification workloads also ran on this node.",
+    "The published launcher uses the matching official K3s image. The measured node used a locally packaged K3s binary and its offline images.",
+    "Node and HPA samples started after the first trial and have a gap during a collector restart. Per-trial replica and timing samples are recorded independently.",
+    "Resource integrals use sampled counts and end after request drain. Between-trial reset time is excluded. No monetary savings are measured."
+  ]
+}

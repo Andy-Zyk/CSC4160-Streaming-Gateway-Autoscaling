@@ -1,0 +1,9 @@
+{
+  "accepted": 40,
+  "successful": 40,
+  "exiting_pod_success": 20,
+  "replicas_before": 2,
+  "replicas_after": 1,
+  "slowest_exiting_stream_s": 3.8401434179977514,
+  "scale_to_drained_s": 4.040317459999642
+}

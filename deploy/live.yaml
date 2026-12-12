@@ -14,6 +14,7 @@ spec:
       labels:
         app: controller
     spec:
+      terminationGracePeriodSeconds: 2
       serviceAccountName: runner
       containers:
         - name: controller
