@@ -23,3 +23,13 @@ def test_concurrency_baseline_and_downscale_stabilization():
     assert policy.decide(0, 1, 11, .36, .04, False)[0] == 4
     assert policy.decide(2, 4, 1, .04, .04, False)[0] == 4
     assert policy.decide(10, 4, 1, .04, .04, False)[0] == 1
+
+
+def test_adaptive_rapid_backlog_releases_hold_and_decode_uses_full_target():
+    from src.policy import AdaptivePolicy
+    policy = AdaptivePolicy()
+    assert policy.decide(0, 1, 10, .24, .04, False)[0] == 1
+    assert policy.decide(2, 1, 17, .24, .04, False)[0] == 1
+    assert policy.decide(2.5, 1, 25, .24, .04, False) == (4, 'surge')
+    assert policy.decide(4, 1, 10, .04, .18, False) == (4, 'decode')
+    assert policy.decide(5, 1, 20, .24, .04, False, throttled=True)[0] == 1

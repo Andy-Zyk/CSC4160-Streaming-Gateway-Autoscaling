@@ -1,12 +1,14 @@
 """Render the benchmark as a Kubernetes List for kubectl apply."""
 import json
 import sys
+import os
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.lab import LANES
 
-IMAGE = 'csc4160/gateway:lab'
+followup = os.getenv('FOLLOWUP') == '1'
+IMAGE = 'csc4160/gateway:followup' if followup else 'csc4160/gateway:lab'
 items = []
 
 
@@ -48,7 +50,7 @@ def app(role, lane):
     if gateway:
         container['lifecycle'] = {'preStop': {'sleep': {'seconds': 2}}}
     deployment(name, container, replicas=4 if gateway and lane == 'four' else 1)
-    service(name, 8080, 30002 if gateway and lane == 'guard' else None)
+    service(name, 8080, 30002 if gateway and lane == 'guard' and not followup else None)
 
 
 for lane in LANES:
@@ -67,13 +69,15 @@ add('RoleBinding', 'runner', rbac,
     roleRef=dict(apiGroup='rbac.authorization.k8s.io', kind='Role', name='runner'))
 deployment('runner', dict(name='runner', image=IMAGE, imagePullPolicy='IfNotPresent',
                           command=['sleep', 'infinity'],
+                          env=[dict(name='FOLLOWUP', value='1' if followup else '0')],
                           resources=dict(requests=dict(cpu='500m', memory='128Mi'))),
            account='runner')
 service('runner', 9091)
-add('HorizontalPodAutoscaler', 'gw-cpu', 'autoscaling/v2', spec=dict(
-    minReplicas=1, maxReplicas=4,
-    scaleTargetRef=dict(apiVersion='apps/v1', kind='Deployment', name='gw-cpu'),
-    metrics=[dict(type='Resource', resource=dict(name='cpu', target=dict(
-        type='Utilization', averageUtilization=60)))],
-    behavior=dict(scaleDown=dict(stabilizationWindowSeconds=8))))
+if not followup:
+    add('HorizontalPodAutoscaler', 'gw-cpu', 'autoscaling/v2', spec=dict(
+        minReplicas=1, maxReplicas=4,
+        scaleTargetRef=dict(apiVersion='apps/v1', kind='Deployment', name='gw-cpu'),
+        metrics=[dict(type='Resource', resource=dict(name='cpu', target=dict(
+            type='Utilization', averageUtilization=60)))],
+        behavior=dict(scaleDown=dict(stabilizationWindowSeconds=8))))
 print(json.dumps(dict(apiVersion='v1', kind='List', items=items)))

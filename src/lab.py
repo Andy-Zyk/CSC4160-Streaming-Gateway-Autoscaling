@@ -3,6 +3,7 @@ import argparse
 import asyncio
 import gzip
 import json
+import os
 import random
 import time
 from collections import Counter
@@ -12,9 +13,10 @@ from statistics import median
 from aiohttp import ClientError, ClientSession, ClientTimeout, TCPConnector, web
 
 from src.cluster import Cluster
-from src.policy import Policy
+from src.policy import AdaptivePolicy, Policy
 
 LANES = ('one', 'four', 'cpu', 'concurrency', 'guard', 'plus', 'sensitive')
+FOLLOWUP = ('guard', 'concurrency', 'adaptive')
 SCENARIOS = {
     'burst': [('healthy', 3, 7), ('healthy', 18, 32)],
     'limited': [('limited', 21, 11)],
@@ -22,6 +24,10 @@ SCENARIOS = {
     'decode': [('decode', 20, 13)],
     'cancel': [('decode', 8, 16)],
 }
+if os.getenv('FOLLOWUP') == '1':
+    LANES = FOLLOWUP
+    SCENARIOS = {key: SCENARIOS[key] for key in ('limited', 'mixed', 'decode')}
+    SCENARIOS['persistent'] = [('limited', 8, 11), ('limited', 7, 25)]
 LIVE = {}
 
 
@@ -92,6 +98,8 @@ async def trial(cluster, lane, scenario, seed, output, barrier):
     pods = await wait_ready(cluster, lane, target)
     await profile(session, lane, SCENARIOS[scenario][0][0])
     policy = Policy(guard=lane != 'concurrency', threshold=.32 if lane == 'sensitive' else .16)
+    if lane == 'adaptive':
+        policy = AdaptivePolicy()
     samples, rows = [], []
     inflight = Counter()
     previous_cpu = {}
@@ -135,13 +143,15 @@ async def trial(cluster, lane, scenario, seed, output, barrier):
             target = desired
             if now >= next_tick and now < duration and len(observed) == len(pods) == desired:
                 next_tick = now + 1.9
-                if lane in ('guard', 'concurrency', 'sensitive'):
+                if lane in ('guard', 'concurrency', 'sensitive', 'adaptive'):
                     pressure = max(cpu, default=0) >= .35 or peak >= 100 * 1024
                     target, reason = policy.decide(
                         now, desired, outstanding, pressure=pressure,
                         throttled=any(m['throttled'] for m in values), **stages)
                 elif lane == 'plus' and now >= 4:
                     target, reason = 2, 'paired-step'
+                if lane == 'adaptive' and reason == 'hold':
+                    next_tick = now + .45
                 if target != desired:
                     await cluster.scale(lane, target)
             sample = dict(t=now, ready=len(pods), scheduled=scheduled, desired=desired,

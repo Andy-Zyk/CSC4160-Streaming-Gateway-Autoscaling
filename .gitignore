@@ -11,7 +11,9 @@ kubeconfig*
 results/*
 !results/formal/
 !results/node.jsonl
-!results/summary.json
+!results/formal.json
+!results/replication/
+!results/replication.json
 !results/overview.png
 !results/drain.json
 !results/metadata.json
