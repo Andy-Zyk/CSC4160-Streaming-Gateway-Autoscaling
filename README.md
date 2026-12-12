@@ -4,7 +4,19 @@ When a streaming request waits several seconds for its first reply, would one mo
 
 ![Five-run results and paired scale-out effects](results/overview.png)
 
-## Results
+## Queue placement study
+
+Review copies of the [five-page report](deliverables/124090902_Final_Report.pdf), [live demonstration](deliverables/124090902_Demo.mp4) and [captions](deliverables/124090902_Demo.srt) accompany the code. The video uses synthetic English narration, local K3s telemetry captured at normal speed (seed 4701), and a separate analysis of the recorded EC2 trials. Its live runs are excluded from the published study totals.
+
+The same 68-request admission limit applies to all fixed-budget lanes. Local routing sends each arrival directly to the least loaded Ready Pod, where the gateway waits for a slot. Shared FIFO reserves a free slot before forwarding the oldest waiting request. This is an experiment in the **runner**, with one queue per deployment. It does not change the normal Kubernetes Service into a distributed queue. Neither mode migrates active streams.
+
+- Open the [experiment notes](docs/queue-study.md) for the paired design, measurements and limitations. The [live panel](http://127.0.0.1:14163/) needs a running local study. The [offline explorer](results/explorer.html) remains available for the previous recovery validation.
+- Recompute all published Kubernetes summaries without a cloud account using `uv sync --locked`, `uv run --locked pytest -q` and `uv run --locked python -m experiments.verify`.
+- After starting the local lab as described below, run `./lab.sh study-up` and `./lab.sh console`. Open the local panel, select a workload, and start a run. "Pause view" only freezes the display. "Stop arrivals" lets accepted streams drain.
+- For independent measurements run `./lab.sh study D` (pilot), `./lab.sh study L1` and `./lab.sh study L2` separately. Analyze a printed run directory with `uv run --locked python -m experiments.fairness <directory>`. Use `--partial` for custom seed subsets. Runs use a dedicated queue-study namespace. Do not rebuild while a study is active.
+- The [AWS guide](deploy/aws/README.md) describes the optional two-node validation and its cleanup. Running the AWS commands creates billable resources. No AWS credentials are needed for local development.
+
+## Original results
 
 Across 175 main trials, the same scale-out action had very different effects. In a healthy burst, the second replica delivered **329.6 additional timely completions** on average (292–345). With limited upstream capacity, it added **3.2** (3–4). Each comparison used the same arrival schedule in both lanes.
 
@@ -24,6 +36,54 @@ Together the two suites recorded **93,320 offered requests** across 235 trials. 
 
 A separate scale-in check confirmed that all 40 accepted requests delivered complete streams, including the 20 on the retiring Pod. In a live Kubernetes Service check all 384 requests finished while the controller scaled from one to four replicas and returned to one after traffic subsided.
 
+## Distinguishing recovery from a surge
+
+The optional `confirmed` policy tests a narrower hypothesis. Can the gateway confirm that first content is fast again before it releases a hold? Each gateway retains its last three first-content delays, discarding samples older than one second. Measurements start at upstream dispatch and become available while streams are still open. When the four-second median is slow, early release requires at least three recent observations across the Ready gateways, all below 160 ms, and no recent HTTP 429. Missing scrapes block the decision. The policy keeps adaptive's 24-second probe timeout, pressure override and direct scale-out on slow output. It never reads the workload or simulator state.
+
+### Kubernetes validation on Windows
+
+Open the [offline trace explorer](results/explorer.html) locally. Switch between Recovery and Still limited, select a seed and scrub the timeline to see decisions alongside Ready counts. The charts show the entire run and the vertical cursor indicates the selected instant. Rebuild it with `uv run --locked python -m experiments.explorer`. The [30 raw trials](results/validation/) and [summary](results/validation.json) are independent of the original 235 trials.
+
+| Workload | Policy | Timely | First p95 | Rejected | Scheduled Pod-s |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Recovery | Guard | 62.13% | 3.36 s | 2.56% | 110.4 |
+| Recovery | Adaptive | 67.96% | 3.35 s | 2.26% | 108.8 |
+| Recovery | Confirmed | 67.98% | 3.36 s | 2.28% | 114.9 |
+| Still limited | Guard | 5.86% | 7.34 s | 24.18% | 22.5 |
+| Still limited | Adaptive | 7.00% | 12.98 s | 19.62% | 67.8 |
+| Still limited | Confirmed | 5.78% | 7.34 s | 24.18% | 22.5 |
+
+Across five seeds (4301–4305), confirmed gained one timely completion over adaptive in recovery. It requested four Pods 0.55–0.57 s after the scheduled recovery. All four became Ready another 1.49–2.54 s later. Under continuing limits, confirmed stayed at one Pod. It used 67% fewer scheduled Pod-seconds than adaptive and rejected 12 more arrivals per run. The lower p95 partly reflects which requests survived admission. These measurements used a single Linux x86-64 Docker Desktop node with 16 CPUs and about 15 GiB of RAM. The 15,780 arrivals produced 14,606 completions and 1,174 queue rejections.
+
+Recompute with `uv run --locked python -m experiments.evaluate --input results/validation --output results/validation.json`.
+
+### Loopback comparison
+
+![First-content observations and paired Windows trials](results/windows/comparison.png)
+
+In all five recovery trials, confirmed requested four gateways 0.44–0.46 s after the scheduled change. Its timely fraction (74.65%) was nearly identical to adaptive's (74.63%). Under continuing limits, adaptive requested four gateways in every trial and confirmed stayed at one. Mean per-run first-content p95 among successful requests fell from 11.04 s to 7.35 s, but rejections rose from 19.77% to 24.33% and the timely fraction fell from 6.54% to 5.70%. The admission budget grows by four active slots per enabled gateway. Keeping one gateway excluded 12 additional arrivals per trial. The latency change therefore includes a change in which requests completed.
+
+These are **separate Windows loopback measurements**. Each lane has a dedicated upstream and four prestarted gateway processes. The controller changes which processes accept new work. Existing streams continue. Enabled gateway-seconds measure routing eligibility only. These trials do not measure Kubernetes startup, resource savings or HPA behavior. The two scenario batches overlapped on one host. Each used five paired seeds (4301–4305) with the original open-loop schedules and complete-delivery check.
+
+### Run on Windows without Docker
+
+Use PowerShell with uv from the repository root. Each run requires a new output directory. The first command runs both scenarios and prints target changes as they happen. To keep the virtual environment outside a synced folder, set `$env:UV_PROJECT_ENVIRONMENT = "$env:LOCALAPPDATA\uv\envs\csc4160-gateway-57f9933"` first.
+
+```powershell
+uv run --locked python -m experiments.local --output results/demo-local
+uv run --locked python -m experiments.evaluate --input results/demo-local
+```
+
+To recompute the figure directly from the saved trials, run `uv run --locked python -m experiments.compare`. To collect another five-seed comparison, use the following commands.
+
+```powershell
+uv run --locked python -m experiments.local --output results/recheck/mixed --scenarios mixed --seeds 4301 4302 4303 4304 4305
+uv run --locked python -m experiments.local --output results/recheck/persistent --scenarios persistent --seeds 4301 4302 4303 4304 4305
+uv run --locked python -m experiments.compare --dir results/recheck
+```
+
+After rebuilding the Kubernetes lab with `./lab.sh up`, use `./lab.sh replicate --lanes guard adaptive confirmed --scenarios mixed persistent --seeds 4301 4302 4303 4304 4305` for the corresponding cluster experiment. Supply its printed directory as `--input` to `experiments.evaluate` with the same lanes, scenarios and seeds. The default replication run still selects the original three policies.
+
 ## Run the system locally
 
 Use Docker with Linux containers, Bash, Python 3.13 and [uv](https://docs.astral.sh/uv/). The measured node used the official K3s binary and offline images packaged locally. The launcher uses the matching upstream K3s image. The reference host provided Docker with 10 logical CPUs and about 8 GiB of RAM. The launcher creates a privileged K3s container named `csc4160-lab` and a dedicated Docker volume. It invokes the node's own kubectl. All three published ports bind to localhost. The lab uses synthetic data and needs no model credentials or GPU.
@@ -35,6 +95,8 @@ uv run --locked pytest -q
 ./lab.sh status
 curl -N 'http://127.0.0.1:14162/stream?rid=example'
 ```
+
+On Windows, Docker Desktop must be running in Linux container mode. In PowerShell, use `& 'C:/Program Files/Git/bin/bash.exe' ./lab.sh up` and substitute `status`, `demo`, `replicate`, `drain` or `stop` for the last argument. The launcher calls the standalone kubectl and ctr executables in the official K3s image and disables Git Bash path rewriting.
 
 Open [Grafana](http://127.0.0.1:14160/d/streaming/streaming-gateway-experiments) for the provisioned viewer dashboard or [Prometheus](http://127.0.0.1:14161) for raw series. The live controller watches the guarded Deployment between runs. The public stream endpoint uses a Kubernetes Service. The benchmark routes directly to Ready Pods using least outstanding requests so that new connections can use new capacity immediately.
 
@@ -61,7 +123,7 @@ FOLLOWUP=1 uv run --locked python -m experiments.evaluate
 uv run --locked python -m experiments.plot
 ```
 
-For new measurements use `./lab.sh run` for the original seven lanes, then `./lab.sh replicate` for the three-lane follow-up. Each command prints its output directory. For example, use the printed directory as `--input` and a new file as `--output` when running the analyzer. A short demonstration can use `./lab.sh run --seeds 5555 --scenarios burst`. The full analyzer expects all scenarios and policies for every selected seed. To sample HPA and node utilization in another terminal, run `uv run python experiments/observe.py --container csc4160-lab --output /tmp/node-samples.jsonl` and interrupt it after the run.
+For new measurements use `./lab.sh run` for the original seven lanes, then `./lab.sh replicate` for the three-lane follow-up. Each command prints its output directory. Use the printed directory as `--input` and a new file as `--output` when running the analyzer. A short demonstration can use `./lab.sh run --seeds 5555 --scenarios burst`. Pass the same filters to the analyzer for partial experiments. To sample HPA and node utilization in another terminal, run `uv run python experiments/observe.py --container csc4160-lab --output /tmp/node-samples.jsonl` and interrupt it after the run.
 
 For a lightweight HTTP check outside Kubernetes, use `uv run python -m experiments.benchmark --smoke`. It launches separate local processes and reserves a fresh `results/smoke` directory.
 
@@ -76,6 +138,7 @@ For a lightweight HTTP check outside Kubernetes, use `uv run python -m experimen
 | sensitive | Same guard with a 320 ms threshold |
 | plus | Start with one replica and request a second on the first control tick at or after four seconds |
 | adaptive | Follow-up policy with quicker checks during holds, a 24 s maximum hold and direct scale-out for slow output |
+| confirmed | Optional follow-up policy requiring recent fast first chunks to override a stale delay signal |
 
 Gateway Pods report the median local wait, upstream first-content delay and maximum chunk gap of recently completed requests over four seconds. The controller takes the median of populated Pod signals. A slow upstream or a recent HTTP 429 pauses scale-out for up to 12 s before probing one replica. A gap of at least 120 ms prompts a one-replica step. Local CPU pressure (0.35 cores per Pod) or a high process RSS watermark (100 MiB) overrides the guard. Scale-in uses eight seconds of stabilization. Terminating gateways have a two-second pre-stop interval and a 30-second Kubernetes termination grace period.
 

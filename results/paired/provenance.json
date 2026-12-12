@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-12",
+  "runtime_commit": "bb80bc4305454cceac40fec514dc67074905c022",
+  "image": "csc4160/gateway:study-e446e9f888573f13",
+  "image_id": "sha256:c42fe03d95049bf95284ac2adbb878dcaf62fb113431454a6943fa236bdd60ca",
+  "archive_sha256": "4a8f5a082fbe5f4b34ce73601445a727538308db5ea6cb552be0dd52c71987e6",
+  "platform": "linux/amd64",
+  "k3s": "v1.34.3+k3s1",
+  "per_pod_limit": 4,
+  "admission_fixed": 68,
+  "timeout_s": 20,
+  "local": {
+    "batches": [
+      "L1",
+      "L2"
+    ],
+    "host": "Windows Docker Desktop",
+    "nodes": 1,
+    "logical_cpus": 16,
+    "docker_memory_bytes": 16294735872,
+    "namespace": "queue-study",
+    "notes": "Concurrent lanes on a shared node. Seed 4512 had a slow scale-out. Preserved without filtering."
+  },
+  "aws": {
+    "batches": [
+      "A2",
+      "A1"
+    ],
+    "region": "us-east-1",
+    "availability_zone": "us-east-1a",
+    "instance_type": "t3.medium",
+    "nodes": 2,
+    "platform": "Amazon Linux 2023",
+    "placement": {
+      "study-control": [
+        "K3s server",
+        "runner",
+        "all simulated upstreams"
+      ],
+      "study-gateway": [
+        "all gateway deployments"
+      ]
+    },
+    "notes": "One snapshot before the trials plus required node selectors. Initial four-node launch was interrupted by lab automation and excluded. No provider IAM permissions or public inbound endpoints. Running resources were cleaned up; billing totals are not measured."
+  },
+  "checks": {
+    "old_lab_instances_stopped": 5,
+    "study_instances_remaining": 0,
+    "study_security_groups_remaining": 0,
+    "study_volumes_remaining": 0,
+    "temporary_buckets_remaining": 0
+  },
+  "excluded": [
+    "Pilot D",
+    "Interactive console",
+    "Video seed 4701",
+    "Standalone drain tests",
+    "Incomplete initial AWS deployment"
+  ]
+}

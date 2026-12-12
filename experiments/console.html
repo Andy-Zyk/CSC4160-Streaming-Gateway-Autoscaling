@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live queue study · CSC4160</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #182734;
+      background: #f6f7f8;
+      font:
+        1rem/1.5 "Segoe UI",
+        system-ui,
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    header,
+    main,
+    footer {
+      max-width: 1200px;
+      width: 94%;
+      margin: auto;
+      container-type: inline-size;
+    }
+    header,
+    .row,
+    .controls,
+    .key {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header {
+      padding: 18px 0;
+      border-bottom: 1px solid #ccd5dd;
+    }
+    header strong {
+      margin-right: auto;
+    }
+    header svg {
+      width: 34px;
+    }
+    a {
+      color: #274f7c;
+      text-underline-offset: 4px;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 1.3rem + 2vw, 2.7rem);
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+      margin: 26px 0 7px;
+    }
+    h2 {
+      font-size: 1.13rem;
+      margin: 0;
+    }
+    p {
+      margin: 3px 0;
+      color: #485d70;
+    }
+    button,
+    select {
+      padding: 10px 16px;
+      min-height: 44px;
+      border: 1px solid #bcc9d3;
+      border-radius: 6px;
+      background: white;
+      font: inherit;
+      font-weight: 600;
+      color: inherit;
+      cursor: pointer;
+    }
+    :focus-visible {
+      outline: 3px solid #527fbd;
+      outline-offset: 3px;
+    }
+    #start {
+      background: #244976;
+      color: white;
+      border-color: #244976;
+    }
+    button:disabled,
+    select:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    section,
+    article {
+      margin-top: 16px;
+      padding: 20px;
+      background: white;
+      border: 1px solid #dae1e7;
+      border-radius: 10px;
+      min-width: 0;
+    }
+    #state {
+      border-left: 3px solid #466a95;
+      padding-left: 11px;
+      margin-left: auto;
+      font-weight: 600;
+    }
+    small,
+    footer {
+      color: #546878;
+      font-size: 0.9rem;
+    }
+    #run {
+      margin: 12px 0 0;
+    }
+    #message {
+      color: #933c21;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .wrap {
+      overflow: auto;
+    }
+    table {
+      border-collapse: separate;
+      border-spacing: 0;
+      width: 100%;
+      white-space: nowrap;
+      text-align: right;
+    }
+    caption {
+      text-align: left;
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding-bottom: 12px;
+    }
+    th,
+    td {
+      padding: 10px 11px;
+      border-bottom: 1px solid #e4e9ee;
+    }
+    th:first-child {
+      position: sticky;
+      left: 0;
+      text-align: left;
+      background: white;
+    }
+    thead th {
+      font-size: 0.84rem;
+      color: #4c6074;
+    }
+    .key {
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+    .key span:before {
+      content: "";
+      display: inline-block;
+      width: 22px;
+      margin-right: 8px;
+      vertical-align: middle;
+      border-top: 3px solid #254e82;
+    }
+    .key span + span:before {
+      border-top: 3px dashed #98502d;
+    }
+    .chart {
+      display: block;
+      width: 100%;
+      margin: 7px 0;
+    }
+    #decisions {
+      max-height: 200px;
+      overflow: auto;
+      padding: 0;
+      list-style: none;
+      margin-bottom: 0;
+    }
+    li {
+      padding: 7px 0;
+      border-top: 1px solid #e4e9ee;
+    }
+    footer {
+      padding: 20px 0 40px;
+    }
+    @container (width < 830px) {
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      section,
+      article {
+        padding: 14px;
+      }
+      #state {
+        margin-left: 0;
+      }
+    }
+    @container (width < 530px) {
+      .controls {
+        gap: 8px;
+      }
+      label,
+      select {
+        width: 100%;
+      }
+      button {
+        padding: 9px;
+      }
+      header a {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+  <header>
+    <svg aria-hidden="true" viewBox="0 0 36 28">
+      <path d="M1 16H9L15 4L21 24L26 11H35" stroke="#2f5584" stroke-width="3" fill="none" /></svg
+    ><strong>Streaming gateway lab</strong><a href="/download" download>Export events</a
+    ><a href="http://127.0.0.1:14160/d/streaming/streaming-gateway-experiments"
+      >Grafana · main cluster</a
+    >
+  </header>
+  <main>
+    <h1>Who gets the next free slot?</h1>
+    <p>Local K3s · Four independent deployments · 68 requests per lane · Seed 4700</p>
+    <section>
+      <div class="controls">
+        <label for="preset">Workload</label>
+        <select id="preset">
+          <option value="limited">Still limited · 15 s</option>
+          <option value="recovery">Recovery · 44 s</option>
+          <option value="burst">Healthy burst · 21 s</option>
+        </select>
+        <button id="start" disabled>Start run</button><button id="stop" disabled>Stop arrivals</button
+        ><button id="pause">Pause view</button>
+        <span id="state" role="status">Connecting</span>
+      </div>
+      <p id="run"></p>
+      <small id="detail"></small>
+      <p id="message" role="alert"></p>
+    </section>
+    <section class="wrap" role="region" aria-label="Live policy comparison" tabindex="0">
+      <table>
+        <caption>
+          Requests and capacity
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Policy / queue</th>
+            <th scope="col">Target</th>
+            <th scope="col">Ready</th>
+            <th scope="col">Busy Pods</th>
+            <th scope="col">Waiting</th>
+            <th scope="col">Oldest</th>
+            <th scope="col">First¹</th>
+            <th scope="col">Timely</th>
+            <th scope="col">Rejected</th>
+          </tr>
+        </thead>
+        <tbody id="matrix"></tbody>
+      </table>
+      <small
+        >¹ Upstream median from recent completions. Timely requires all five chunks and first content
+        within 500 ms, including ingress wait. Capacity metrics show the last observation. The counts
+        finalize after drain.</small
+      >
+    </section>
+    <div class="grid">
+      <article>
+        <h2>Adaptive · oldest waiting request</h2>
+        <div class="key"><span>Pod queue</span><span>Shared FIFO</span></div>
+        <div id="age"></div>
+      </article>
+      <article>
+        <h2>Confirmed · oldest waiting request</h2>
+        <div class="key"><span>Pod queue</span><span>Shared FIFO</span></div>
+        <div id="confirm"></div>
+      </article>
+    </div>
+    <section>
+      <h2>Scaling decisions</h2>
+      <p>Only changes in target or reason appear here.</p>
+      <ol id="decisions"></ol>
+    </section>
+  </main>
+  <footer>
+    Live measurements from the queue-study namespace. The plots show the oldest request waiting for
+    dispatch or a gateway slot. The event export retains all observations for this run.
+  </footer>
+  <script>
+    const el = (id) => document.getElementById(id),
+      lanes = [
+        "adaptive-fixed-local",
+        "adaptive-fixed-fifo",
+        "confirmed-fixed-local",
+        "confirmed-fixed-fifo",
+      ];
+    const names = ["Adaptive / Pod", "Adaptive / FIFO", "Confirmed / Pod", "Confirmed / FIFO"];
+    const detail = {
+      limited: "11 to 25 requests/s. The provider keeps four slots.",
+      recovery: "12 to 33 to 4 requests/s. The limit lifts at 15 s.",
+      burst: "7 to 32 requests/s. The provider stays healthy.",
+    };
+    let events = [],
+      meta = { status: "Idle" },
+      connected = false,
+      paused = false;
+    function status() {
+      const active = ["Starting", "Running", "Draining"].includes(meta.status);
+      const stale = meta.status === "Running" && meta.last && Date.now() / 1000 - meta.last > 6;
+      const label = !connected ? "Disconnected" : stale ? "Stale data" : meta.status;
+      const state = label + (paused ? " · View paused" : "");
+      if (el("state").textContent !== state) el("state").textContent = state;
+      el("start").disabled = active || !connected;
+      el("preset").disabled = active;
+      el("stop").disabled = !connected || !active || meta.status === "Draining";
+      el("detail").textContent = detail[el("preset").value];
+    }
+    function plot(id, rows, max, duration) {
+      let svg =
+        '<svg role="img" class="chart" viewBox="0 0 500 168"><title>Oldest waiting time in seconds, local queue versus FIFO</title>';
+      const X = (v) => 42 + (438 * v) / duration,
+        Y = (v) => 135 - (v / max) * 115;
+      for (const v of [0, max / 2, max])
+        svg +=
+          '<path stroke="#d6dfe6" d="M42 ' +
+          Y(v) +
+          'H480"/><text fill="#526478" x="34" y="' +
+          (Y(v) + 5) +
+          '" text-anchor="end">' +
+          v +
+          "s</text>";
+      for (let i = 0; i <= 4; i++)
+        svg +=
+          '<text x="' +
+          X((duration * i) / 4) +
+          '" y="160" text-anchor="middle" fill="#526478">' +
+          ((duration * i) / 4).toFixed(0) +
+          "s</text>";
+      rows.forEach((r, i) => {
+        let d = r.map((p, j) => (j ? "L" : "M") + X(p.t) + " " + Y(p.oldest_s)).join(" ");
+        if (d)
+          svg +=
+            '<path fill="none" stroke="' +
+            (i ? "#98502d" : "#254e82") +
+            '" stroke-width="3" stroke-dasharray="' +
+            (i ? "7 4" : "none") +
+            '" d="' +
+            d +
+            '"/>';
+      });
+      el(id).innerHTML = svg + "</svg>";
+    }
+    function draw() {
+      status();
+      if (paused) return;
+      const series = lanes.map((l) => events.filter((e) => e.lane === l && !e.final));
+      const final = events.filter((e) => e.final);
+      const last = series.map((s) => s.at(-1));
+      const t = Math.max(0, ...events.map((e) => e.t));
+      el("run").textContent = meta.run
+        ? meta.run +
+          "  ·  " +
+          meta.preset +
+          "  ·  " +
+          t.toFixed(1) +
+          " s  ·  " +
+          events.length +
+          " observations"
+        : "Select a workload to run on the local cluster.";
+      el("matrix").replaceChildren();
+      for (let i = 0; i < 4; i++) {
+        const row = document.createElement("tr"),
+          s = last[i],
+          end = final.find((e) => e.lane === lanes[i]) || s;
+        const drained = end?.final;
+        const vals = s
+          ? [
+              s.target,
+              s.ready,
+              drained ? "–" : Object.values(s.pod_active).filter((v) => v > 0).length,
+              drained ? 0 : s.queued,
+              drained ? "–" : s.oldest_s.toFixed(2) + " s",
+              s.upstream ? Math.round(s.upstream * 1000) + " ms" : "–",
+              end.timely + " / " + end.offered,
+              end.rejected,
+            ]
+          : Array(8).fill("–");
+        [names[i], ...vals].forEach((val, j) => {
+          let cell = document.createElement(j ? "td" : "th");
+          if (!j) cell.scope = "row";
+          cell.textContent = val;
+          row.append(cell);
+        });
+        el("matrix").append(row);
+      }
+      const max = Math.max(2, Math.ceil(Math.max(0, ...series.flat().map((x) => x.oldest_s)) / 2) * 2);
+      const duration = Math.max(25, Math.ceil(t / 5) * 5);
+      plot("age", series.slice(0, 2), max, duration);
+      plot("confirm", series.slice(2), max, duration);
+      const seen = {},
+        changes = [];
+      for (const e of events) {
+        if (e.final || e.reason === "observe") continue;
+        const state = e.reason + " " + e.target;
+        if (seen[e.lane] !== state) {
+          seen[e.lane] = state;
+          changes.push(
+            e.t.toFixed(2) +
+              " s   ·   " +
+              names[lanes.indexOf(e.lane)] +
+              "   ·   " +
+              e.reason +
+              "   ·   " +
+              e.desired +
+              " → " +
+              e.target +
+              " Pods   ·   " +
+              e.queued +
+              " waiting",
+          );
+        }
+      }
+      el("decisions").replaceChildren(
+        ...changes.reverse().map((s) => {
+          const item = document.createElement("li");
+          item.textContent = s;
+          return item;
+        }),
+      );
+    }
+    const feed = new EventSource("/events");
+    feed.onopen = () => {
+      connected = true;
+      events = [];
+      status();
+    };
+    feed.onerror = () => {
+      connected = false;
+      status();
+    };
+    feed.onmessage = (e) => {
+      const next = JSON.parse(e.data);
+      if (meta.run !== next.run) {
+        events = [];
+        paused = false;
+        el("pause").textContent = "Pause view";
+        if (next.preset) el("preset").value = next.preset;
+      }
+      events.push(...next.events);
+      meta = next;
+      draw();
+    };
+    async function control(name) {
+      el("message").textContent = "";
+      el("start").disabled = true;
+      try {
+        const response = await fetch("/control/" + name, {
+          method: "POST",
+          headers: { "X-Study": "local" },
+        });
+        if (!response.ok)
+          throw new Error(
+            "Control request failed (" + response.status + "). Check the runner and retry.",
+          );
+      } catch (error) {
+        el("message").textContent = error.message;
+        status();
+      }
+    }
+    el("start").onclick = () => control(el("preset").value);
+    el("stop").onclick = () => control("stop");
+    el("pause").onclick = () => {
+      paused = !paused;
+      el("pause").textContent = paused ? "Resume view" : "Pause view";
+      draw();
+    };
+    el("preset").onchange = status;
+    setInterval(status, 1000);
+    draw();
+  </script>
+</html>

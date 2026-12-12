@@ -35,6 +35,14 @@ pause_live() {
 }
 
 case "${1:-}" in
+    aws-plan|aws-up|aws-status|aws-collect|aws-down)
+        action=${1#aws-}
+        shift
+        uv run --no-project --with boto3 --with aiohttp --python 3.13 python deploy/aws/lab.py "$action" "$@"
+        ;;
+    console)
+        uv run --locked python -m experiments.console
+        ;;
     study-up)
         ns=queue-study
         wait_for_cluster
@@ -125,7 +133,7 @@ case "${1:-}" in
         docker stop "$node"
         ;;
     *)
-        echo 'Usage: ./lab.sh up | status | live | demo | run | replicate | drain | study-up | study BATCH | stop' >&2
+        echo 'Usage: ./lab.sh up | status | live | demo | run | replicate | drain | study-up | study BATCH | console | aws-{plan,up,status,collect,down} | stop' >&2
         exit 2
         ;;
 esac

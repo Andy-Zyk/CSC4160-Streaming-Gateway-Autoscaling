@@ -1,0 +1,74 @@
+"""Offline verification of every published summary and its named inputs."""
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from experiments.evaluate import read
+from experiments.fairness import evaluate
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def check(path, actual):
+    expected = json.loads(path.read_text())
+    if actual != expected:
+        raise ValueError(f"Cannot reproduce {path}")
+
+
+def reproduce():
+    results = ROOT / "results"
+    with tempfile.TemporaryDirectory() as tmp:
+        for name in ("formal", "replication", "validation"):
+            target = Path(tmp) / f"{name}.json"
+            subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "experiments.evaluate",
+                    "--input",
+                    str(results / name),
+                    "--output",
+                    str(target),
+                ],
+                cwd=ROOT,
+                check=True,
+                stdout=subprocess.DEVNULL,
+                env=dict(os.environ, FOLLOWUP=str(int(name == "replication"))),
+            )
+            check(results / target.name, json.loads(target.read_text()))
+            print("Verified", name, flush=True)
+    studies = results / "paired"
+    fingerprint = None
+    for batch in ("L1", "L2", "A1", "A2"):
+        folder = studies / batch
+        result = evaluate(folder)
+        check(folder / "summary.json", result)
+        expected = "aws" if batch.startswith("A") else "local-k3s"
+        manifest = json.loads((folder / "manifest.json").read_text())
+        if result["environment"] != expected:
+            raise ValueError(f"Unexpected backend in {folder}")
+        identity = manifest["source_sha256"], manifest["image"]
+        if fingerprint and fingerprint != identity:
+            raise ValueError("Mixed source or image across study batches")
+        fingerprint = identity
+        print("Verified", batch, result["trials"], sum(result["outcomes"].values()), flush=True)
+    for p in (studies / "L2").glob("mixed-*.json.gz"):
+        a, b = (
+            read(p.with_name(p.name.replace("mixed-", key + "-")))
+            for key in ("mixed", "unrecovered")
+        )
+
+        def arrivals(t):
+            return [(r["rid"], r["scheduled_s"], r["cancel_requested"]) for r in t["rows"]]
+
+        if arrivals(a) != arrivals(b) or a["switches"][0]["profile"] == b["switches"][0]["profile"]:
+            raise ValueError(f"Bad recovery pair {p.name}")
+    print("All summaries match. Recovery pairs use identical arrivals.")
+
+
+if __name__ == "__main__":
+    reproduce()

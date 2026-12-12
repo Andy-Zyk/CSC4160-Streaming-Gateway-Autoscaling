@@ -1,0 +1,75 @@
+{
+  "schema": 2,
+  "batch": "A1",
+  "seeds": [
+    4501,
+    4502,
+    4503,
+    4504,
+    4505
+  ],
+  "run_id": "A1",
+  "source_sha256": {
+    "cluster.py": "dc58d5e690f3f3999026de7e285ca99abeac8d98b9ea9b44046eb61008be9745",
+    "control.py": "9eb57526cf975f63ae8301eacc887c5e169b886fb0005f0ce7dcbf325279633f",
+    "dispatch.py": "8f72d99b6993d70c24ac40dfaac3cef41d88cb25e77439bfc1fa2b79ba1af248",
+    "lab.py": "6f4bfa9c5077fd96fc8b9f0866cef4ffbcf8a8dc8edcb357df78c75d81bbea1c",
+    "policy.py": "64e9ce25d7e51bec3b38a0a1a63dd2819710caf7f4630e13dd498884d4621191",
+    "services.py": "5239f033bd8497db47666bedf0086ee1a79c8351604909fc4579743d9cc97fe7",
+    "study.py": "fe9a21a066d7a1e4f1932f67e772b359214f29892a9425bbf7764f6fea88eb33"
+  },
+  "image": "csc4160/gateway:study-e446e9f888573f13",
+  "environment": "aws",
+  "blocks": [
+    {
+      "scenario": "mixed",
+      "cases": [
+        {
+          "strategy": "adaptive",
+          "admission": "fixed",
+          "routing": "local"
+        },
+        {
+          "strategy": "adaptive",
+          "admission": "fixed",
+          "routing": "fifo"
+        },
+        {
+          "strategy": "confirmed",
+          "admission": "fixed",
+          "routing": "local"
+        },
+        {
+          "strategy": "confirmed",
+          "admission": "fixed",
+          "routing": "fifo"
+        }
+      ]
+    },
+    {
+      "scenario": "persistent",
+      "cases": [
+        {
+          "strategy": "adaptive",
+          "admission": "fixed",
+          "routing": "local"
+        },
+        {
+          "strategy": "adaptive",
+          "admission": "fixed",
+          "routing": "fifo"
+        },
+        {
+          "strategy": "confirmed",
+          "admission": "fixed",
+          "routing": "local"
+        },
+        {
+          "strategy": "confirmed",
+          "admission": "fixed",
+          "routing": "fifo"
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 """Per-lane admission and routing on the runner's event loop."""
+
 import asyncio
 import time
 from collections import Counter, deque
@@ -22,8 +23,8 @@ class Dispatcher:
     """One ledger includes the shared queue, reservations and unfinished streams."""
 
     def __init__(self, admission, routing):
-        if admission not in ('dynamic', 'fixed') or routing not in ('local', 'fifo'):
-            raise ValueError('Unknown dispatch configuration')
+        if admission not in ("dynamic", "fixed") or routing not in ("local", "fifo"):
+            raise ValueError("Unknown dispatch configuration")
         self.admission, self.routing = admission, routing
         self.pods = {}
         self.waiting = deque()
@@ -36,7 +37,7 @@ class Dispatcher:
 
     @property
     def limit(self):
-        return 68 if self.admission == 'fixed' else 64 + 4 * len(self.pods)
+        return 68 if self.admission == "fixed" else 64 + 4 * len(self.pods)
 
     def update(self, pods):
         self.pods = dict(pods)
@@ -46,7 +47,7 @@ class Dispatcher:
         # No await between head selection, capacity reservation and notification.
         while self.waiting and self.pods:
             pod = min(self.pods, key=lambda name: self.busy[name])
-            if self.routing == 'fifo' and self.busy[pod] >= 4:
+            if self.routing == "fifo" and self.busy[pod] >= 4:
                 return
             ticket = self.waiting.popleft()
             ticket.pod, ticket.url = pod, self.pods[pod]
@@ -58,15 +59,20 @@ class Dispatcher:
 
     def snapshot(self):
         age = time.monotonic() - self.waiting[0].start if self.waiting else 0
-        return dict(outstanding=self.outstanding, ingress=len(self.waiting),
-                    oldest_s=age, budget=self.limit, reserved=dict(+self.busy))
+        return {
+            "outstanding": self.outstanding,
+            "ingress": len(self.waiting),
+            "oldest_s": age,
+            "budget": self.limit,
+            "reserved": dict(+self.busy),
+        }
 
     @asynccontextmanager
     async def route(self, ticket):
         if not self.pods:
-            ticket.error = 'no_ready'
+            ticket.error = "no_ready"
         elif self.outstanding >= self.limit:
-            ticket.error = 'queue_full'
+            ticket.error = "queue_full"
         if ticket.error:
             yield ticket
             return

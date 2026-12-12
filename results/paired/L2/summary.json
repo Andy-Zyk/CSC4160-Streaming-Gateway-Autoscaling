@@ -1,0 +1,2396 @@
+{
+  "batch": "L2",
+  "environment": "local-k3s",
+  "seeds": [
+    4511,
+    4512,
+    4513,
+    4514,
+    4515
+  ],
+  "trials": 40,
+  "outcomes": {
+    "success": 22182,
+    "queue_full": 9275,
+    "TimeoutError": 103
+  },
+  "results": {
+    "mixed": {
+      "runs": {
+        "adaptive-fixed-local": [
+          {
+            "seed": 4511,
+            "offered": 789,
+            "outcomes": {
+              "success": 745,
+              "queue_full": 44
+            },
+            "timely": 492,
+            "timely_pct": 62.3574144486692,
+            "goodput": 11.146847088764979,
+            "p50_s": 0.04310148399963509,
+            "p95_s": 3.4819363725990113,
+            "p99_s": 3.850958279480546,
+            "over10": 0,
+            "rejected": 44,
+            "pod_s": 104.88194774400108,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 3.929027237300761
+            },
+            "old_wait_p95_s": 3.929027237300761,
+            "first_inversions": 3122,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 2.0837629054952207,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.189658925002732,
+              "ready_s": 18.745697727001243,
+              "first_assignment_s": 18.781732473002194,
+              "first_timely_end_s": 19.05470017800326,
+              "old": {
+                "n": 51,
+                "failed": 0,
+                "p95_s": 3.86675711099997
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4512,
+            "offered": 789,
+            "outcomes": {
+              "success": 546,
+              "queue_full": 243
+            },
+            "timely": 57,
+            "timely_pct": 7.224334600760455,
+            "goodput": 1.2911787629342772,
+            "p50_s": 3.4257503830012865,
+            "p95_s": 3.916729084999133,
+            "p99_s": 4.023295000449433,
+            "over10": 0,
+            "rejected": 243,
+            "pod_s": 128.3677117309926,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 4.080821888399441
+            },
+            "old_wait_p95_s": 4.080821888399441,
+            "first_inversions": 354,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 4.304711307162272,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.523140662000515,
+              "ready_s": 32.30582211500223,
+              "first_assignment_s": 32.43356725800186,
+              "first_timely_end_s": 33.07007170699944,
+              "old": {
+                "n": 58,
+                "failed": 0,
+                "p95_s": 3.8293175726998014
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4513,
+            "offered": 789,
+            "outcomes": {
+              "success": 757,
+              "queue_full": 32
+            },
+            "timely": 513,
+            "timely_pct": 65.0190114068441,
+            "goodput": 11.637495844676039,
+            "p50_s": 0.04266595800072537,
+            "p95_s": 3.3887763348007858,
+            "p99_s": 3.8317966533580323,
+            "over10": 0,
+            "rejected": 32,
+            "pod_s": 117.36758481599463,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 3.9314483393511184
+            },
+            "old_wait_p95_s": 3.9314483393511184,
+            "first_inversions": 3221,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.1677562909738979,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.174254237997957,
+              "ready_s": 18.187619247997645,
+              "first_assignment_s": 18.19394387200009,
+              "first_timely_end_s": 18.41240947699771,
+              "old": {
+                "n": 50,
+                "failed": 0,
+                "p95_s": 3.844119870547911
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4514,
+            "offered": 789,
+            "outcomes": {
+              "success": 770,
+              "queue_full": 19
+            },
+            "timely": 544,
+            "timely_pct": 68.94803548795944,
+            "goodput": 12.320743154113998,
+            "p50_s": 0.04260102000080224,
+            "p95_s": 3.3725239909987064,
+            "p99_s": 3.815890268550173,
+            "over10": 0,
+            "rejected": 19,
+            "pod_s": 117.67533035999077,
+            "old_at_cutoff": {
+              "n": 47,
+              "failed": 0,
+              "p95_s": 3.90319395890001
+            },
+            "old_wait_p95_s": 3.90319395890001,
+            "first_inversions": 3205,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.1775748592750546,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.198757794998528,
+              "ready_s": 17.23332491600013,
+              "first_assignment_s": 17.260137383000256,
+              "first_timely_end_s": 17.481127196999296,
+              "old": {
+                "n": 52,
+                "failed": 0,
+                "p95_s": 3.848266790400703
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4515,
+            "offered": 789,
+            "outcomes": {
+              "success": 752,
+              "queue_full": 37
+            },
+            "timely": 496,
+            "timely_pct": 62.864385297845374,
+            "goodput": 11.226789842589834,
+            "p50_s": 0.042468240499147214,
+            "p95_s": 3.3722690906501147,
+            "p99_s": 3.8279899024010593,
+            "over10": 0,
+            "rejected": 37,
+            "pod_s": 96.2292790690044,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 3.92980915939861
+            },
+            "old_wait_p95_s": 3.92980915939861,
+            "first_inversions": 3236,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.1082366576482983,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.591298559000279,
+              "ready_s": 18.633925881000323,
+              "first_assignment_s": 18.65881678599908,
+              "first_timely_end_s": 18.87118718000056,
+              "old": {
+                "n": 56,
+                "failed": 0,
+                "p95_s": 3.583655786750569
+              }
+            },
+            "peak_ready": 4
+          }
+        ],
+        "adaptive-fixed-fifo": [
+          {
+            "seed": 4511,
+            "offered": 789,
+            "outcomes": {
+              "success": 748,
+              "queue_full": 41
+            },
+            "timely": 479,
+            "timely_pct": 60.70975918884665,
+            "goodput": 10.866416535113679,
+            "p50_s": 0.04312402150026173,
+            "p95_s": 3.398748908598827,
+            "p99_s": 3.8493106384704516,
+            "over10": 0,
+            "rejected": 41,
+            "pod_s": 114.71125679399483,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 3.9388346050996916
+            },
+            "old_wait_p95_s": 3.9388346050996916,
+            "first_inversions": 89,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.7166424141450407,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.172599280002032,
+              "ready_s": 18.678768985002534,
+              "first_assignment_s": 18.678788156001247,
+              "first_timely_end_s": 19.89308414500192,
+              "old": {
+                "n": 50,
+                "failed": 0,
+                "p95_s": 3.807250643000407
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4512,
+            "offered": 789,
+            "outcomes": {
+              "success": 640,
+              "queue_full": 149
+            },
+            "timely": 198,
+            "timely_pct": 25.09505703422053,
+            "goodput": 4.489412607737884,
+            "p50_s": 1.7735029315008433,
+            "p95_s": 3.677880184249079,
+            "p99_s": 3.9805180862501954,
+            "over10": 0,
+            "rejected": 149,
+            "pod_s": 106.11570217199551,
+            "old_at_cutoff": {
+              "n": 50,
+              "failed": 0,
+              "p95_s": 4.114666274501178
+            },
+            "old_wait_p95_s": 4.114666274501178,
+            "first_inversions": 127,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 5.9364481885726255,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.23242693499924,
+              "ready_s": 25.861272586997075,
+              "first_assignment_s": 25.861289557997225,
+              "first_timely_end_s": 28.531909669000015,
+              "old": {
+                "n": 53,
+                "failed": 0,
+                "p95_s": 4.008782332599367
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4513,
+            "offered": 789,
+            "outcomes": {
+              "success": 745,
+              "queue_full": 44
+            },
+            "timely": 474,
+            "timely_pct": 60.07604562737643,
+            "goodput": 10.762986020394534,
+            "p50_s": 0.042813323001610115,
+            "p95_s": 3.4139006040000823,
+            "p99_s": 3.8625894516018153,
+            "over10": 0,
+            "rejected": 44,
+            "pod_s": 113.64054580299853,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 3.9473759206493924
+            },
+            "old_wait_p95_s": 3.9473759206493924,
+            "first_inversions": 62,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.3834641416753612,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.632312476001971,
+              "ready_s": 19.058494482000242,
+              "first_assignment_s": 19.058520472000964,
+              "first_timely_end_s": 20.110183478002,
+              "old": {
+                "n": 58,
+                "failed": 0,
+                "p95_s": 3.646446469750117
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4514,
+            "offered": 789,
+            "outcomes": {
+              "success": 757,
+              "queue_full": 32
+            },
+            "timely": 488,
+            "timely_pct": 61.85044359949303,
+            "goodput": 11.05061312358182,
+            "p50_s": 0.04275871700156131,
+            "p95_s": 3.398493359000712,
+            "p99_s": 3.827037578839808,
+            "over10": 0,
+            "rejected": 32,
+            "pod_s": 113.56679721399632,
+            "old_at_cutoff": {
+              "n": 47,
+              "failed": 0,
+              "p95_s": 3.8551645516017743
+            },
+            "old_wait_p95_s": 3.8551645516017743,
+            "first_inversions": 38,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.1684943123590585,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.629513116000453,
+              "ready_s": 18.19248255400089,
+              "first_assignment_s": 18.192502983998565,
+              "first_timely_end_s": 19.659166116998676,
+              "old": {
+                "n": 57,
+                "failed": 0,
+                "p95_s": 3.548212624000007
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4515,
+            "offered": 789,
+            "outcomes": {
+              "success": 754,
+              "queue_full": 35
+            },
+            "timely": 490,
+            "timely_pct": 62.10392902408112,
+            "goodput": 11.090185009833208,
+            "p50_s": 0.042529438502242556,
+            "p95_s": 3.356444490350805,
+            "p99_s": 3.792450129430618,
+            "over10": 0,
+            "rejected": 35,
+            "pod_s": 93.83080755799892,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 3.915366271750463
+            },
+            "old_wait_p95_s": 3.915366271750463,
+            "first_inversions": 89,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.1190141615571745,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.566926707997482,
+              "ready_s": 18.526534600998275,
+              "first_assignment_s": 18.526555201999145,
+              "first_timely_end_s": 19.565069181997387,
+              "old": {
+                "n": 56,
+                "failed": 0,
+                "p95_s": 3.5553006324989838
+              }
+            },
+            "peak_ready": 4
+          }
+        ],
+        "confirmed-fixed-local": [
+          {
+            "seed": 4511,
+            "offered": 789,
+            "outcomes": {
+              "success": 735,
+              "queue_full": 54
+            },
+            "timely": 461,
+            "timely_pct": 58.42839036755386,
+            "goodput": 10.44916279561265,
+            "p50_s": 0.04301613300049212,
+            "p95_s": 3.4365543101976073,
+            "p99_s": 3.830357180500068,
+            "over10": 0,
+            "rejected": 54,
+            "pod_s": 104.01265144700301,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 3.907876803748695
+            },
+            "old_wait_p95_s": 3.907876803748695,
+            "first_inversions": 3201,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.8539740385943293,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.698541367997677,
+              "ready_s": 19.746512488000008,
+              "first_assignment_s": 19.748459379999986,
+              "first_timely_end_s": 19.966541172998404,
+              "old": {
+                "n": 57,
+                "failed": 0,
+                "p95_s": 3.450248870997893
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4512,
+            "offered": 789,
+            "outcomes": {
+              "success": 555,
+              "queue_full": 234
+            },
+            "timely": 56,
+            "timely_pct": 7.097591888466413,
+            "goodput": 1.2689685698271644,
+            "p50_s": 3.4030614250004874,
+            "p95_s": 3.7138004256990826,
+            "p99_s": 3.930927212360403,
+            "over10": 0,
+            "rejected": 234,
+            "pod_s": 127.98516820900113,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 3.9930593096474696
+            },
+            "old_wait_p95_s": 3.9930593096474696,
+            "first_inversions": 330,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 7.226655831324459,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.686292228001548,
+              "ready_s": 32.568691289001436,
+              "first_assignment_s": 32.645338292000815,
+              "first_timely_end_s": 33.22299781200127,
+              "old": {
+                "n": 59,
+                "failed": 0,
+                "p95_s": 3.6435695714000755
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4513,
+            "offered": 789,
+            "outcomes": {
+              "success": 744,
+              "queue_full": 45
+            },
+            "timely": 481,
+            "timely_pct": 60.96324461343473,
+            "goodput": 10.91365807107702,
+            "p50_s": 0.0426867679998395,
+            "p95_s": 3.3890902664019453,
+            "p99_s": 3.8311773998286305,
+            "over10": 0,
+            "rejected": 45,
+            "pod_s": 100.25487588199758,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 3.924682722199395
+            },
+            "old_wait_p95_s": 3.924682722199395,
+            "first_inversions": 3203,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.1709272550053382,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.676493667000614,
+              "ready_s": 19.171864969001035,
+              "first_assignment_s": 19.19301494300089,
+              "first_timely_end_s": 19.40668243899927,
+              "old": {
+                "n": 57,
+                "failed": 0,
+                "p95_s": 3.529108034400269
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4514,
+            "offered": 789,
+            "outcomes": {
+              "success": 756,
+              "queue_full": 33
+            },
+            "timely": 504,
+            "timely_pct": 63.87832699619772,
+            "goodput": 11.413858720873828,
+            "p50_s": 0.04265325300002587,
+            "p95_s": 3.372495988997798,
+            "p99_s": 3.8174132211494007,
+            "over10": 0,
+            "rejected": 33,
+            "pod_s": 99.88063825499557,
+            "old_at_cutoff": {
+              "n": 47,
+              "failed": 0,
+              "p95_s": 3.9001122224981373
+            },
+            "old_wait_p95_s": 3.9001122224981373,
+            "first_inversions": 3216,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.1421652263273074,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.722953312000755,
+              "ready_s": 18.327242480001587,
+              "first_assignment_s": 18.349188090000098,
+              "first_timely_end_s": 18.563589318000595,
+              "old": {
+                "n": 59,
+                "failed": 0,
+                "p95_s": 3.5532676129994796
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4515,
+            "offered": 789,
+            "outcomes": {
+              "success": 753,
+              "queue_full": 36
+            },
+            "timely": 499,
+            "timely_pct": 63.244613434727505,
+            "goodput": 11.301102979076507,
+            "p50_s": 0.04244080599892186,
+            "p95_s": 3.3880630075989755,
+            "p99_s": 3.835970867040887,
+            "over10": 0,
+            "rejected": 36,
+            "pod_s": 97.85405227300362,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 3.9344551866490294
+            },
+            "old_wait_p95_s": 3.9344551866490294,
+            "first_inversions": 3220,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.1632631468973642,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.581001326998376,
+              "ready_s": 18.554356466000172,
+              "first_assignment_s": 18.57322084399857,
+              "first_timely_end_s": 18.785673868998856,
+              "old": {
+                "n": 56,
+                "failed": 0,
+                "p95_s": 3.6010855922513656
+              }
+            },
+            "peak_ready": 4
+          }
+        ],
+        "confirmed-fixed-fifo": [
+          {
+            "seed": 4511,
+            "offered": 789,
+            "outcomes": {
+              "success": 734,
+              "queue_full": 55
+            },
+            "timely": 434,
+            "timely_pct": 55.0063371356147,
+            "goodput": 9.83831344302755,
+            "p50_s": 0.044176238001455204,
+            "p95_s": 3.45366762770027,
+            "p99_s": 3.8451305244603278,
+            "over10": 0,
+            "rejected": 55,
+            "pod_s": 100.53329212400786,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 3.9139135108995107
+            },
+            "old_wait_p95_s": 3.9139135108995107,
+            "first_inversions": 34,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 2.1381817188405616,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.654176586998801,
+              "ready_s": 19.770610482999473,
+              "first_assignment_s": 19.770629373997508,
+              "first_timely_end_s": 21.245564318000106,
+              "old": {
+                "n": 58,
+                "failed": 0,
+                "p95_s": 3.5416804839000178
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4512,
+            "offered": 789,
+            "outcomes": {
+              "success": 549,
+              "queue_full": 240
+            },
+            "timely": 52,
+            "timely_pct": 6.590621039290241,
+            "goodput": 1.1780037466525581,
+            "p50_s": 3.4212399939970055,
+            "p95_s": 3.689537146600196,
+            "p99_s": 3.873013183721341,
+            "over10": 0,
+            "rejected": 240,
+            "pod_s": 128.00021788299637,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 3.9619147986995813
+            },
+            "old_wait_p95_s": 3.9619147986995813,
+            "first_inversions": 135,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 5.298846078103349,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.691028810997523,
+              "ready_s": 32.66056082799696,
+              "first_assignment_s": 32.66058336899732,
+              "first_timely_end_s": 34.33212039299906,
+              "old": {
+                "n": 59,
+                "failed": 0,
+                "p95_s": 3.57000524720097
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4513,
+            "offered": 789,
+            "outcomes": {
+              "success": 743,
+              "queue_full": 46
+            },
+            "timely": 470,
+            "timely_pct": 59.569074778200246,
+            "goodput": 10.661009064109301,
+            "p50_s": 0.0429573330002313,
+            "p95_s": 3.392645703399103,
+            "p99_s": 3.8380555913589345,
+            "over10": 0,
+            "rejected": 46,
+            "pod_s": 114.01850800700413,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 3.9262080924485416
+            },
+            "old_wait_p95_s": 3.9262080924485416,
+            "first_inversions": 60,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.1667501514377674,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.664514374999271,
+              "ready_s": 19.184807159999764,
+              "first_assignment_s": 19.184825570999237,
+              "first_timely_end_s": 20.23268567699779,
+              "old": {
+                "n": 59,
+                "failed": 0,
+                "p95_s": 3.6190441136004665
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4514,
+            "offered": 789,
+            "outcomes": {
+              "success": 758,
+              "queue_full": 31
+            },
+            "timely": 484,
+            "timely_pct": 61.34347275031685,
+            "goodput": 10.971679966746345,
+            "p50_s": 0.04269882950029569,
+            "p95_s": 3.407933343098193,
+            "p99_s": 3.839892902607898,
+            "over10": 0,
+            "rejected": 31,
+            "pod_s": 115.32041294100418,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 3.9567055681503915
+            },
+            "old_wait_p95_s": 3.9567055681503915,
+            "first_inversions": 62,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.4637868580632762,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.632534663000115,
+              "ready_s": 18.12590291000015,
+              "first_assignment_s": 18.125927441000385,
+              "first_timely_end_s": 19.81089229600184,
+              "old": {
+                "n": 58,
+                "failed": 0,
+                "p95_s": 3.5684286139498
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4515,
+            "offered": 789,
+            "outcomes": {
+              "success": 754,
+              "queue_full": 35
+            },
+            "timely": 490,
+            "timely_pct": 62.10392902408112,
+            "goodput": 11.088700039686328,
+            "p50_s": 0.042545417500150506,
+            "p95_s": 3.356692099250359,
+            "p99_s": 3.7917493031016787,
+            "over10": 0,
+            "rejected": 35,
+            "pod_s": 111.51730734899684,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 3.916391477701109
+            },
+            "old_wait_p95_s": 3.916391477701109,
+            "first_inversions": 63,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.1292040743498433,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.599229105999257,
+              "ready_s": 18.54522113299754,
+              "first_assignment_s": 18.545240202998684,
+              "first_timely_end_s": 19.585900627997034,
+              "old": {
+                "n": 56,
+                "failed": 0,
+                "p95_s": 3.503600109749641
+              }
+            },
+            "peak_ready": 4
+          }
+        ]
+      },
+      "paired": {
+        "confirmed-fixed-local minus adaptive-fixed-local": {
+          "timely_pct": [
+            -3.929024081115344,
+            -0.12674271229404255,
+            -4.055766793409369,
+            -5.069708491761723,
+            0.3802281368821312
+          ],
+          "goodput": [
+            -0.6976842931523279,
+            -0.022210193107112808,
+            -0.7238377735990191,
+            -0.9068844332401707,
+            0.0743131364866727
+          ],
+          "p95_s": [
+            -0.04538206240140408,
+            -0.20292865930005055,
+            0.0003139316011595561,
+            -2.8002000908244895e-05,
+            0.015793916948860787
+          ],
+          "over10": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rejected": [
+            10,
+            -9,
+            13,
+            14,
+            -1
+          ],
+          "pod_s": [
+            -0.8692962969980726,
+            -0.38254352199146524,
+            -17.112708933997055,
+            -17.794692104995192,
+            1.6247732039992115
+          ],
+          "old_wait_p95_s": [
+            -0.021150433552065806,
+            -0.0877625787519718,
+            -0.006765617151723191,
+            -0.0030817364018727034,
+            0.0046460272504194045
+          ],
+          "first_inversions": [
+            79,
+            -24,
+            -18,
+            11,
+            -16
+          ],
+          "dispatch_inversions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "adaptive-fixed-local minus adaptive-fixed-fifo": {
+          "timely_pct": [
+            1.6476552598225567,
+            -17.870722433460074,
+            4.94296577946767,
+            7.097591888466411,
+            0.7604562737642553
+          ],
+          "goodput": [
+            0.2804305536512999,
+            -3.1982338448036067,
+            0.874509824281505,
+            1.2701300305321777,
+            0.1366048327566265
+          ],
+          "p95_s": [
+            0.08318746400018417,
+            0.23884890075005405,
+            -0.025124269199296556,
+            -0.025969368002005666,
+            0.015824600299309655
+          ],
+          "over10": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rejected": [
+            3,
+            94,
+            -12,
+            -13,
+            2
+          ],
+          "pod_s": [
+            -9.829309049993753,
+            22.252009558997088,
+            3.7270390129961015,
+            4.108533145994443,
+            2.398471511005482
+          ],
+          "old_wait_p95_s": [
+            -0.009807367798930766,
+            -0.03384438610173657,
+            -0.015927581298273985,
+            0.04802940729823568,
+            0.01444288764814683
+          ],
+          "first_inversions": [
+            3033,
+            227,
+            3159,
+            3167,
+            3147
+          ],
+          "dispatch_inversions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "confirmed-fixed-fifo minus adaptive-fixed-fifo": {
+          "timely_pct": [
+            -5.703422053231947,
+            -18.50443599493029,
+            -0.5069708491761844,
+            -0.5069708491761844,
+            0.0
+          ],
+          "goodput": [
+            -1.0281030920861287,
+            -3.311408861085326,
+            -0.10197695628523284,
+            -0.07893315683547542,
+            -0.0014849701468797605
+          ],
+          "p95_s": [
+            0.05491871910144264,
+            0.011656962351116906,
+            -0.021254900600979454,
+            0.009439984097480814,
+            0.0002476088995537751
+          ],
+          "over10": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rejected": [
+            14,
+            91,
+            2,
+            -1,
+            0
+          ],
+          "pod_s": [
+            -14.177964669986977,
+            21.88451571100086,
+            0.3779622040055983,
+            1.7536157270078547,
+            17.686499790997914
+          ],
+          "old_wait_p95_s": [
+            -0.02492109420018096,
+            -0.15275147580159665,
+            -0.021167828200850725,
+            0.10154101654861725,
+            0.0010252059506457023
+          ],
+          "first_inversions": [
+            -55,
+            8,
+            -2,
+            24,
+            -26
+          ],
+          "dispatch_inversions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "confirmed-fixed-local minus confirmed-fixed-fifo": {
+          "timely_pct": [
+            3.4220532319391594,
+            0.506970849176172,
+            1.3941698352344858,
+            2.5348542458808723,
+            1.1406844106463865
+          ],
+          "goodput": [
+            0.6108493525851006,
+            0.0909648231746063,
+            0.25264900696771875,
+            0.4421787541274824,
+            0.21240293939017896
+          ],
+          "p95_s": [
+            -0.01711331750266254,
+            0.024263279098886592,
+            -0.003555436997157546,
+            -0.035437354100394725,
+            0.031370908348616666
+          ],
+          "over10": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rejected": [
+            -1,
+            -6,
+            -1,
+            2,
+            1
+          ],
+          "pod_s": [
+            3.479359322995151,
+            -0.015049673995235935,
+            -13.763632125006552,
+            -15.439774686008604,
+            -13.66325507599322
+          ],
+          "old_wait_p95_s": [
+            -0.006036707150815612,
+            0.031144510947888282,
+            -0.0015253702491464516,
+            -0.05659334565225427,
+            0.01806370894792053
+          ],
+          "first_inversions": [
+            3167,
+            195,
+            3143,
+            3154,
+            3157
+          ],
+          "dispatch_inversions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "replay": []
+    },
+    "unrecovered": {
+      "runs": {
+        "adaptive-fixed-local": [
+          {
+            "seed": 4511,
+            "offered": 789,
+            "outcomes": {
+              "success": 380,
+              "TimeoutError": 20,
+              "queue_full": 389
+            },
+            "timely": 29,
+            "timely_pct": 3.67553865652725,
+            "goodput": 0.6543328024414604,
+            "p50_s": 2.8907909674999246,
+            "p95_s": 11.8756693347008,
+            "p99_s": 18.093376143980922,
+            "over10": 25,
+            "rejected": 389,
+            "pod_s": 130.42385424399617,
+            "old_at_cutoff": {
+              "n": 47,
+              "failed": 0,
+              "p95_s": 11.369008716001188
+            },
+            "old_wait_p95_s": 11.369008716001188,
+            "first_inversions": 2561,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.1642677548742597,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.120919268996659,
+              "ready_s": 17.083045169998513,
+              "first_assignment_s": 17.17469684599928,
+              "first_timely_end_s": 17.668769830997917,
+              "old": {
+                "n": 50,
+                "failed": 0,
+                "p95_s": 12.819674755601408
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4512,
+            "offered": 789,
+            "outcomes": {
+              "success": 377,
+              "queue_full": 390,
+              "TimeoutError": 22
+            },
+            "timely": 26,
+            "timely_pct": 3.2953105196451205,
+            "goodput": 0.5862845358793226,
+            "p50_s": 2.896168387000216,
+            "p95_s": 13.420264397800924,
+            "p99_s": 18.47760000516006,
+            "over10": 28,
+            "rejected": 390,
+            "pod_s": 130.26140184199903,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 5.186430153501351
+            },
+            "old_wait_p95_s": 5.186430153501351,
+            "first_inversions": 2207,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.6906797389850674,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.204529434002325,
+              "ready_s": 20.63988052300192,
+              "first_assignment_s": 20.813205967002432,
+              "first_timely_end_s": 21.33669041900066,
+              "old": {
+                "n": 52,
+                "failed": 0,
+                "p95_s": 5.632524995898529
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4513,
+            "offered": 789,
+            "outcomes": {
+              "success": 378,
+              "TimeoutError": 21,
+              "queue_full": 390
+            },
+            "timely": 30,
+            "timely_pct": 3.802281368821293,
+            "goodput": 0.6777576073724807,
+            "p50_s": 2.8356177264995495,
+            "p95_s": 11.968623351948908,
+            "p99_s": 18.20814637468292,
+            "over10": 24,
+            "rejected": 390,
+            "pod_s": 129.5985725580067,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 9.435242937901057
+            },
+            "old_wait_p95_s": 9.435242937901057,
+            "first_inversions": 2405,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.5709910025201153,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.32849741300015,
+              "ready_s": 17.80991271899984,
+              "first_assignment_s": 17.901365073001216,
+              "first_timely_end_s": 18.380180897001992,
+              "old": {
+                "n": 55,
+                "failed": 0,
+                "p95_s": 13.68525035529783
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4514,
+            "offered": 789,
+            "outcomes": {
+              "success": 380,
+              "TimeoutError": 20,
+              "queue_full": 389
+            },
+            "timely": 28,
+            "timely_pct": 3.5487959442332064,
+            "goodput": 0.6312832531629818,
+            "p50_s": 2.87609463949957,
+            "p95_s": 11.834664524150144,
+            "p99_s": 18.046464017187855,
+            "over10": 25,
+            "rejected": 389,
+            "pod_s": 130.55393802699473,
+            "old_at_cutoff": {
+              "n": 47,
+              "failed": 0,
+              "p95_s": 11.37529999740036
+            },
+            "old_wait_p95_s": 11.37529999740036,
+            "first_inversions": 2541,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 2.0618431927744036,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.11313220000011,
+              "ready_s": 17.082885340001667,
+              "first_assignment_s": 17.138829618001182,
+              "first_timely_end_s": 17.654730481001025,
+              "old": {
+                "n": 50,
+                "failed": 0,
+                "p95_s": 12.80733383179904
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4515,
+            "offered": 789,
+            "outcomes": {
+              "success": 380,
+              "TimeoutError": 20,
+              "queue_full": 389
+            },
+            "timely": 27,
+            "timely_pct": 3.4220532319391634,
+            "goodput": 0.6081943575060555,
+            "p50_s": 2.978297459500027,
+            "p95_s": 11.841088402850078,
+            "p99_s": 18.045773877829586,
+            "over10": 24,
+            "rejected": 389,
+            "pod_s": 130.65472503299316,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 10.972317166749052
+            },
+            "old_wait_p95_s": 10.972317166749052,
+            "first_inversions": 2526,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.1561838123867574,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.140489516001253,
+              "ready_s": 17.160802375001367,
+              "first_assignment_s": 17.233688489002816,
+              "first_timely_end_s": 17.89723426600176,
+              "old": {
+                "n": 50,
+                "failed": 0,
+                "p95_s": 12.821338069552256
+              }
+            },
+            "peak_ready": 4
+          }
+        ],
+        "adaptive-fixed-fifo": [
+          {
+            "seed": 4511,
+            "offered": 789,
+            "outcomes": {
+              "success": 400,
+              "queue_full": 389
+            },
+            "timely": 11,
+            "timely_pct": 1.394169835234474,
+            "goodput": 0.24551851874408362,
+            "p50_s": 5.060555222498806,
+            "p95_s": 7.3519780769498535,
+            "p99_s": 7.363400311780278,
+            "over10": 0,
+            "rejected": 389,
+            "pod_s": 132.21552980701017,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 5.256006615348815
+            },
+            "old_wait_p95_s": 5.256006615348815,
+            "first_inversions": 51,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.362844876459945,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.169417895998777,
+              "ready_s": 17.212277482998616,
+              "first_assignment_s": 17.212289302999125,
+              "first_timely_end_s": null,
+              "old": {
+                "n": 50,
+                "failed": 0,
+                "p95_s": 5.481345692899958
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4512,
+            "offered": 789,
+            "outcomes": {
+              "success": 399,
+              "queue_full": 390
+            },
+            "timely": 10,
+            "timely_pct": 1.2674271229404308,
+            "goodput": 0.22288836900767323,
+            "p50_s": 4.986707133997697,
+            "p95_s": 7.371587683400139,
+            "p99_s": 7.390905510260054,
+            "over10": 0,
+            "rejected": 390,
+            "pod_s": 132.37879485800295,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 5.246514659300556
+            },
+            "old_wait_p95_s": 5.246514659300556,
+            "first_inversions": 34,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.578473327253249,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.20125201099654,
+              "ready_s": 20.592032796997955,
+              "first_assignment_s": 20.59205187799671,
+              "first_timely_end_s": null,
+              "old": {
+                "n": 53,
+                "failed": 0,
+                "p95_s": 5.757674472600774
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4513,
+            "offered": 789,
+            "outcomes": {
+              "success": 399,
+              "queue_full": 390
+            },
+            "timely": 10,
+            "timely_pct": 1.2674271229404308,
+            "goodput": 0.22361867914123945,
+            "p50_s": 4.95478239500153,
+            "p95_s": 7.341847445400345,
+            "p99_s": 7.345012120141109,
+            "over10": 0,
+            "rejected": 390,
+            "pod_s": 131.80026044500846,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 5.2420855272504925
+            },
+            "old_wait_p95_s": 5.2420855272504925,
+            "first_inversions": 28,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.1574276480743606,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.199120370998571,
+              "ready_s": 17.287719894000475,
+              "first_assignment_s": 17.287760325001727,
+              "first_timely_end_s": null,
+              "old": {
+                "n": 52,
+                "failed": 0,
+                "p95_s": 5.631909216350322
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4514,
+            "offered": 789,
+            "outcomes": {
+              "success": 400,
+              "queue_full": 389
+            },
+            "timely": 12,
+            "timely_pct": 1.520912547528517,
+            "goodput": 0.2680448495197657,
+            "p50_s": 5.022479883498818,
+            "p95_s": 7.344960841848115,
+            "p99_s": 7.349238767120478,
+            "over10": 0,
+            "rejected": 389,
+            "pod_s": 132.06310872499307,
+            "old_at_cutoff": {
+              "n": 47,
+              "failed": 0,
+              "p95_s": 5.222852754999257
+            },
+            "old_wait_p95_s": 5.222852754999257,
+            "first_inversions": 42,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.1687678983335559,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.172185012997943,
+              "ready_s": 17.132519024999056,
+              "first_assignment_s": 17.13259856699733,
+              "first_timely_end_s": null,
+              "old": {
+                "n": 51,
+                "failed": 0,
+                "p95_s": 5.505253294499198
+              }
+            },
+            "peak_ready": 4
+          },
+          {
+            "seed": 4515,
+            "offered": 789,
+            "outcomes": {
+              "success": 400,
+              "queue_full": 389
+            },
+            "timely": 10,
+            "timely_pct": 1.2674271229404308,
+            "goodput": 0.2233035178548531,
+            "p50_s": 5.098522055001013,
+            "p95_s": 7.349986228401212,
+            "p99_s": 7.357532731821047,
+            "over10": 0,
+            "rejected": 389,
+            "pod_s": 130.63304881999647,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 5.211290845400254
+            },
+            "old_wait_p95_s": 5.211290845400254,
+            "first_inversions": 44,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.1421708397833183,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 15.635994560001564,
+              "ready_s": 17.15266683400114,
+              "first_assignment_s": 17.15268606400059,
+              "first_timely_end_s": null,
+              "old": {
+                "n": 62,
+                "failed": 0,
+                "p95_s": 6.707950609300497
+              }
+            },
+            "peak_ready": 4
+          }
+        ],
+        "confirmed-fixed-local": [
+          {
+            "seed": 4511,
+            "offered": 789,
+            "outcomes": {
+              "success": 400,
+              "queue_full": 389
+            },
+            "timely": 14,
+            "timely_pct": 1.7743979721166032,
+            "goodput": 0.3123185575022494,
+            "p50_s": 3.70234429750235,
+            "p95_s": 12.164948037701285,
+            "p99_s": 13.9300660859888,
+            "over10": 40,
+            "rejected": 389,
+            "pod_s": 62.718137030002254,
+            "old_at_cutoff": {
+              "n": 47,
+              "failed": 0,
+              "p95_s": 5.156952531600109
+            },
+            "old_wait_p95_s": 5.156952531600109,
+            "first_inversions": 2022,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.1595135371379681,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 26.43764562100114,
+              "ready_s": 28.39602011700117,
+              "first_assignment_s": 28.60022463900168,
+              "first_timely_end_s": 29.061608046999027,
+              "old": {
+                "n": 66,
+                "failed": 0,
+                "p95_s": 12.03344187924904
+              }
+            },
+            "peak_ready": 2
+          },
+          {
+            "seed": 4512,
+            "offered": 789,
+            "outcomes": {
+              "success": 399,
+              "queue_full": 390
+            },
+            "timely": 13,
+            "timely_pct": 1.6476552598225602,
+            "goodput": 0.28945833872202725,
+            "p50_s": 3.8936082840009476,
+            "p95_s": 12.233749168098802,
+            "p99_s": 13.99294845041928,
+            "over10": 41,
+            "rejected": 390,
+            "pod_s": 62.75252584199552,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 5.21247759589969
+            },
+            "old_wait_p95_s": 5.21247759589969,
+            "first_inversions": 2018,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.2336047520427933,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 26.56090797700017,
+              "ready_s": 29.642922270999406,
+              "first_assignment_s": 29.74394485599987,
+              "first_timely_end_s": 30.22522570000001,
+              "old": {
+                "n": 66,
+                "failed": 0,
+                "p95_s": 10.926967894000882
+              }
+            },
+            "peak_ready": 2
+          },
+          {
+            "seed": 4513,
+            "offered": 789,
+            "outcomes": {
+              "success": 399,
+              "queue_full": 390
+            },
+            "timely": 14,
+            "timely_pct": 1.7743979721166032,
+            "goodput": 0.3127386522547133,
+            "p50_s": 4.0488768849972985,
+            "p95_s": 12.19860368519912,
+            "p99_s": 13.954043483622007,
+            "over10": 40,
+            "rejected": 390,
+            "pod_s": 62.925508416999946,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 5.158124968400261
+            },
+            "old_wait_p95_s": 5.158124968400261,
+            "first_inversions": 2011,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.1769340868195144,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 26.100297372999194,
+              "ready_s": 27.5790362129992,
+              "first_assignment_s": 27.753550765999535,
+              "first_timely_end_s": 28.29297296400182,
+              "old": {
+                "n": 67,
+                "failed": 0,
+                "p95_s": 12.591432017900297
+              }
+            },
+            "peak_ready": 2
+          },
+          {
+            "seed": 4514,
+            "offered": 789,
+            "outcomes": {
+              "success": 400,
+              "queue_full": 389
+            },
+            "timely": 14,
+            "timely_pct": 1.7743979721166032,
+            "goodput": 0.3125716326759779,
+            "p50_s": 3.953641822501595,
+            "p95_s": 12.17763921319747,
+            "p99_s": 13.968325057928196,
+            "over10": 40,
+            "rejected": 389,
+            "pod_s": 62.7510685979978,
+            "old_at_cutoff": {
+              "n": 47,
+              "failed": 0,
+              "p95_s": 5.15671446760025
+            },
+            "old_wait_p95_s": 5.15671446760025,
+            "first_inversions": 2022,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.158956867040217,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 26.338417402999767,
+              "ready_s": 27.851063232999877,
+              "first_assignment_s": 27.897336685000482,
+              "first_timely_end_s": 28.520368453999254,
+              "old": {
+                "n": 66,
+                "failed": 0,
+                "p95_s": 12.3714816995016
+              }
+            },
+            "peak_ready": 2
+          },
+          {
+            "seed": 4515,
+            "offered": 789,
+            "outcomes": {
+              "success": 400,
+              "queue_full": 389
+            },
+            "timely": 12,
+            "timely_pct": 1.520912547528517,
+            "goodput": 0.26769313081924284,
+            "p50_s": 3.8090593355009332,
+            "p95_s": 12.200563716948817,
+            "p99_s": 13.966218016459242,
+            "over10": 39,
+            "rejected": 389,
+            "pod_s": 62.818642531998194,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 5.142443069799446
+            },
+            "old_wait_p95_s": 5.142443069799446,
+            "first_inversions": 2018,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.2112773780517543,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 26.295790470998327,
+              "ready_s": 28.292668412999774,
+              "first_assignment_s": 28.382942488999106,
+              "first_timely_end_s": 29.037246148000122,
+              "old": {
+                "n": 65,
+                "failed": 0,
+                "p95_s": 11.851769419802439
+              }
+            },
+            "peak_ready": 2
+          }
+        ],
+        "confirmed-fixed-fifo": [
+          {
+            "seed": 4511,
+            "offered": 789,
+            "outcomes": {
+              "success": 399,
+              "queue_full": 390
+            },
+            "timely": 12,
+            "timely_pct": 1.520912547528517,
+            "goodput": 0.267723818021245,
+            "p50_s": 4.962684056998114,
+            "p95_s": 7.370015707699349,
+            "p99_s": 7.375756075318131,
+            "over10": 0,
+            "rejected": 390,
+            "pod_s": 62.7309566829972,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 5.186227140248957
+            },
+            "old_wait_p95_s": 5.186227140248957,
+            "first_inversions": 6,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.139562601333921,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 26.41050507199907,
+              "ready_s": 28.37203127199973,
+              "first_assignment_s": 28.372061711997958,
+              "first_timely_end_s": null,
+              "old": {
+                "n": 66,
+                "failed": 0,
+                "p95_s": 7.376402137001605
+              }
+            },
+            "peak_ready": 2
+          },
+          {
+            "seed": 4512,
+            "offered": 789,
+            "outcomes": {
+              "success": 398,
+              "queue_full": 391
+            },
+            "timely": 10,
+            "timely_pct": 1.2674271229404308,
+            "goodput": 0.22361999858923962,
+            "p50_s": 4.984074100000726,
+            "p95_s": 7.390938423151056,
+            "p99_s": 7.410807500668452,
+            "over10": 0,
+            "rejected": 391,
+            "pod_s": 62.42750477499794,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 5.2609278346497375
+            },
+            "old_wait_p95_s": 5.2609278346497375,
+            "first_inversions": 6,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.2489871411840856,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 26.518949593999423,
+              "ready_s": 29.454730602999916,
+              "first_assignment_s": 29.45475593300216,
+              "first_timely_end_s": null,
+              "old": {
+                "n": 66,
+                "failed": 0,
+                "p95_s": 7.408741367001312
+              }
+            },
+            "peak_ready": 2
+          },
+          {
+            "seed": 4513,
+            "offered": 789,
+            "outcomes": {
+              "success": 399,
+              "queue_full": 390
+            },
+            "timely": 11,
+            "timely_pct": 1.394169835234474,
+            "goodput": 0.24539675470336247,
+            "p50_s": 4.957562601000973,
+            "p95_s": 7.376441982900724,
+            "p99_s": 7.386547785498478,
+            "over10": 0,
+            "rejected": 390,
+            "pod_s": 62.771388326000306,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 5.194679630098653
+            },
+            "old_wait_p95_s": 5.194679630098653,
+            "first_inversions": 6,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.1784899234115187,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 26.39054919499904,
+              "ready_s": 28.833510147000197,
+              "first_assignment_s": 28.83352473800187,
+              "first_timely_end_s": null,
+              "old": {
+                "n": 66,
+                "failed": 0,
+                "p95_s": 7.384124456249083
+              }
+            },
+            "peak_ready": 2
+          },
+          {
+            "seed": 4514,
+            "offered": 789,
+            "outcomes": {
+              "success": 400,
+              "queue_full": 389
+            },
+            "timely": 12,
+            "timely_pct": 1.520912547528517,
+            "goodput": 0.26757486342904774,
+            "p50_s": 4.984696664501826,
+            "p95_s": 7.366811078748469,
+            "p99_s": 7.376068304512046,
+            "over10": 0,
+            "rejected": 389,
+            "pod_s": 62.90345019199958,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 5.200996894249511
+            },
+            "old_wait_p95_s": 5.200996894249511,
+            "first_inversions": 6,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.5170320488586233,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 26.2988626189981,
+              "ready_s": 27.765790867997566,
+              "first_assignment_s": 27.765807028998097,
+              "first_timely_end_s": null,
+              "old": {
+                "n": 65,
+                "failed": 0,
+                "p95_s": 7.377442628800054
+              }
+            },
+            "peak_ready": 2
+          },
+          {
+            "seed": 4515,
+            "offered": 789,
+            "outcomes": {
+              "success": 400,
+              "queue_full": 389
+            },
+            "timely": 10,
+            "timely_pct": 1.2674271229404308,
+            "goodput": 0.2229784015517974,
+            "p50_s": 4.990181308001411,
+            "p95_s": 7.366311441698963,
+            "p99_s": 7.371875553388199,
+            "over10": 0,
+            "rejected": 389,
+            "pod_s": 62.807667708002555,
+            "old_at_cutoff": {
+              "n": 48,
+              "failed": 0,
+              "p95_s": 5.165142374852076
+            },
+            "old_wait_p95_s": 5.165142374852076,
+            "first_inversions": 6,
+            "dispatch_inversions": 0,
+            "lag_p95_ms": 1.1561801859215843,
+            "incomplete_scrapes": 0,
+            "startup": {
+              "decision_s": 26.397322294000332,
+              "ready_s": 28.346792618998734,
+              "first_assignment_s": 28.34681037900009,
+              "first_timely_end_s": null,
+              "old": {
+                "n": 65,
+                "failed": 0,
+                "p95_s": 7.371710622198589
+              }
+            },
+            "peak_ready": 2
+          }
+        ]
+      },
+      "paired": {
+        "confirmed-fixed-local minus adaptive-fixed-local": {
+          "timely_pct": [
+            -1.9011406844106467,
+            -1.6476552598225602,
+            -2.0278833967046896,
+            -1.7743979721166032,
+            -1.9011406844106464
+          ],
+          "goodput": [
+            -0.342014244939211,
+            -0.29682619715729536,
+            -0.3650189551177674,
+            -0.31871162048700397,
+            -0.3405012266868127
+          ],
+          "p95_s": [
+            0.28927870300048397,
+            -1.1865152297021222,
+            0.2299803332502126,
+            0.34297468904732575,
+            0.3594753140987397
+          ],
+          "over10": [
+            15,
+            13,
+            16,
+            15,
+            15
+          ],
+          "rejected": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pod_s": [
+            -67.70571721399392,
+            -67.50887600000351,
+            -66.67306414100676,
+            -67.80286942899693,
+            -67.83608250099496
+          ],
+          "old_wait_p95_s": [
+            -6.212056184401079,
+            0.02604744239833945,
+            -4.277117969500796,
+            -6.21858552980011,
+            -5.829874096949606
+          ],
+          "first_inversions": [
+            -539,
+            -189,
+            -394,
+            -519,
+            -508
+          ],
+          "dispatch_inversions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "adaptive-fixed-local minus adaptive-fixed-fifo": {
+          "timely_pct": [
+            2.2813688212927756,
+            2.0278833967046896,
+            2.534854245880862,
+            2.0278833967046896,
+            2.1546261089987326
+          ],
+          "goodput": [
+            0.4088142836973768,
+            0.3633961668716494,
+            0.45413892823124125,
+            0.36323840364321613,
+            0.3848908396512024
+          ],
+          "p95_s": [
+            4.523691257750947,
+            6.048676714400785,
+            4.626775906548564,
+            4.489703682302029,
+            4.491102174448866
+          ],
+          "over10": [
+            25,
+            28,
+            24,
+            25,
+            24
+          ],
+          "rejected": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pod_s": [
+            -1.791675563013996,
+            -2.1173930160039163,
+            -2.2016878870017536,
+            -1.5091706979983428,
+            0.021676212996680988
+          ],
+          "old_wait_p95_s": [
+            6.113002100652373,
+            -0.06008450579920499,
+            4.1931574106505645,
+            6.152447242401102,
+            5.761026321348798
+          ],
+          "first_inversions": [
+            2510,
+            2173,
+            2377,
+            2499,
+            2482
+          ],
+          "dispatch_inversions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "confirmed-fixed-fifo minus adaptive-fixed-fifo": {
+          "timely_pct": [
+            0.126742712294043,
+            0.0,
+            0.1267427122940432,
+            0.0,
+            0.0
+          ],
+          "goodput": [
+            0.02220529927716139,
+            0.0007316295815663898,
+            0.021778075562123023,
+            -0.0004699860907179665,
+            -0.0003251163030557058
+          ],
+          "p95_s": [
+            0.018037630749495825,
+            0.019350739750916723,
+            0.03459453750037955,
+            0.021850236900354147,
+            0.016325213297751162
+          ],
+          "over10": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rejected": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "pod_s": [
+            -69.48457312401297,
+            -69.951290083005,
+            -69.02887211900816,
+            -69.15965853299349,
+            -67.82538111199392
+          ],
+          "old_wait_p95_s": [
+            -0.06977947509985771,
+            0.014413175349181628,
+            -0.047405897151839405,
+            -0.021855860749746547,
+            -0.04614847054817783
+          ],
+          "first_inversions": [
+            -45,
+            -28,
+            -22,
+            -36,
+            -38
+          ],
+          "dispatch_inversions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "confirmed-fixed-local minus confirmed-fixed-fifo": {
+          "timely_pct": [
+            0.2534854245880862,
+            0.3802281368821294,
+            0.3802281368821292,
+            0.2534854245880862,
+            0.2534854245880862
+          ],
+          "goodput": [
+            0.0445947394810044,
+            0.06583834013278764,
+            0.06734189755135084,
+            0.044996769246930135,
+            0.044714729267445436
+          ],
+          "p95_s": [
+            4.794932330001935,
+            4.842810744947746,
+            4.822161702298397,
+            4.810828134449,
+            4.834252275249854
+          ],
+          "over10": [
+            40,
+            41,
+            40,
+            40,
+            39
+          ],
+          "rejected": [
+            -1,
+            -1,
+            0,
+            0,
+            0
+          ],
+          "pod_s": [
+            -0.012819652994949138,
+            0.3250210669975786,
+            0.15412009099964052,
+            -0.1523815940017812,
+            0.010974823995638872
+          ],
+          "old_wait_p95_s": [
+            -0.02927460864884779,
+            -0.04845023875004717,
+            -0.03655466169839183,
+            -0.04428242664926074,
+            -0.022699305052629626
+          ],
+          "first_inversions": [
+            2016,
+            2012,
+            2005,
+            2016,
+            2012
+          ],
+          "dispatch_inversions": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "replay": []
+    }
+  },
+  "recovery_minus_unrecovered": {
+    "adaptive-fixed-local": {
+      "timely_pct": [
+        58.68187579214195,
+        3.929024081115335,
+        61.21673003802281,
+        65.39923954372624,
+        59.44233206590621
+      ],
+      "goodput": [
+        10.492514286323518,
+        0.7048942270549546,
+        10.959738237303558,
+        11.689459900951016,
+        10.618595485083778
+      ],
+      "p95_s": [
+        -8.39373296210179,
+        -9.503535312801791,
+        -8.579847017148122,
+        -8.462140533151437,
+        -8.468819312199964
+      ],
+      "over10": [
+        -25,
+        -28,
+        -24,
+        -25,
+        -24
+      ],
+      "rejected": [
+        -345,
+        -147,
+        -358,
+        -370,
+        -352
+      ],
+      "pod_s": [
+        -25.541906499995093,
+        -1.8936901110064355,
+        -12.230987742012076,
+        -12.878607667003962,
+        -34.42544596398875
+      ],
+      "old_wait_p95_s": [
+        -7.439981478700427,
+        -1.1056082651019095,
+        -5.503794598549939,
+        -7.47210603850035,
+        -7.042508007350442
+      ],
+      "first_inversions": [
+        561,
+        -1853,
+        816,
+        664,
+        710
+      ],
+      "dispatch_inversions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "adaptive-fixed-fifo": {
+      "timely_pct": [
+        59.315589353612175,
+        23.8276299112801,
+        58.808618504436,
+        60.329531051964516,
+        60.836501901140686
+      ],
+      "goodput": [
+        10.620898016369596,
+        4.26652423873021,
+        10.539367341253294,
+        10.782568274062054,
+        10.866881491978354
+      ],
+      "p95_s": [
+        -3.9532291683510263,
+        -3.69370749915106,
+        -3.9279468414002623,
+        -3.946467482847403,
+        -3.993541738050407
+      ],
+      "over10": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejected": [
+        -348,
+        -241,
+        -346,
+        -357,
+        -354
+      ],
+      "pod_s": [
+        -17.504273013015336,
+        -26.26309268600744,
+        -18.15971464200993,
+        -18.496311510996748,
+        -36.80224126199755
+      ],
+      "old_wait_p95_s": [
+        -1.3171720102491231,
+        -1.1318483847993779,
+        -1.2947096066011001,
+        -1.367688203397483,
+        -1.2959245736497906
+      ],
+      "first_inversions": [
+        38,
+        93,
+        34,
+        -4,
+        45
+      ],
+      "dispatch_inversions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "confirmed-fixed-local": {
+      "timely_pct": [
+        56.65399239543726,
+        5.449936628643853,
+        59.18884664131813,
+        62.10392902408112,
+        61.72370088719899
+      ],
+      "goodput": [
+        10.1368442381104,
+        0.9795102311051371,
+        10.600919418822306,
+        11.10128708819785,
+        11.033409848257264
+      ],
+      "p95_s": [
+        -8.728393727503677,
+        -8.51994874239972,
+        -8.809513418797176,
+        -8.805143224199671,
+        -8.812500709349841
+      ],
+      "over10": [
+        -40,
+        -41,
+        -40,
+        -40,
+        -39
+      ],
+      "rejected": [
+        -335,
+        -156,
+        -345,
+        -356,
+        -353
+      ],
+      "pod_s": [
+        41.294514417000755,
+        65.23264236700561,
+        37.32936746499763,
+        37.129569656997774,
+        35.035409741005424
+      ],
+      "old_wait_p95_s": [
+        -1.2490757278514142,
+        -1.2194182862522207,
+        -1.233442246200866,
+        -1.2566022451021128,
+        -1.207987883150417
+      ],
+      "first_inversions": [
+        1179,
+        -1688,
+        1192,
+        1194,
+        1202
+      ],
+      "dispatch_inversions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "confirmed-fixed-fifo": {
+      "timely_pct": [
+        53.48542458808618,
+        5.32319391634981,
+        58.174904942965775,
+        59.82256020278833,
+        60.836501901140686
+      ],
+      "goodput": [
+        9.570589625006305,
+        0.9543837480633185,
+        10.415612309405939,
+        10.704105103317298,
+        10.86572163813453
+      ],
+      "p95_s": [
+        -3.9163480799990795,
+        -3.7014012765508597,
+        -3.9837962795016213,
+        -3.9588777356502765,
+        -4.009619342448604
+      ],
+      "over10": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejected": [
+        -335,
+        -151,
+        -344,
+        -358,
+        -354
+      ],
+      "pod_s": [
+        37.802335441010655,
+        65.57271310799842,
+        51.247119681003824,
+        52.4169627490046,
+        48.70963964099428
+      ],
+      "old_wait_p95_s": [
+        -1.2723136293494464,
+        -1.2990130359501562,
+        -1.2684715376501114,
+        -1.2442913260991193,
+        -1.248750897150967
+      ],
+      "first_inversions": [
+        28,
+        129,
+        54,
+        56,
+        57
+      ],
+      "dispatch_inversions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

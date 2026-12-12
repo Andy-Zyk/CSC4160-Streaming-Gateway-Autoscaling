@@ -102,7 +102,7 @@ async def wait_ready(cluster, lane, target):
 
 
 async def trial(cluster, lane, scenario, seed, output, barrier, upstream=None, *,
-                dispatch=None, strategy=None, on_sample=None):
+                dispatch=None, strategy=None, on_sample=None, stop=None):
     session = cluster.session
     target = 4 if lane == 'four' else 1
     if lane != 'cpu':
@@ -122,11 +122,24 @@ async def trial(cluster, lane, scenario, seed, output, barrier, upstream=None, *
     changes = []
     outcomes = Counter()
 
+    async def deadline(offset):
+        delay = max(0, origin + offset - time.monotonic())
+        if stop is None:
+            await asyncio.sleep(delay)
+            return False
+        try:
+            async with asyncio.timeout(delay):
+                await stop.wait()
+        except TimeoutError:
+            pass
+        return stop.is_set()
+
     async def switch_profiles():
         offset = 0
         for name, length, _ in phases:
             if offset:
-                await asyncio.sleep(max(0, origin + offset - time.monotonic()))
+                if await deadline(offset):
+                    return
                 sent = time.monotonic() - origin
                 await profile(session, lane, name, upstream)
                 changes.append(dict(planned_s=offset, sent_s=sent, ack_s=time.monotonic()-origin,
@@ -154,7 +167,8 @@ async def trial(cluster, lane, scenario, seed, output, barrier, upstream=None, *
 
     async def send(i, offset, phase, cancel):
         nonlocal good
-        await asyncio.sleep(max(0, origin + offset - time.monotonic()))
+        if await deadline(offset):
+            return
         lag = time.monotonic() - origin - offset
         pod = min(pods, key=lambda p: inflight[p], default=None)
         if dispatch is not None:
@@ -197,7 +211,7 @@ async def trial(cluster, lane, scenario, seed, output, barrier, upstream=None, *
         observer = group.create_task(monitor())
         group.create_task(switch_profiles())
         tasks = [group.create_task(send(i, *event)) for i, event in enumerate(plan)]
-        await asyncio.gather(*tasks, asyncio.sleep(duration))
+        await asyncio.gather(*tasks, deadline(duration))
         elapsed = time.monotonic() - origin
         observer.cancel()
     result = dict(lane=lane, scenario=scenario, seed=seed, elapsed_s=elapsed,
@@ -207,12 +221,16 @@ async def trial(cluster, lane, scenario, seed, output, barrier, upstream=None, *
             raise RuntimeError('Leaked reservation')
         result.update(schema=2, strategy=strategy or lane, admission=dispatch.admission,
                       routing=dispatch.routing, switches=changes)
+        if on_sample:
+            on_sample(dict(t=elapsed, final=True, stopped=bool(stop and stop.is_set()),
+                           offered=len(rows), completed=outcomes['success'], timely=good,
+                           rejected=outcomes['queue_full']))
     path = output / f'{scenario}-{seed}-{lane}.json.gz'
     with gzip.open(path.with_suffix('.tmp'), 'wt') as f:
         json.dump(result, f, separators=(',', ':'))
     path.with_suffix('.tmp').replace(path)
     counts = Counter(r['outcome'] for r in rows)
-    print(path.name, counts, 'max ready', max(s['ready'] for s in samples), flush=True)
+    print(path.name, counts, 'max ready', max((s['ready'] for s in samples), default=0), flush=True)
 
 
 async def run(args):
