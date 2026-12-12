@@ -6,15 +6,17 @@ from statistics import median
 from aiohttp import ClientSession, web
 
 from src.cluster import Cluster
-from src.policy import AdaptivePolicy, Policy
+from src.policy import AdaptivePolicy, ConfirmedPolicy, Policy
 
 LIVE = {}
 
 
-async def watch(cluster, lane, origin, duration=float('inf')):
-    policy = Policy(guard=lane != 'concurrency', threshold=.32 if lane == 'sensitive' else .16)
-    if lane == 'adaptive':
-        policy = AdaptivePolicy()
+async def watch(cluster, lane, origin, duration=float('inf'), *, dispatch=None, strategy=None):
+    policies = {'guard': Policy(), 'concurrency': Policy(guard=False),
+                'sensitive': Policy(threshold=.32), 'adaptive': AdaptivePolicy(),
+                'confirmed': ConfirmedPolicy()}
+    strategy = strategy or lane
+    policy = policies.get(strategy)
     previous_cpu = {}
     next_tick = 0
     while True:
@@ -31,30 +33,44 @@ async def watch(cluster, lane, origin, duration=float('inf')):
             previous_cpu[pod] = now, m['cpu_seconds']
         previous_cpu = {pod: previous_cpu[pod] for pod in observed}
         values = list(observed.values())
-        outstanding = sum(m['outstanding'] for m in values)
+        sampled = sum(m['outstanding'] for m in values)
+        ledger = {}
+        if dispatch is not None:
+            dispatch.update(pods)
+            ledger = dispatch.snapshot()
+            ledger['oldest_s'] = max([ledger['oldest_s']] +
+                                     [m.get('oldest_wait_s', 0) for m in values])
+            ledger['gateway_outstanding'] = sampled
+            ledger['pod_active'] = {p: m['active'] for p, m in observed.items()}
+            ledger['pod_waiting'] = {p: m['outstanding'] - m['active'] for p, m in observed.items()}
+        outstanding = ledger.pop('outstanding', sampled)
         active = sum(m['active'] for m in values)
         peak = max((m['peak_rss_kib'] for m in values), default=0)
         stages = {k: median([m[k] for m in values if m[k] > 0] or [0])
                   for k in ('upstream', 'queue', 'gap')}
+        fresh = dict(fresh_count=sum(m.get('fresh_count', 0) for m in values),
+                     fresh_max=max((m.get('fresh_max', 0) for m in values), default=0))
         reason = 'observe'
         target = desired
         if now >= next_tick and now < duration and len(observed) == len(pods) == desired:
             next_tick = now + 1.9
-            if lane in ('guard', 'concurrency', 'sensitive', 'adaptive'):
+            if policy is not None:
                 pressure = max(cpu, default=0) >= .35 or peak >= 100 * 1024
                 target, reason = policy.decide(
                     now, desired, outstanding, pressure=pressure,
-                    throttled=any(m['throttled'] for m in values), **stages)
-            elif lane == 'plus' and now >= 4:
+                    throttled=any(m['throttled'] for m in values), **stages,
+                    **(fresh if strategy == 'confirmed' else {}))
+            elif strategy == 'plus' and now >= 4:
                 target, reason = 2, 'paired-step'
-            if lane == 'adaptive' and reason == 'hold':
+            if strategy in ('adaptive', 'confirmed') and reason == 'hold':
                 next_tick = now + .45
             if target != desired:
                 await cluster.scale(lane, target)
         sample = dict(t=now, ready=len(pods), scheduled=scheduled, desired=desired,
                       target=target, reason=reason, outstanding=outstanding,
-                      queued=outstanding - active, cpu=sum(cpu), peak_rss_kib=peak,
-                      observed=len(observed), **stages)
+                      queued=sampled - active + ledger.get('ingress', 0),
+                      cpu=sum(cpu), peak_rss_kib=peak,
+                      observed=len(observed), **stages, **fresh, **ledger)
         yield pods, sample
         await asyncio.sleep(.48)
 
@@ -63,7 +79,7 @@ async def expose(request):
     lines = []
     for lane, sample in LIVE.items():
         for key, value in sample.items():
-            if key != 'reason':
+            if isinstance(value, (int, float)):
                 lines.append(f'lab_{key}{{lane="{lane}"}} {value}')
         reason = sample['reason']
         lines.append(f'lab_action{{lane="{lane}",reason="{reason}"}} 1')

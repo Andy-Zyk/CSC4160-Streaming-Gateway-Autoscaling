@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gateway trace explorer · CSC4160</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f3;color:#172342;font:1rem/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#172342;color:white}header>div,main,footer{width:min(1200px,93%);margin:auto;container-type:inline-size}
+header>div,.row,.tools,.keys{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header>div{padding:17px 0;font-weight:650}header svg{width:32px}header span{margin-left:auto;color:#c6d4dd;font-size:.87rem;font-weight:400}
+main{padding-top:30px}h1{font-size:clamp(1.85rem,1.2rem + 2vw,2.8rem);letter-spacing:-.04em;margin:0 0 4px;line-height:1.15}
+p{margin:0;color:#506378}.row{justify-content:space-between}button,select{font:inherit;font-weight:600;color:inherit;min-height:42px;border:1px solid #c6d0d7;border-radius:8px;background:white;padding:7px 13px;cursor:pointer}
+button{background:#51449e;color:white;border-color:#51449e;min-width:96px}button:hover{background:#302775}
+:focus-visible{outline:3px solid #235ec2;outline-offset:3px}input{accent-color:#51449e;flex:1;min-width:90px;min-height:36px;cursor:pointer}
+label,caption{font-size:.88rem;color:#4e6072}select{display:block;color:#182c40;font-size:.97rem}
+section,article{border:1px solid #dce3e8;background:white;border-radius:14px;padding:20px 24px;min-width:0}
+section{margin-top:20px}h2{font-size:1.12rem;margin:0;letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin-top:16px}
+.keys{font-size:.83rem;gap:18px}.keys span:before,th[scope=row]:before{content:'';display:inline-block;background:var(--c);width:10px;height:10px;border-radius:3px;margin-right:7px}
+#clock{font:600 1rem Consolas,monospace}#phase{font-weight:600;color:#51449e}
+.chart svg{display:block;width:100%;font:13px "Segoe UI",sans-serif;overflow:visible;margin:14px 0 4px}
+.note{font-size:.9rem;min-height:2.8em}.status{border-left:3px solid #51449e;padding:6px 12px;background:#f4f1fc;font-size:.95rem}
+#scrub{margin:12px 0}.wrap{overflow:auto;margin-top:10px}table{border-collapse:separate;border-spacing:0;width:100%;text-align:right;font-size:.97rem;white-space:nowrap}
+th,td{border-bottom:1px solid #ebeff2;padding:10px 12px}thead th{color:#53657a;font-size:.85rem;font-weight:600}tbody th,thead th:first-child{position:sticky;left:0;text-align:left;background:white}
+tbody tr:first-child>*{background:#f1effc}caption{text-align:left;caption-side:bottom;padding:12px 0 0}
+footer{padding:22px 0 32px;color:#52677a;font-size:.87rem}a{color:#51449e}small{color:#53657a}
+@container(width < 870px){.grid{grid-template-columns:1fr}section,article{padding:16px}.tools{gap:8px}}
+@container(width < 510px){
+ #scrub input{order:3;flex-basis:100%}.keys{gap:8px}.chart svg{font-size:17px}
+ #ready svg{font-size:22px}header span{margin-left:0}
+ .row>.tools{width:100%}.tools label{flex:1 0 6rem}.tools label:first-child{flex:2 0 9.5rem}
+ select{width:100%}
+}
+@media(prefers-color-scheme:dark){
+ body{background:#11182a;color:#f3f3fc}
+ section,article,select,tbody th,thead th:first-child{background:#1b2540;color:#eef0fc;border-color:#3a4461}
+ p,label,small,caption,footer,thead th,.chart svg text{color:#c6cde3;fill:#c6cde3}
+ .status,tbody tr:first-child>*{background:#312e53}#phase,a{color:#c4bbff}
+ .chart svg path[stroke="#e2e8ed"]{stroke:#414b6b}
+ .chart svg path[stroke="#142b3e"]{stroke:#fff}
+ .chart svg path[stroke="#51449e"]{stroke:#b1a5ff}
+ .chart svg path[stroke="#546683"]{stroke:#a8b8dd}
+ .chart svg path[stroke="#c45322"]{stroke:#ffad77}
+ .keys span:before,th[scope=row]:before{filter:brightness(1.8)}
+}
+</style>
+<header><div><svg viewBox="0 0 32 26" aria-hidden="true"><path d="M1 15H8L13 3L19 23L24 11H31" fill="none" stroke="#efbc87" stroke-width="3"/></svg>Streaming gateway <span>CSC4160 &nbsp; / &nbsp; K3s experiment archive</span></div></header>
+<main>
+<div class="row"><div><h1>Did the upstream recover?</h1><p>Compare three decisions on the same arrivals.</p></div>
+<div class="tools"><label>Scenario<select id="scenario"><option value="mixed">Recovery</option><option value="persistent">Still limited</option></select></label>
+<label>Paired seed<select id="seed"></select></label></div></div>
+<section><div class="row"><h2 id="phase"></h2><div class="keys"><span style="--c:#51449e">Confirmed</span><span style="--c:#c45322">Adaptive</span><span style="--c:#546683">Guard</span></div></div>
+<div class="tools" id="scrub"><button id="play">Play</button><input type="range" aria-label="Elapsed seconds" id="time" step=".01" min="0"><span id="clock"></span></div>
+<div class="status" id="action"></div></section>
+<div class="grid">
+<article><div class="row"><h2>Ready gateway replicas</h2><small>Pod count</small></div><div class="chart" id="ready"></div><p class="note" id="pods"></p></article>
+<article><div class="row"><h2>First content</h2><small>Confirmed · ms</small></div><div class="chart" id="delay"></div><p class="note" id="signal"></p></article>
+</div>
+<section><div class="row"><h2>Full trial outcomes</h2><small id="requests"></small></div>
+<div class="wrap" tabindex="0" role="region" aria-label="Trial outcomes"><table>
+<caption>Timely streams finish with all five chunks and start within 500 ms. First-content p95 uses completed streams. Replica-seconds include scheduled Pods through drain.</caption>
+<thead><tr><th scope="col">Policy</th><th scope="col">Timely</th><th scope="col">Share</th><th scope="col">First p95</th><th scope="col">Rejected</th><th scope="col">Replica-seconds</th></tr></thead><tbody id="outcomes"></tbody></table></div></section>
+</main>
+<footer>Recorded on Windows Docker Desktop · Synthetic SSE · Single node · Clock starts with measured traffic. The vertical rule marks the workload change. &nbsp; <a href="http://127.0.0.1:14160/d/streaming/streaming-gateway-experiments">Live Grafana ↗</a></footer>
+<script>
+const trials=__TRIALS__;
+const el=id=>document.getElementById(id), slider=el('time'), play=el('play');
+const colors=['#51449e','#c45322','#546683'], names=['Confirmed','Adaptive','Guard'];
+let runs, change, duration, frame, tick;
+for(const seed of Object.keys(trials.mixed)) el('seed').add(new Option(seed,seed));
+function stop(){cancelAnimationFrame(frame);frame=null;play.textContent='Play'}
+function advance(now){
+  slider.value=Math.min(duration,+slider.value+(now-tick)/1000);tick=now;draw();
+  if(+slider.value>=duration)stop();else frame=requestAnimationFrame(advance);
+}
+play.onclick=()=>{if(frame)return stop();if(+slider.value>=duration)slider.value=0;
+  tick=performance.now();play.textContent='Pause';frame=requestAnimationFrame(advance)};
+slider.oninput=()=>{stop();draw()};
+function load(){
+  stop();
+  const mode=el('scenario').value;
+  const batch=trials[mode][el('seed').value];
+  runs=['confirmed','adaptive','guard'].map(key=>batch[key]);
+  change=mode==='mixed'?15:8;
+  duration=Math.max(...runs.map(r=>r.end));slider.max=duration;slider.value=change+2;
+  el('outcomes').innerHTML=runs.map((r,i)=>'<tr><th scope="row" style="--c:'+colors[i]+'">'+names[i]+'</th>'+
+    [r.timely,(100*r.timely/r.offered).toFixed(2)+'%',(r.p95/1000).toFixed(2)+' s',r.rejected,r.seconds.toFixed(1)]
+    .map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+  el('requests').textContent=runs[0].offered+' arrivals per policy';
+  draw();
+}
+function chart(id,lines,top,ticks,t,description){
+  const w=id==='delay'?422:590, X=v=>43+(w-62)*v/duration, Y=v=>171-152*v/top;
+  let svg='<svg role="img" viewBox="0 0 '+w+' 201"><title>'+description+'</title>';
+  for(const v of ticks)svg+='<path stroke="#e2e8ed" d="M43 '+Y(v)+' H'+(w-19)+'"/><text x="32" y="'+(Y(v)+4)+'" text-anchor="end" fill="#536578">'+v+'</text>';
+  for(let s=0;s<=duration;s+=duration>30?10:5)svg+='<text x="'+X(s)+'" y="195" text-anchor="middle" fill="#536578">'+s+'s</text>';
+  svg+='<path d="M'+X(change)+' 10V171" stroke="#7c8994" stroke-dasharray="4 4"/>';
+  if(id==='delay')svg+='<path d="M43 '+Y(160)+' H'+(w-19)+'" stroke="#66788c" stroke-dasharray="3 4"/>';
+  lines.forEach(([samples,key,k],i)=>{
+    let path='';
+    for(const s of samples){
+      const v=s[key]*k;if(!v&&id==='delay')continue;
+      path+=path?' H'+X(s.t)+' V'+Y(v):'M'+X(s.t)+' '+Y(v);
+    }
+    svg+='<path d="'+path+'" stroke="'+colors[i]+'" fill="none" stroke-width="'+(i===0?3.7:2.6)+'" stroke-linejoin="round" stroke-dasharray="'+['none','8 4','3 4'][i]+'"/>';
+  });
+  svg+='<path d="M'+X(t)+' 8V171" stroke="#142b3e" stroke-width="1.5"/>';
+  el(id).innerHTML=svg+'</svg>';
+}
+function draw(){
+  const t=+slider.value, current=runs.map(r=>r.samples.findLast(s=>s.t<=t));
+  const mode=el('scenario').value, s=current[0];
+  el('clock').textContent=t.toFixed(1)+' / '+duration.toFixed(1)+' s';
+  el('phase').textContent=t<change?'Limited upstream · '+(mode==='mixed'?12:11)+' requests/s':
+    mode==='persistent'?(t<15?'Still limited · 25 requests/s':'Arrivals stopped · draining'):
+    t<32?'Recovered · 33 requests/s':t<44?'Traffic subsides · 4 requests/s':'Draining';
+  const action=runs[0].samples.findLast(p=>p.t<=t&&p.reason!=='observe');
+  el('action').textContent=action?'Confirmed at '+action.t.toFixed(2)+' s   ·   '+action.reason.toUpperCase()+
+    '   ·   '+action.desired+' → '+action.target+' requested   ·   '+action.queued+' waiting at decision':'Waiting for the first decision';
+  const podText=current.map((p,i)=>names[i]+' '+(p?p.ready:'–')).join('   ·   ');
+  el('pods').textContent=podText;
+  const info=s?'Recent maximum '+Math.round(s.fresh_max*1000)+' ms ('+s.fresh_count+' samples) · 4 s median '+Math.round(s.upstream*1000)+' ms':'No sample yet';
+  el('signal').textContent=info+'. Solid purple shows recent delays. Orange dashes show the median. Threshold 160 ms.';
+  chart('ready',runs.map(r=>[r.samples,'ready',1]),4,[0,1,2,3,4],t,podText);
+  const peak=Math.max(300,...runs[0].samples.map(p=>Math.max(p.fresh_max,p.upstream)*1000));
+  chart('delay',[[runs[0].samples,'fresh_max',1000],[runs[0].samples,'upstream',1000]],peak,[0,80,160,240,Math.round(peak)],t,info);
+}
+el('scenario').onchange=load;el('seed').onchange=load;load();
+</script>
+</html>

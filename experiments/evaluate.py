@@ -7,7 +7,7 @@ from pathlib import Path
 from statistics import mean
 
 from experiments.analyze import percentile, summarize
-from src.lab import FOLLOWUP, LANES, SCENARIOS, trace
+from src.lab import FOLLOWUP, LANES, SCENARIOS, WORKLOADS, trace
 
 
 def integrate(samples, elapsed, field):
@@ -53,7 +53,7 @@ def metrics(trial):
     stats['actions'] = Counter(s['reason'] for s in samples if s['reason'] != 'observe')
     stats['pods_serving'] = len({r['pod'] for r in rows if r['pod']})
     stats['phase_slo'] = [mean(timely(r) for r in rows if r['phase'] == i)
-                          for i in range(len(SCENARIOS[trial['scenario']]))]
+                          for i in range(len(WORKLOADS[trial['scenario']]))]
     return stats
 
 
@@ -62,21 +62,24 @@ def read(path):
         return json.load(f)
 
 
-def evaluate(root, seeds):
+def evaluate(root, seeds, scenarios=SCENARIOS, lanes=LANES):
+    for keys in (seeds, scenarios, lanes):
+        if not keys or len(keys) != len(set(keys)):
+            raise ValueError('Expected non-empty, unique trial identifiers')
     results = {}
-    for scenario in SCENARIOS:
-        runs = {lane: [] for lane in LANES}
+    for scenario in scenarios:
+        runs = {lane: [] for lane in lanes}
         effects = []
         for seed in seeds:
             pair = {}
-            for lane in LANES:
+            for lane in lanes:
                 trial = read(root / f'{scenario}-{seed}-{lane}.json.gz')
                 if (trial['lane'], trial['scenario'], trial['seed']) != (lane, scenario, seed):
                     raise ValueError('Wrong trial metadata')
                 runs[lane].append(dict(seed=seed, **metrics(trial)))
                 if lane in ('one', 'plus'):
                     pair[lane] = trial
-            if not pair:
+            if len(pair) != 2:
                 continue
             samples = pair['plus']['samples']
             decision = next(s['t'] for s in samples if s['target'] == 2)
@@ -89,14 +92,17 @@ def evaluate(root, seeds):
     return results
 
 
-def report(results):
+def report(results, local=False):
+    allocation = 'enabled s' if local else 'scheduled s'
     for scenario, group in results.items():
-        print(f'\n{scenario:12}   SLO %  errors %   good/s   p95 ms   scheduled s')
+        print(f'\n{scenario:12}   SLO %  errors %   good/s   p95 ms   {allocation}')
         for lane, runs in group['runs'].items():
+            p95s = [r['first_p95_ms'] for r in runs]
+            latency = f'{mean(p95s):8.1f}' if None not in p95s else '     n/a'
             print(f"{lane:12} {mean(r['slo_fraction'] for r in runs)*100:7.2f}"
                   f" {mean(r['error_fraction'] for r in runs)*100:9.2f}"
                   f" {mean(r['slo_goodput'] for r in runs):8.2f}"
-                  f" {mean(r['first_p95_ms'] for r in runs):8.1f}"
+                  f" {latency}"
                   f" {mean(r['scheduled_seconds'] for r in runs):13.1f}")
         if group['replay']:
             print('Additional timely replies after +1:', [e['extra_timely'] for e in group['replay']])
@@ -107,9 +113,25 @@ if __name__ == '__main__':
     followup = LANES == FOLLOWUP
     directory = 'replication' if followup else 'formal'
     parser.add_argument('--input', type=Path, default=Path('results') / directory)
-    parser.add_argument('--output', type=Path, default=Path('results') / (directory + '.json'))
-    parser.add_argument('--seeds', type=int, nargs='+', default=list(range(4211, 4216) if followup else range(4161, 4166)))
+    parser.add_argument('--output', type=Path)
+    parser.add_argument('--seeds', type=int, nargs='+')
+    parser.add_argument('--scenarios', choices=WORKLOADS, nargs='+')
+    parser.add_argument('--lanes', choices=sorted(set(LANES + FOLLOWUP + ('confirmed',))), nargs='+')
     args = parser.parse_args()
-    result = evaluate(args.input, args.seeds)
-    args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
-    report(result)
+    manifest = args.input / 'manifest.json'
+    config = json.loads(manifest.read_text()) if manifest.exists() else {}
+    local = config.get('backend') == 'loopback-prestarted'
+    defaults = range(4211, 4216) if followup else range(4161, 4166)
+    result = evaluate(args.input, args.seeds or config.get('seeds', defaults),
+                      args.scenarios or config.get('scenarios', SCENARIOS),
+                      args.lanes or config.get('lanes', LANES))
+    output = args.output
+    if output is None:
+        # Never replace a published summary with a partial or local experiment.
+        if local or args.input != Path('results') / directory or any(
+                (args.seeds, args.scenarios, args.lanes)):
+            output = args.input / 'summary.json'
+        else:
+            output = Path('results') / (directory + '.json')
+    output.write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
+    report(result, local)

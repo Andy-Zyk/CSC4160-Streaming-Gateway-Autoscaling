@@ -17,3 +17,13 @@ results/*
 !results/overview.png
 !results/drain.json
 !results/metadata.json
+!results/windows/
+results/windows/**
+!results/windows/mixed/
+!results/windows/persistent/
+!results/windows/*/manifest.json
+!results/windows/*/*.json.gz
+!results/windows/comparison.png
+!results/validation/
+!results/validation.json
+!results/explorer.html

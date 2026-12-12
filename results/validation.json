@@ -1,0 +1,1180 @@
+{
+  "mixed": {
+    "runs": {
+      "guard": [
+        {
+          "seed": 4301,
+          "offered": 789,
+          "success": 765,
+          "error_fraction": 0.03041825095057038,
+          "slo_fraction": 0.6083650190114068,
+          "throughput": 17.380105856964395,
+          "slo_goodput": 10.905164459271777,
+          "first_p50_ms": 42.21374899998409,
+          "first_p95_ms": 3365.5265424000104,
+          "completion_p95_ms": 3551.402251399997,
+          "lag_p95_ms": 1.2152853935084804,
+          "elapsed_s": 44.015842383000006,
+          "outcomes": {
+            "success": 765,
+            "queue_full": 24
+          },
+          "timely": 480,
+          "gap_p95_ms": 51.30250100000353,
+          "ready_seconds": 96.98073348699995,
+          "scheduled_seconds": 110.58062547500003,
+          "desired_seconds": 102.81325904699997,
+          "cpu_seconds": 1.4898832960809063,
+          "max_ready": 4,
+          "peak_pod_rss_mib": 40.59765625,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 3,
+            "hold": 7,
+            "probe": 1,
+            "queue": 1,
+            "stabilize": 8,
+            "drain": 2,
+            "concurrency": 1
+          },
+          "pods_serving": 4,
+          "phase_slo": [
+            0.06111111111111111,
+            0.750445632798574,
+            1
+          ]
+        },
+        {
+          "seed": 4302,
+          "offered": 789,
+          "success": 765,
+          "error_fraction": 0.03041825095057038,
+          "slo_fraction": 0.6096324461343473,
+          "throughput": 17.376615334624912,
+          "slo_goodput": 10.92568885745697,
+          "first_p50_ms": 42.08149199996569,
+          "first_p95_ms": 3358.4413247999905,
+          "completion_p95_ms": 3538.647006600001,
+          "lag_p95_ms": 1.0731107612574673,
+          "elapsed_s": 44.024684052,
+          "outcomes": {
+            "success": 765,
+            "queue_full": 24
+          },
+          "timely": 481,
+          "gap_p95_ms": 51.268038799992155,
+          "ready_seconds": 99.92631704299998,
+          "scheduled_seconds": 110.607021842,
+          "desired_seconds": 104.79213916799995,
+          "cpu_seconds": 1.4108149092020155,
+          "max_ready": 4,
+          "peak_pod_rss_mib": 40.73828125,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 4,
+            "hold": 7,
+            "probe": 1,
+            "queue": 1,
+            "stabilize": 8,
+            "drain": 2
+          },
+          "pods_serving": 4,
+          "phase_slo": [
+            0.06111111111111111,
+            0.7522281639928698,
+            1
+          ]
+        },
+        {
+          "seed": 4303,
+          "offered": 789,
+          "success": 772,
+          "error_fraction": 0.021546261089987362,
+          "slo_fraction": 0.6299112801013942,
+          "throughput": 17.52285914276286,
+          "slo_goodput": 11.280908023255366,
+          "first_p50_ms": 42.028819999984535,
+          "first_p95_ms": 3325.7428753999893,
+          "completion_p95_ms": 3520.4809528999967,
+          "lag_p95_ms": 1.0485192543860933,
+          "elapsed_s": 44.056737185999964,
+          "outcomes": {
+            "success": 772,
+            "queue_full": 17
+          },
+          "timely": 497,
+          "gap_p95_ms": 51.07669350002482,
+          "ready_seconds": 97.03797149299999,
+          "scheduled_seconds": 110.1549673749999,
+          "desired_seconds": 102.39545983700003,
+          "cpu_seconds": 1.3560981449780025,
+          "max_ready": 4,
+          "peak_pod_rss_mib": 40.66796875,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 3,
+            "hold": 7,
+            "probe": 1,
+            "queue": 1,
+            "stabilize": 8,
+            "drain": 2,
+            "concurrency": 1
+          },
+          "pods_serving": 5,
+          "phase_slo": [
+            0.06111111111111111,
+            0.7807486631016043,
+            1
+          ]
+        },
+        {
+          "seed": 4304,
+          "offered": 789,
+          "success": 778,
+          "error_fraction": 0.013941698352344711,
+          "slo_fraction": 0.6501901140684411,
+          "throughput": 17.63645264494762,
+          "slo_goodput": 11.629177643776517,
+          "first_p50_ms": 42.03743899998358,
+          "first_p95_ms": 3354.1532167999717,
+          "completion_p95_ms": 3533.620326350038,
+          "lag_p95_ms": 1.0580367009037417,
+          "elapsed_s": 44.113179428000024,
+          "outcomes": {
+            "success": 778,
+            "queue_full": 11
+          },
+          "timely": 513,
+          "gap_p95_ms": 51.4417152999755,
+          "ready_seconds": 98.89840975700008,
+          "scheduled_seconds": 110.0561525600001,
+          "desired_seconds": 102.30095725600006,
+          "cpu_seconds": 1.4510916190177459,
+          "max_ready": 4,
+          "peak_pod_rss_mib": 40.58984375,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 3,
+            "hold": 7,
+            "probe": 1,
+            "queue": 1,
+            "stabilize": 8,
+            "drain": 2,
+            "concurrency": 1
+          },
+          "pods_serving": 5,
+          "phase_slo": [
+            0.06666666666666667,
+            0.8074866310160428,
+            1
+          ]
+        },
+        {
+          "seed": 4305,
+          "offered": 789,
+          "success": 764,
+          "error_fraction": 0.03168567807351075,
+          "slo_fraction": 0.6083650190114068,
+          "throughput": 17.352785267500145,
+          "slo_goodput": 10.902273466492238,
+          "first_p50_ms": 42.1780810000314,
+          "first_p95_ms": 3375.61034874999,
+          "completion_p95_ms": 3574.867559899991,
+          "lag_p95_ms": 1.0854163590565233,
+          "elapsed_s": 44.02751421300002,
+          "outcomes": {
+            "success": 764,
+            "queue_full": 25
+          },
+          "timely": 480,
+          "gap_p95_ms": 51.25850600008448,
+          "ready_seconds": 99.80117565199998,
+          "scheduled_seconds": 110.46823535099998,
+          "desired_seconds": 104.65201593199981,
+          "cpu_seconds": 1.419193794403046,
+          "max_ready": 4,
+          "peak_pod_rss_mib": 40.703125,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 4,
+            "hold": 7,
+            "probe": 1,
+            "queue": 1,
+            "stabilize": 8,
+            "drain": 2
+          },
+          "pods_serving": 4,
+          "phase_slo": [
+            0.05555555555555555,
+            0.7522281639928698,
+            1
+          ]
+        }
+      ],
+      "adaptive": [
+        {
+          "seed": 4301,
+          "offered": 789,
+          "success": 765,
+          "error_fraction": 0.03041825095057038,
+          "slo_fraction": 0.6603295310519645,
+          "throughput": 17.3728454502233,
+          "slo_goodput": 11.831702587668415,
+          "first_p50_ms": 41.975807999989456,
+          "first_p95_ms": 3363.2501500000158,
+          "completion_p95_ms": 3553.4451958000145,
+          "lag_p95_ms": 1.0696674894521863,
+          "elapsed_s": 44.034237349999984,
+          "outcomes": {
+            "success": 765,
+            "queue_full": 24
+          },
+          "timely": 521,
+          "gap_p95_ms": 51.372751200000266,
+          "ready_seconds": 103.81116567100003,
+          "scheduled_seconds": 115.46053954400006,
+          "desired_seconds": 109.63644225400006,
+          "cpu_seconds": 1.4770678024032782,
+          "max_ready": 4,
+          "peak_pod_rss_mib": 40.59375,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 5,
+            "hold": 28,
+            "surge": 1,
+            "stabilize": 8,
+            "drain": 2
+          },
+          "pods_serving": 4,
+          "phase_slo": [
+            0.06111111111111111,
+            0.8235294117647058,
+            1
+          ]
+        },
+        {
+          "seed": 4302,
+          "offered": 789,
+          "success": 772,
+          "error_fraction": 0.021546261089987362,
+          "slo_fraction": 0.6806083650190115,
+          "throughput": 17.54211939864339,
+          "slo_goodput": 12.202225540248056,
+          "first_p50_ms": 42.00367449999476,
+          "first_p95_ms": 3349.1381645500023,
+          "completion_p95_ms": 3537.4998984000226,
+          "lag_p95_ms": 1.2580054575128214,
+          "elapsed_s": 44.00836537800001,
+          "outcomes": {
+            "success": 772,
+            "queue_full": 17
+          },
+          "timely": 537,
+          "gap_p95_ms": 51.30710395001756,
+          "ready_seconds": 101.21406233499994,
+          "scheduled_seconds": 115.28427788999994,
+          "desired_seconds": 107.53225371399998,
+          "cpu_seconds": 1.4610728097047982,
+          "max_ready": 4,
+          "peak_pod_rss_mib": 40.57421875,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 4,
+            "hold": 28,
+            "surge": 1,
+            "stabilize": 8,
+            "drain": 2,
+            "concurrency": 1
+          },
+          "pods_serving": 5,
+          "phase_slo": [
+            0.06111111111111111,
+            0.8520499108734403,
+            1
+          ]
+        },
+        {
+          "seed": 4303,
+          "offered": 789,
+          "success": 772,
+          "error_fraction": 0.021546261089987362,
+          "slo_fraction": 0.6806083650190115,
+          "throughput": 17.52849901841044,
+          "slo_goodput": 12.192751260215552,
+          "first_p50_ms": 41.958544000010534,
+          "first_p95_ms": 3332.1026477500045,
+          "completion_p95_ms": 3523.541536050008,
+          "lag_p95_ms": 1.3631554190169481,
+          "elapsed_s": 44.04256172699996,
+          "outcomes": {
+            "success": 772,
+            "queue_full": 17
+          },
+          "timely": 537,
+          "gap_p95_ms": 51.10305904996437,
+          "ready_seconds": 92.13555186400004,
+          "scheduled_seconds": 102.33504825299997,
+          "desired_seconds": 96.521715487,
+          "cpu_seconds": 1.3890653800992514,
+          "max_ready": 4,
+          "peak_pod_rss_mib": 40.53125,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 5,
+            "hold": 28,
+            "surge": 1,
+            "stabilize": 8,
+            "drain": 2
+          },
+          "pods_serving": 4,
+          "phase_slo": [
+            0.06111111111111111,
+            0.8520499108734403,
+            1
+          ]
+        },
+        {
+          "seed": 4304,
+          "offered": 789,
+          "success": 778,
+          "error_fraction": 0.013941698352344711,
+          "slo_fraction": 0.7021546261089987,
+          "throughput": 17.642382731062437,
+          "slo_goodput": 12.562827805923638,
+          "first_p50_ms": 42.00965649999944,
+          "first_p95_ms": 3343.1452401999677,
+          "completion_p95_ms": 3533.508717400019,
+          "lag_p95_ms": 1.1368521947039856,
+          "elapsed_s": 44.09835178499998,
+          "outcomes": {
+            "success": 778,
+            "queue_full": 11
+          },
+          "timely": 554,
+          "gap_p95_ms": 51.26139205002289,
+          "ready_seconds": 88.057055349,
+          "scheduled_seconds": 96.83391695199992,
+          "desired_seconds": 91.00204668599991,
+          "cpu_seconds": 1.4693389155587926,
+          "max_ready": 4,
+          "peak_pod_rss_mib": 40.53125,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 8,
+            "hold": 28,
+            "surge": 1,
+            "stabilize": 4,
+            "drain": 3
+          },
+          "pods_serving": 4,
+          "phase_slo": [
+            0.06666666666666667,
+            0.8805704099821747,
+            1
+          ]
+        },
+        {
+          "seed": 4305,
+          "offered": 789,
+          "success": 769,
+          "error_fraction": 0.025348542458808576,
+          "slo_fraction": 0.6742712294043093,
+          "throughput": 17.472618212788344,
+          "slo_goodput": 12.087689062683223,
+          "first_p50_ms": 42.06095600000026,
+          "first_p95_ms": 3371.59623480004,
+          "completion_p95_ms": 3571.401991599986,
+          "lag_p95_ms": 1.1382256193400047,
+          "elapsed_s": 44.01172111899996,
+          "outcomes": {
+            "success": 769,
+            "queue_full": 20
+          },
+          "timely": 532,
+          "gap_p95_ms": 51.167765999980475,
+          "ready_seconds": 100.81761763700013,
+          "scheduled_seconds": 113.94972682299988,
+          "desired_seconds": 106.19146174500008,
+          "cpu_seconds": 1.459846640886194,
+          "max_ready": 4,
+          "peak_pod_rss_mib": 40.53125,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 4,
+            "hold": 28,
+            "surge": 1,
+            "stabilize": 8,
+            "drain": 2,
+            "concurrency": 1
+          },
+          "pods_serving": 4,
+          "phase_slo": [
+            0.05555555555555555,
+            0.8449197860962567,
+            1
+          ]
+        }
+      ],
+      "confirmed": [
+        {
+          "seed": 4301,
+          "offered": 789,
+          "success": 765,
+          "error_fraction": 0.03041825095057038,
+          "slo_fraction": 0.6603295310519645,
+          "throughput": 17.37436573335775,
+          "slo_goodput": 11.832737970038414,
+          "first_p50_ms": 42.021105000003445,
+          "first_p95_ms": 3365.046063599999,
+          "completion_p95_ms": 3552.585292800006,
+          "lag_p95_ms": 1.0637743830244515,
+          "elapsed_s": 44.030384287999965,
+          "outcomes": {
+            "success": 765,
+            "queue_full": 24
+          },
+          "timely": 521,
+          "gap_p95_ms": 51.312790600002245,
+          "ready_seconds": 103.79568925499998,
+          "scheduled_seconds": 115.43642920600001,
+          "desired_seconds": 109.60966303800001,
+          "cpu_seconds": 1.4640806318385253,
+          "max_ready": 4,
+          "peak_pod_rss_mib": 40.9140625,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 5,
+            "hold": 28,
+            "recovered": 1,
+            "stabilize": 8,
+            "drain": 2
+          },
+          "pods_serving": 4,
+          "phase_slo": [
+            0.06111111111111111,
+            0.8235294117647058,
+            1
+          ]
+        },
+        {
+          "seed": 4302,
+          "offered": 789,
+          "success": 771,
+          "error_fraction": 0.02281368821292773,
+          "slo_fraction": 0.6818757921419518,
+          "throughput": 17.513556164903594,
+          "slo_goodput": 12.220873173434674,
+          "first_p50_ms": 41.93200800000341,
+          "first_p95_ms": 3363.499493000006,
+          "completion_p95_ms": 3552.1875274999957,
+          "lag_p95_ms": 1.0416181834116853,
+          "elapsed_s": 44.02304093700002,
+          "outcomes": {
+            "success": 771,
+            "queue_full": 18
+          },
+          "timely": 538,
+          "gap_p95_ms": 51.58757550000814,
+          "ready_seconds": 104.2764289530001,
+          "scheduled_seconds": 115.46543769000004,
+          "desired_seconds": 109.64787230000002,
+          "cpu_seconds": 1.4627613119983804,
+          "max_ready": 4,
+          "peak_pod_rss_mib": 40.9140625,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 5,
+            "hold": 28,
+            "recovered": 1,
+            "stabilize": 8,
+            "drain": 2
+          },
+          "pods_serving": 4,
+          "phase_slo": [
+            0.06666666666666667,
+            0.8520499108734403,
+            1
+          ]
+        },
+        {
+          "seed": 4303,
+          "offered": 789,
+          "success": 772,
+          "error_fraction": 0.021546261089987362,
+          "slo_fraction": 0.6806083650190115,
+          "throughput": 17.52237957030643,
+          "slo_goodput": 12.188494597479993,
+          "first_p50_ms": 41.93639299998608,
+          "first_p95_ms": 3329.7989775999654,
+          "completion_p95_ms": 3524.628963249979,
+          "lag_p95_ms": 1.0478381578096216,
+          "elapsed_s": 44.057942981,
+          "outcomes": {
+            "success": 772,
+            "queue_full": 17
+          },
+          "timely": 537,
+          "gap_p95_ms": 51.06260569998824,
+          "ready_seconds": 100.943218607,
+          "scheduled_seconds": 114.05906339600006,
+          "desired_seconds": 106.30058089399995,
+          "cpu_seconds": 1.3669136291525312,
+          "max_ready": 4,
+          "peak_pod_rss_mib": 40.9140625,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 4,
+            "hold": 28,
+            "recovered": 1,
+            "stabilize": 8,
+            "drain": 2,
+            "concurrency": 1
+          },
+          "pods_serving": 5,
+          "phase_slo": [
+            0.06111111111111111,
+            0.8520499108734403,
+            1
+          ]
+        },
+        {
+          "seed": 4304,
+          "offered": 789,
+          "success": 778,
+          "error_fraction": 0.013941698352344711,
+          "slo_fraction": 0.7021546261089987,
+          "throughput": 17.637920088100852,
+          "slo_goodput": 12.559650037028113,
+          "first_p50_ms": 41.95849999999268,
+          "first_p95_ms": 3350.97976605,
+          "completion_p95_ms": 3528.968019950011,
+          "lag_p95_ms": 1.080480581073928,
+          "elapsed_s": 44.109509290999995,
+          "outcomes": {
+            "success": 778,
+            "queue_full": 11
+          },
+          "timely": 554,
+          "gap_p95_ms": 51.248624599952564,
+          "ready_seconds": 105.523906135,
+          "scheduled_seconds": 114.29518652699994,
+          "desired_seconds": 108.46884290199995,
+          "cpu_seconds": 1.4815696369520386,
+          "max_ready": 4,
+          "peak_pod_rss_mib": 40.9140625,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 5,
+            "hold": 28,
+            "recovered": 1,
+            "stabilize": 8,
+            "drain": 2
+          },
+          "pods_serving": 4,
+          "phase_slo": [
+            0.06666666666666667,
+            0.8805704099821747,
+            1
+          ]
+        },
+        {
+          "seed": 4305,
+          "offered": 789,
+          "success": 769,
+          "error_fraction": 0.025348542458808576,
+          "slo_fraction": 0.6742712294043093,
+          "throughput": 17.467246073481185,
+          "slo_goodput": 12.083972576192446,
+          "first_p50_ms": 42.04817500010449,
+          "first_p95_ms": 3377.667328000007,
+          "completion_p95_ms": 3567.9317269999697,
+          "lag_p95_ms": 1.0612481066473833,
+          "elapsed_s": 44.025257144999955,
+          "outcomes": {
+            "success": 769,
+            "queue_full": 20
+          },
+          "timely": 532,
+          "gap_p95_ms": 51.479577999975845,
+          "ready_seconds": 104.75802623499987,
+          "scheduled_seconds": 115.46724111299989,
+          "desired_seconds": 109.64836842299997,
+          "cpu_seconds": 1.4673359548976506,
+          "max_ready": 4,
+          "peak_pod_rss_mib": 40.9140625,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 5,
+            "hold": 28,
+            "recovered": 1,
+            "stabilize": 8,
+            "drain": 2
+          },
+          "pods_serving": 4,
+          "phase_slo": [
+            0.05555555555555555,
+            0.8449197860962567,
+            1
+          ]
+        }
+      ]
+    },
+    "replay": []
+  },
+  "persistent": {
+    "runs": {
+      "guard": [
+        {
+          "seed": 4301,
+          "offered": 263,
+          "success": 199,
+          "error_fraction": 0.2433460076045627,
+          "slo_fraction": 0.060836501901140684,
+          "throughput": 8.867737093783957,
+          "slo_goodput": 0.7129838869374036,
+          "first_p50_ms": 2791.7274960000213,
+          "first_p95_ms": 7342.668747700026,
+          "completion_p95_ms": 7545.305751299991,
+          "lag_p95_ms": 1.6145038639109512,
+          "elapsed_s": 22.440899847999958,
+          "outcomes": {
+            "success": 199,
+            "queue_full": 64
+          },
+          "timely": 16,
+          "gap_p95_ms": 51.92023569996991,
+          "ready_seconds": 22.440899847999958,
+          "scheduled_seconds": 22.440899847999958,
+          "desired_seconds": 22.440899847999958,
+          "cpu_seconds": 0.3682113471519071,
+          "max_ready": 1,
+          "peak_pod_rss_mib": 40.39453125,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 1,
+            "hold": 7
+          },
+          "pods_serving": 1,
+          "phase_slo": [
+            0.18181818181818182,
+            0
+          ]
+        },
+        {
+          "seed": 4302,
+          "offered": 263,
+          "success": 200,
+          "error_fraction": 0.2395437262357415,
+          "slo_fraction": 0.057034220532319393,
+          "throughput": 8.885063850736135,
+          "slo_goodput": 0.6663797888052101,
+          "first_p50_ms": 2825.42468150001,
+          "first_p95_ms": 7332.104991950002,
+          "completion_p95_ms": 7536.012142949998,
+          "lag_p95_ms": 1.0761038189471606,
+          "elapsed_s": 22.509686295999984,
+          "outcomes": {
+            "success": 200,
+            "queue_full": 63
+          },
+          "timely": 15,
+          "gap_p95_ms": 51.467529800029865,
+          "ready_seconds": 22.509686295999984,
+          "scheduled_seconds": 22.509686295999984,
+          "desired_seconds": 22.509686295999984,
+          "cpu_seconds": 0.35818445035900087,
+          "max_ready": 1,
+          "peak_pod_rss_mib": 40.39453125,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 1,
+            "hold": 7
+          },
+          "pods_serving": 1,
+          "phase_slo": [
+            0.17045454545454544,
+            0
+          ]
+        },
+        {
+          "seed": 4303,
+          "offered": 263,
+          "success": 200,
+          "error_fraction": 0.2395437262357415,
+          "slo_fraction": 0.060836501901140684,
+          "throughput": 8.897048552034038,
+          "slo_goodput": 0.711763884162723,
+          "first_p50_ms": 2804.8772310000345,
+          "first_p95_ms": 7330.451136900016,
+          "completion_p95_ms": 7532.752851450007,
+          "lag_p95_ms": 1.807546890696086,
+          "elapsed_s": 22.479364795000038,
+          "outcomes": {
+            "success": 200,
+            "queue_full": 63
+          },
+          "timely": 16,
+          "gap_p95_ms": 51.79758844999185,
+          "ready_seconds": 22.479364795000038,
+          "scheduled_seconds": 22.479364795000038,
+          "desired_seconds": 22.479364795000038,
+          "cpu_seconds": 0.3455086544290316,
+          "max_ready": 1,
+          "peak_pod_rss_mib": 40.39453125,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 1,
+            "hold": 7
+          },
+          "pods_serving": 1,
+          "phase_slo": [
+            0.18181818181818182,
+            0
+          ]
+        },
+        {
+          "seed": 4304,
+          "offered": 263,
+          "success": 199,
+          "error_fraction": 0.2433460076045627,
+          "slo_fraction": 0.057034220532319393,
+          "throughput": 8.867144170760243,
+          "slo_goodput": 0.6683777013135862,
+          "first_p50_ms": 2764.7675089999666,
+          "first_p95_ms": 7338.53017960007,
+          "completion_p95_ms": 7541.135297100015,
+          "lag_p95_ms": 1.484476792185462,
+          "elapsed_s": 22.442400412999973,
+          "outcomes": {
+            "success": 199,
+            "queue_full": 64
+          },
+          "timely": 15,
+          "gap_p95_ms": 51.59342239998068,
+          "ready_seconds": 22.442400412999973,
+          "scheduled_seconds": 22.442400412999973,
+          "desired_seconds": 22.442400412999973,
+          "cpu_seconds": 0.3601529065435907,
+          "max_ready": 1,
+          "peak_pod_rss_mib": 40.39453125,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 1,
+            "hold": 7
+          },
+          "pods_serving": 1,
+          "phase_slo": [
+            0.17045454545454544,
+            0
+          ]
+        },
+        {
+          "seed": 4305,
+          "offered": 263,
+          "success": 199,
+          "error_fraction": 0.2433460076045627,
+          "slo_fraction": 0.057034220532319393,
+          "throughput": 8.83630622094578,
+          "slo_goodput": 0.6660532327346065,
+          "first_p50_ms": 2757.2011600000224,
+          "first_p95_ms": 7358.715101099983,
+          "completion_p95_ms": 7561.676643299949,
+          "lag_p95_ms": 1.0605435997032229,
+          "elapsed_s": 22.52072246299997,
+          "outcomes": {
+            "success": 199,
+            "queue_full": 64
+          },
+          "timely": 15,
+          "gap_p95_ms": 52.186104099905606,
+          "ready_seconds": 22.52072246299997,
+          "scheduled_seconds": 22.52072246299997,
+          "desired_seconds": 22.52072246299997,
+          "cpu_seconds": 0.38264952597690277,
+          "max_ready": 1,
+          "peak_pod_rss_mib": 40.39453125,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 1,
+            "hold": 7
+          },
+          "pods_serving": 1,
+          "phase_slo": [
+            0.17045454545454544,
+            0
+          ]
+        }
+      ],
+      "adaptive": [
+        {
+          "seed": 4301,
+          "offered": 263,
+          "success": 211,
+          "error_fraction": 0.19771863117870725,
+          "slo_fraction": 0.07224334600760456,
+          "throughput": 8.881912613965252,
+          "slo_goodput": 0.7997930789826531,
+          "first_p50_ms": 2328.7542999999573,
+          "first_p95_ms": 13136.510385999998,
+          "completion_p95_ms": 13338.967688499992,
+          "lag_p95_ms": 1.0919717856834763,
+          "elapsed_s": 23.75614455699997,
+          "outcomes": {
+            "success": 211,
+            "queue_full": 52
+          },
+          "timely": 19,
+          "gap_p95_ms": 51.59903449995795,
+          "ready_seconds": 64.89013806399993,
+          "scheduled_seconds": 67.34149137399993,
+          "desired_seconds": 67.34149137399993,
+          "cpu_seconds": 0.4659252501143693,
+          "max_ready": 4,
+          "peak_pod_rss_mib": 40.6875,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 4,
+            "hold": 14,
+            "surge": 1
+          },
+          "pods_serving": 4,
+          "phase_slo": [
+            0.18181818181818182,
+            0.017142857142857144
+          ]
+        },
+        {
+          "seed": 4302,
+          "offered": 263,
+          "success": 212,
+          "error_fraction": 0.19391634980988592,
+          "slo_fraction": 0.06844106463878327,
+          "throughput": 8.893666968397685,
+          "slo_goodput": 0.7551226671281053,
+          "first_p50_ms": 2281.0647370000083,
+          "first_p95_ms": 13241.578863599983,
+          "completion_p95_ms": 13444.03755429999,
+          "lag_p95_ms": 1.600669038283353,
+          "elapsed_s": 23.837186703000043,
+          "outcomes": {
+            "success": 212,
+            "queue_full": 51
+          },
+          "timely": 18,
+          "gap_p95_ms": 51.55197899997859,
+          "ready_seconds": 64.26322501100009,
+          "scheduled_seconds": 67.66728791700012,
+          "desired_seconds": 67.66728791700012,
+          "cpu_seconds": 0.46712623064298886,
+          "max_ready": 4,
+          "peak_pod_rss_mib": 40.57421875,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 4,
+            "hold": 14,
+            "surge": 1
+          },
+          "pods_serving": 4,
+          "phase_slo": [
+            0.17045454545454544,
+            0.017142857142857144
+          ]
+        },
+        {
+          "seed": 4303,
+          "offered": 263,
+          "success": 212,
+          "error_fraction": 0.19391634980988592,
+          "slo_fraction": 0.07224334600760456,
+          "throughput": 8.902713595170045,
+          "slo_goodput": 0.797884709001089,
+          "first_p50_ms": 2058.983610000013,
+          "first_p95_ms": 12760.86212584998,
+          "completion_p95_ms": 12960.96629395,
+          "lag_p95_ms": 1.069876912543144,
+          "elapsed_s": 23.812964186000045,
+          "outcomes": {
+            "success": 212,
+            "queue_full": 51
+          },
+          "timely": 19,
+          "gap_p95_ms": 51.59135259997072,
+          "ready_seconds": 64.63356837800012,
+          "scheduled_seconds": 67.55805791900019,
+          "desired_seconds": 67.55805791900019,
+          "cpu_seconds": 0.46461690607568756,
+          "max_ready": 4,
+          "peak_pod_rss_mib": 40.6875,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 4,
+            "hold": 14,
+            "surge": 1
+          },
+          "pods_serving": 4,
+          "phase_slo": [
+            0.18181818181818182,
+            0.017142857142857144
+          ]
+        },
+        {
+          "seed": 4304,
+          "offered": 263,
+          "success": 211,
+          "error_fraction": 0.19771863117870725,
+          "slo_fraction": 0.06844106463878327,
+          "throughput": 8.875564535450913,
+          "slo_goodput": 0.7571571641616893,
+          "first_p50_ms": 2022.96246100002,
+          "first_p95_ms": 12632.883290500045,
+          "completion_p95_ms": 12836.137065000003,
+          "lag_p95_ms": 1.06232212394346,
+          "elapsed_s": 23.773135687000035,
+          "outcomes": {
+            "success": 211,
+            "queue_full": 52
+          },
+          "timely": 18,
+          "gap_p95_ms": 51.95187449999139,
+          "ready_seconds": 64.52633796100008,
+          "scheduled_seconds": 67.44563651800013,
+          "desired_seconds": 67.44563651800013,
+          "cpu_seconds": 0.46159680601463055,
+          "max_ready": 4,
+          "peak_pod_rss_mib": 40.55078125,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 4,
+            "hold": 14,
+            "surge": 1
+          },
+          "pods_serving": 4,
+          "phase_slo": [
+            0.17045454545454544,
+            0.017142857142857144
+          ]
+        },
+        {
+          "seed": 4305,
+          "offered": 263,
+          "success": 211,
+          "error_fraction": 0.19771863117870725,
+          "slo_fraction": 0.06844106463878327,
+          "throughput": 8.869815603977088,
+          "slo_goodput": 0.7566667339885668,
+          "first_p50_ms": 2122.5209030000087,
+          "first_p95_ms": 13138.817581000012,
+          "completion_p95_ms": 13341.633307999986,
+          "lag_p95_ms": 1.3266934289690708,
+          "elapsed_s": 23.78854413900001,
+          "outcomes": {
+            "success": 211,
+            "queue_full": 52
+          },
+          "timely": 18,
+          "gap_p95_ms": 51.78141100003586,
+          "ready_seconds": 66.01705714200011,
+          "scheduled_seconds": 68.9270524980002,
+          "desired_seconds": 68.9270524980002,
+          "cpu_seconds": 0.48676328318677764,
+          "max_ready": 4,
+          "peak_pod_rss_mib": 40.59765625,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 4,
+            "hold": 13,
+            "surge": 1
+          },
+          "pods_serving": 4,
+          "phase_slo": [
+            0.1590909090909091,
+            0.022857142857142857
+          ]
+        }
+      ],
+      "confirmed": [
+        {
+          "seed": 4301,
+          "offered": 263,
+          "success": 199,
+          "error_fraction": 0.2433460076045627,
+          "slo_fraction": 0.060836501901140684,
+          "throughput": 8.862474791758165,
+          "slo_goodput": 0.7125607872770384,
+          "first_p50_ms": 2806.379444000015,
+          "first_p95_ms": 7345.720247599974,
+          "completion_p95_ms": 7548.53627579999,
+          "lag_p95_ms": 1.544524798845436,
+          "elapsed_s": 22.454224658000044,
+          "outcomes": {
+            "success": 199,
+            "queue_full": 64
+          },
+          "timely": 16,
+          "gap_p95_ms": 52.04415119999908,
+          "ready_seconds": 22.454224658000044,
+          "scheduled_seconds": 22.454224658000044,
+          "desired_seconds": 22.454224658000044,
+          "cpu_seconds": 0.3582587594488046,
+          "max_ready": 1,
+          "peak_pod_rss_mib": 40.9140625,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 1,
+            "hold": 27
+          },
+          "pods_serving": 1,
+          "phase_slo": [
+            0.18181818181818182,
+            0
+          ]
+        },
+        {
+          "seed": 4302,
+          "offered": 263,
+          "success": 200,
+          "error_fraction": 0.2395437262357415,
+          "slo_fraction": 0.057034220532319393,
+          "throughput": 8.887336811497988,
+          "slo_goodput": 0.6665502608623491,
+          "first_p50_ms": 2825.2767584999674,
+          "first_p95_ms": 7331.40920765,
+          "completion_p95_ms": 7533.808754699979,
+          "lag_p95_ms": 1.3838646662883032,
+          "elapsed_s": 22.503929382000024,
+          "outcomes": {
+            "success": 200,
+            "queue_full": 63
+          },
+          "timely": 15,
+          "gap_p95_ms": 51.762265550041775,
+          "ready_seconds": 22.503929382000024,
+          "scheduled_seconds": 22.503929382000024,
+          "desired_seconds": 22.503929382000024,
+          "cpu_seconds": 0.35969203505278396,
+          "max_ready": 1,
+          "peak_pod_rss_mib": 40.9140625,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 1,
+            "hold": 27
+          },
+          "pods_serving": 1,
+          "phase_slo": [
+            0.17045454545454544,
+            0
+          ]
+        },
+        {
+          "seed": 4303,
+          "offered": 263,
+          "success": 200,
+          "error_fraction": 0.2395437262357415,
+          "slo_fraction": 0.060836501901140684,
+          "throughput": 8.892658352781913,
+          "slo_goodput": 0.711412668222553,
+          "first_p50_ms": 2806.5395659999976,
+          "first_p95_ms": 7339.976150150004,
+          "completion_p95_ms": 7542.737621450018,
+          "lag_p95_ms": 1.58816562948516,
+          "elapsed_s": 22.490462589000003,
+          "outcomes": {
+            "success": 200,
+            "queue_full": 63
+          },
+          "timely": 16,
+          "gap_p95_ms": 51.8165065499943,
+          "ready_seconds": 22.490462589000003,
+          "scheduled_seconds": 22.490462589000003,
+          "desired_seconds": 22.490462589000003,
+          "cpu_seconds": 0.3435439307947312,
+          "max_ready": 1,
+          "peak_pod_rss_mib": 40.9140625,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 1,
+            "hold": 27
+          },
+          "pods_serving": 1,
+          "phase_slo": [
+            0.18181818181818182,
+            0
+          ]
+        },
+        {
+          "seed": 4304,
+          "offered": 263,
+          "success": 199,
+          "error_fraction": 0.2433460076045627,
+          "slo_fraction": 0.057034220532319393,
+          "throughput": 8.86461555130756,
+          "slo_goodput": 0.6681871018573537,
+          "first_p50_ms": 2765.036834000057,
+          "first_p95_ms": 7339.829566099934,
+          "completion_p95_ms": 7542.11327069994,
+          "lag_p95_ms": 1.6196703263652958,
+          "elapsed_s": 22.44880207700004,
+          "outcomes": {
+            "success": 199,
+            "queue_full": 64
+          },
+          "timely": 15,
+          "gap_p95_ms": 51.788878999946064,
+          "ready_seconds": 22.44880207700004,
+          "scheduled_seconds": 22.44880207700004,
+          "desired_seconds": 22.44880207700004,
+          "cpu_seconds": 0.35690709268941434,
+          "max_ready": 1,
+          "peak_pod_rss_mib": 40.9140625,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 1,
+            "hold": 27
+          },
+          "pods_serving": 1,
+          "phase_slo": [
+            0.17045454545454544,
+            0
+          ]
+        },
+        {
+          "seed": 4305,
+          "offered": 263,
+          "success": 199,
+          "error_fraction": 0.2433460076045627,
+          "slo_fraction": 0.053231939163498096,
+          "throughput": 8.854949387713527,
+          "slo_goodput": 0.622961263457233,
+          "first_p50_ms": 2739.9094769999692,
+          "first_p95_ms": 7337.266778700018,
+          "completion_p95_ms": 7541.069747200015,
+          "lag_p95_ms": 1.157784974643582,
+          "elapsed_s": 22.473307444999932,
+          "outcomes": {
+            "success": 199,
+            "queue_full": 64
+          },
+          "timely": 14,
+          "gap_p95_ms": 51.615487899960044,
+          "ready_seconds": 22.473307444999932,
+          "scheduled_seconds": 22.473307444999932,
+          "desired_seconds": 22.473307444999932,
+          "cpu_seconds": 0.3720904720661087,
+          "max_ready": 1,
+          "peak_pod_rss_mib": 40.9140625,
+          "incomplete_scrapes": 0,
+          "actions": {
+            "steady": 1,
+            "hold": 27
+          },
+          "pods_serving": 1,
+          "phase_slo": [
+            0.1590909090909091,
+            0
+          ]
+        }
+      ]
+    },
+    "replay": []
+  }
+}
