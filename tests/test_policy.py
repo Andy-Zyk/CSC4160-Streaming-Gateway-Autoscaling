@@ -1,0 +1,25 @@
+from src.policy import Policy
+
+
+def test_guard_scaling_recovery_and_pressure_override():
+    policy = Policy()
+    state = dict(ready=1, outstanding=11, upstream=.35, gap=.04, pressure=False)
+    assert policy.decide(0, **state)[0] == 1
+    assert policy.decide(2, **state)[0] == 1
+    assert policy.decide(12, **state) == (2, 'probe')
+    assert policy.decide(14, **{**state, 'ready': 2})[0] == 2
+    assert policy.decide(16, **{**state, 'upstream': .04})[0] == 4
+    assert policy.decide(18, **{**state, 'pressure': True})[0] == 4
+
+
+def test_slow_decode_alone_does_not_block_useful_scaling():
+    policy = Policy()
+    assert policy.decide(0, 1, 10, .04, .24, False) == (2, 'probe')
+    assert policy.decide(2, 2, 10, .04, .24, False)[0] == 3
+
+
+def test_concurrency_baseline_and_downscale_stabilization():
+    policy = Policy(guard=False)
+    assert policy.decide(0, 1, 11, .36, .04, False)[0] == 4
+    assert policy.decide(2, 4, 1, .04, .04, False)[0] == 4
+    assert policy.decide(10, 4, 1, .04, .04, False)[0] == 1

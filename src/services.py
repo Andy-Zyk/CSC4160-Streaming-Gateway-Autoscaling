@@ -1,0 +1,222 @@
+"""HTTP/SSE gateway and configurable upstream for controlled experiments."""
+
+import argparse
+import asyncio
+import json
+import signal
+import resource
+from collections import deque
+from statistics import median
+import time
+from pathlib import Path
+
+from aiohttp import ClientError, ClientSession, ClientTimeout, TCPConnector, web
+
+
+def emit(records, path, row):
+    if records is not None:
+        records.append(row)
+    if path:
+        with Path(path).open('a') as output:
+            output.write(json.dumps(row) + '\n')
+
+
+def make_upstream(capacity=64, first_delay=.04, gap=.04, records=None, log=None):
+    available = asyncio.Condition()
+    profiles = {'healthy': (64, .04, .04), 'limited': (4, .24, .05),
+                'decode': (64, .04, .18), 'throttle': (4, .04, .04)}
+    profile = 'initial'
+
+    async def configure(request):
+        nonlocal first_delay, gap, profile
+        name = request.match_info['name']
+        if name not in profiles:
+            raise web.HTTPBadRequest(text='Unknown workload profile')
+        async with available:
+            profile = name
+            state['capacity'], first_delay, gap = profiles[name]
+            available.notify_all()
+        return web.json_response(state)
+    state = {'active': 0, 'outstanding': 0, 'capacity': capacity}
+    app = web.Application()
+
+    async def stream(request):
+        arrival = time.perf_counter()
+        row = {'rid': request.query.get('rid', ''), 'outcome': 'cancelled'}
+        state['outstanding'] += 1
+        acquired = False
+        try:
+            async with available:
+                if profile == 'throttle' and state['active'] >= state['capacity']:
+                    row['outcome'] = 'throttled'
+                    return web.Response(status=429)
+                await available.wait_for(lambda: state['active'] < state['capacity'])
+                state['active'] += 1
+                acquired = True
+                delay, interval = first_delay, gap
+            dispatch = time.perf_counter()
+            row['queue_s'] = dispatch - arrival
+            await asyncio.sleep(delay)
+            response = web.StreamResponse(headers={'Content-Type': 'text/event-stream'})
+            await response.prepare(request)
+            for index in range(5):
+                if index:
+                    await asyncio.sleep(interval)
+                await response.write(('data: ' + json.dumps({'index': index}) + '\n\n').encode())
+            await response.write(b'event: done\ndata: {}\n\n')
+            await response.write_eof()
+            row['outcome'] = 'success'
+            return response
+        finally:
+            if acquired:
+                async with available:
+                    state['active'] -= 1
+                    available.notify(1)
+            state['outstanding'] -= 1
+            row['total_s'] = time.perf_counter() - arrival
+            emit(records, log, row)
+
+    async def metrics(request):
+        return web.json_response(state)
+
+    app.router.add_post('/profile/{name}', configure)
+    app.router.add_get('/stream', stream)
+    app.router.add_get('/metrics', metrics)
+    return app
+
+
+def make_gateway(upstream, active_limit=4, queue_limit=64, records=None, log=None):
+    slots = asyncio.Semaphore(active_limit)
+    state = {'active': 0, 'outstanding': 0, 'active_limit': active_limit,
+             'queue_limit': queue_limit}
+    app = web.Application()
+    session = None
+    recent = deque(maxlen=2048)
+    state['completed'] = 0
+    state['rejected'] = 0
+
+    async def lifecycle(app):
+        nonlocal session
+        async with ClientSession(connector=TCPConnector(limit=0),
+                                 timeout=ClientTimeout(total=20)) as session:
+            yield
+
+    app.cleanup_ctx.append(lifecycle)
+
+    async def stream(request):
+        arrival = time.perf_counter()
+        row = {'rid': request.query.get('rid', ''), 'outcome': 'cancelled',
+               'queue_s': None, 'upstream_first_s': None, 'service_s': None}
+        if state['outstanding'] >= active_limit + queue_limit:
+            state['rejected'] += 1
+            row['outcome'] = 'rejected'
+            row['total_s'] = time.perf_counter() - arrival
+            emit(records, log, row)
+            return web.Response(status=503, text='Gateway admission limit reached')
+        state['outstanding'] += 1
+        acquired = False
+        dispatch = None
+        response = None
+        try:
+            await slots.acquire()
+            acquired = True
+            state['active'] += 1
+            dispatch = time.perf_counter()
+            row['queue_s'] = dispatch - arrival
+            async with session.get(upstream.rstrip('/') + '/stream',
+                                   params={'rid': row['rid']}) as upstream_response:
+                if upstream_response.status != 200:
+                    row['outcome'] = 'throttled' if upstream_response.status == 429 else 'upstream_error'
+                    return web.Response(status=502)
+                response = web.StreamResponse(headers={'Content-Type': 'text/event-stream'})
+                await response.prepare(request)
+                previous = None
+                async for chunk in upstream_response.content:
+                    if chunk.startswith(b'data: ') and b'"index"' in chunk:
+                        now = time.perf_counter()
+                        if previous is None:
+                            row['upstream_first_s'] = now - dispatch
+                        else:
+                            row['gap_s'] = max(row.get('gap_s', 0), now - previous)
+                        previous = now
+                    await response.write(chunk)
+                await response.write_eof()
+                row['outcome'] = 'success'
+                return response
+        except asyncio.CancelledError:
+            raise
+        except (ClientError, ConnectionError, asyncio.TimeoutError) as error:
+            row['outcome'] = type(error).__name__
+            if response is not None and response.prepared:
+                request.transport.close() if request.transport else None
+                return response
+            return web.Response(status=502)
+        finally:
+            end = time.perf_counter()
+            if acquired:
+                state['active'] -= 1
+                slots.release()
+            state['outstanding'] -= 1
+            row['total_s'] = end - arrival
+            row['service_s'] = None if dispatch is None else end - dispatch
+            recent.append((end, row))
+            state['completed'] += int(row['outcome'] == 'success')
+            emit(records, log, row)
+
+    def snapshot():
+        cutoff = time.perf_counter() - 4
+        while recent and recent[0][0] < cutoff:
+            recent.popleft()
+        usage = resource.getrusage(resource.RUSAGE_SELF)
+        values = dict(state, cpu_seconds=usage.ru_utime + usage.ru_stime,
+                      peak_rss_kib=usage.ru_maxrss,
+                      throttled=sum(r['outcome'] == 'throttled' for _, r in recent))
+        for key, field in [('queue', 'queue_s'), ('upstream', 'upstream_first_s'),
+                           ('gap', 'gap_s')]:
+            samples = [r[field] for _, r in recent if r.get(field) is not None]
+            values[key] = median(samples) if samples else 0
+        return values
+
+    async def metrics(request):
+        return web.json_response(snapshot())
+
+    async def prometheus(request):
+        return web.Response(text=''.join(f'gateway_{k} {v}\n' for k, v in snapshot().items()))
+
+    app.router.add_get('/prometheus', prometheus)
+    app.router.add_get('/stream', stream)
+    app.router.add_get('/metrics', metrics)
+    return app
+
+
+async def serve(args):
+    if args.role == 'upstream':
+        app = make_upstream(args.capacity, args.first_delay, args.gap, log=args.log)
+    else:
+        app = make_gateway(args.upstream, queue_limit=args.queue_limit, log=args.log)
+    runner = web.AppRunner(app, handler_cancellation=True, access_log=None)
+    await runner.setup()
+    site = web.TCPSite(runner, args.host, args.port)
+    await site.start()
+    port = site._server.sockets[0].getsockname()[1]
+    print(json.dumps({'port': port}), flush=True)
+    stop = asyncio.Event()
+    loop = asyncio.get_running_loop()
+    for sig in (signal.SIGTERM, signal.SIGINT):
+        loop.add_signal_handler(sig, stop.set)
+    await stop.wait()
+    await runner.cleanup()
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('role', choices=['upstream', 'gateway'])
+    parser.add_argument('--host', default='127.0.0.1')
+    parser.add_argument('--port', type=int, default=0)
+    parser.add_argument('--upstream', default='')
+    parser.add_argument('--capacity', type=int, default=64)
+    parser.add_argument('--first-delay', type=float, default=.04)
+    parser.add_argument('--gap', type=float, default=.04)
+    parser.add_argument('--queue-limit', type=int, default=64)
+    parser.add_argument('--log')
+    asyncio.run(serve(parser.parse_args()))
