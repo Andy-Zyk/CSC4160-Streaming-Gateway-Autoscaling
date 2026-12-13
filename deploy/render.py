@@ -19,6 +19,8 @@ if study:
     LANES = tuple(dict.fromkeys(case.lane for batch in batches
                                 for _, cases in BLOCKS[batch] for case in cases))
     IMAGE = os.environ['STUDY_IMAGE']
+    if study == 'p1':
+        from src.p1 import LANES
 items = []
 
 

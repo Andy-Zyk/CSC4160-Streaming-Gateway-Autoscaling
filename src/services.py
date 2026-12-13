@@ -37,6 +37,7 @@ def make_upstream(capacity=64, first_delay=.04, gap=.04, records=None, log=None)
     available = asyncio.Condition()
     profiles = {'healthy': (64, .04, .04), 'limited': (4, .24, .05),
                 'decode': (64, .04, .18), 'throttle': (4, .04, .04)}
+    profiles.update({f'slots-{n}': (n, .04, .04) for n in (2, 4, 8, 16, 64)})
     profile = 'initial'
 
     async def configure(request):
