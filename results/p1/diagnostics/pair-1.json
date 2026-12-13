@@ -1,0 +1,3874 @@
+[
+  {
+    "cache": "cold",
+    "node_inventory_reported_cached": false,
+    "ack_s": 0.7016812000074424,
+    "rollout_s": 48.88114199999836,
+    "created": "2026-12-13T03:52:40Z",
+    "scheduled": "2026-12-13T03:52:40Z",
+    "ready": "2026-12-13T03:53:26Z",
+    "started": "2026-12-13T03:53:24Z",
+    "image_id": "127.0.0.1:5000/gateway@sha256:bf973a360a1aec89f2d8b0f61deb882ea178eedb9f189f84413bffc4024ffe28",
+    "pull": [
+      "Successfully pulled image \"127.0.0.1:5000/gateway:trial\" in 26.341s (26.341s including waiting). Image size: 50495115 bytes."
+    ],
+    "rows": [
+      {
+        "rid": 0,
+        "sent_s": 0.0024624769999945784,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0008042870000508628
+      },
+      {
+        "rid": 1,
+        "sent_s": 0.1255966599999283,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0006383329999835041
+      },
+      {
+        "rid": 2,
+        "sent_s": 0.2519796409999344,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00048315000003640307
+      },
+      {
+        "rid": 3,
+        "sent_s": 0.3757485269999279,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005275810000284764
+      },
+      {
+        "rid": 4,
+        "sent_s": 0.5005317760000025,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.000469130000055884
+      },
+      {
+        "rid": 5,
+        "sent_s": 0.625814814000023,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00046316899999965244
+      },
+      {
+        "rid": 6,
+        "sent_s": 0.7505606449999505,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005164010000271446
+      },
+      {
+        "rid": 7,
+        "sent_s": 0.8753964189999124,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004868299999998271
+      },
+      {
+        "rid": 8,
+        "sent_s": 1.0011771389999922,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005111510000688213
+      },
+      {
+        "rid": 9,
+        "sent_s": 1.1262172109999256,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005491610000945002
+      },
+      {
+        "rid": 10,
+        "sent_s": 1.2524994499999593,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.000543752000112363
+      },
+      {
+        "rid": 11,
+        "sent_s": 1.3895534669999279,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005304910000631935
+      },
+      {
+        "rid": 12,
+        "sent_s": 1.5003584789999422,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0006714939999028502
+      },
+      {
+        "rid": 13,
+        "sent_s": 1.6255605339999875,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.001616917000092144
+      },
+      {
+        "rid": 14,
+        "sent_s": 1.7542505769999934,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005236010000544411
+      },
+      {
+        "rid": 15,
+        "sent_s": 1.8806083979999357,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005111909999868658
+      },
+      {
+        "rid": 16,
+        "sent_s": 2.006897075999973,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.003969193999978415
+      },
+      {
+        "rid": 17,
+        "sent_s": 2.1263130319999846,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.003503482999917651
+      },
+      {
+        "rid": 18,
+        "sent_s": 2.2511938509999254,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0006176529999493141
+      },
+      {
+        "rid": 19,
+        "sent_s": 2.3761989339999445,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.001884099999983846
+      },
+      {
+        "rid": 20,
+        "sent_s": 2.5003867279999668,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005003900000701833
+      },
+      {
+        "rid": 21,
+        "sent_s": 2.626166651999938,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0008209370000713534
+      },
+      {
+        "rid": 22,
+        "sent_s": 2.750306049999949,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0008185269999785305
+      },
+      {
+        "rid": 23,
+        "sent_s": 2.875415215999965,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0006196140000156447
+      },
+      {
+        "rid": 24,
+        "sent_s": 3.000328301999957,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005329009999286427
+      },
+      {
+        "rid": 25,
+        "sent_s": 3.1261561009999923,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005612910000536431
+      },
+      {
+        "rid": 26,
+        "sent_s": 3.251006024999924,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.000687864000042282
+      },
+      {
+        "rid": 27,
+        "sent_s": 3.3766389489999256,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0008206570000766078
+      },
+      {
+        "rid": 28,
+        "sent_s": 3.500759581000011,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0006175130000656281
+      },
+      {
+        "rid": 29,
+        "sent_s": 3.625681213000007,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004984710000144332
+      },
+      {
+        "rid": 30,
+        "sent_s": 3.7505375349999213,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0007455459999619052
+      },
+      {
+        "rid": 31,
+        "sent_s": 3.8755763279999655,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0009505300000682837
+      },
+      {
+        "rid": 32,
+        "sent_s": 4.000809153999967,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005309219999389825
+      },
+      {
+        "rid": 33,
+        "sent_s": 4.125674502999914,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.000530331000049955
+      },
+      {
+        "rid": 34,
+        "sent_s": 4.250519510000004,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004064590000325552
+      },
+      {
+        "rid": 35,
+        "sent_s": 4.377611676000015,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005119509999076399
+      },
+      {
+        "rid": 36,
+        "sent_s": 4.500401870000019,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004977610000196364
+      },
+      {
+        "rid": 37,
+        "sent_s": 4.6260981949999405,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004550300000119023
+      },
+      {
+        "rid": 38,
+        "sent_s": 4.7517405199999985,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0012927370000852534
+      },
+      {
+        "rid": 39,
+        "sent_s": 4.875316655000006,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005461910000121861
+      },
+      {
+        "rid": 40,
+        "sent_s": 5.012111629999936,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0006501830000615882
+      },
+      {
+        "rid": 41,
+        "sent_s": 5.126503662999994,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0008225620000530398
+      },
+      {
+        "rid": 42,
+        "sent_s": 5.250544999999988,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0006206829999655383
+      },
+      {
+        "rid": 43,
+        "sent_s": 5.375453857000025,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0006115830000226197
+      },
+      {
+        "rid": 44,
+        "sent_s": 5.500544401999946,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.010531170000035672
+      },
+      {
+        "rid": 45,
+        "sent_s": 5.628544529999999,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0006653340000184471
+      },
+      {
+        "rid": 46,
+        "sent_s": 5.754254249999917,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0006790190000174334
+      },
+      {
+        "rid": 47,
+        "sent_s": 5.881664812999929,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.02646467300007771
+      },
+      {
+        "rid": 48,
+        "sent_s": 6.004368315999955,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0016186740000421196
+      },
+      {
+        "rid": 49,
+        "sent_s": 6.126246410000022,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004917999999634048
+      },
+      {
+        "rid": 50,
+        "sent_s": 6.251035623000007,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.01032305000001088
+      },
+      {
+        "rid": 51,
+        "sent_s": 6.376774669999918,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005514919999995982
+      },
+      {
+        "rid": 52,
+        "sent_s": 6.50058314599994,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0006040020000455115
+      },
+      {
+        "rid": 53,
+        "sent_s": 6.626452638999922,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004857600000605089
+      },
+      {
+        "rid": 54,
+        "sent_s": 6.75120287499999,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004741600000670587
+      },
+      {
+        "rid": 55,
+        "sent_s": 6.889455173999977,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004846509999651971
+      },
+      {
+        "rid": 56,
+        "sent_s": 7.00116982499992,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005211010000039096
+      },
+      {
+        "rid": 57,
+        "sent_s": 7.128435072000002,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005819020000217279
+      },
+      {
+        "rid": 58,
+        "sent_s": 7.256262751999998,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0007147349999740982
+      },
+      {
+        "rid": 59,
+        "sent_s": 7.377241862000005,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00055930200005605
+      },
+      {
+        "rid": 60,
+        "sent_s": 7.5075642509999625,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00048592000007374736
+      },
+      {
+        "rid": 61,
+        "sent_s": 7.627000028999987,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005180110000537752
+      },
+      {
+        "rid": 62,
+        "sent_s": 7.750787781999975,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00046422000002621644
+      },
+      {
+        "rid": 63,
+        "sent_s": 7.891224057999921,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0007301450000340992
+      },
+      {
+        "rid": 64,
+        "sent_s": 8.010679234000008,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.000494041000024481
+      },
+      {
+        "rid": 65,
+        "sent_s": 8.139421753999954,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005964519999679396
+      },
+      {
+        "rid": 66,
+        "sent_s": 8.25033039799996,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005406210000273859
+      },
+      {
+        "rid": 67,
+        "sent_s": 8.385315619999915,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005563010000741997
+      },
+      {
+        "rid": 68,
+        "sent_s": 8.509228647999976,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005390420000139784
+      },
+      {
+        "rid": 69,
+        "sent_s": 8.638214442999924,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005777720000423869
+      },
+      {
+        "rid": 70,
+        "sent_s": 8.763425568000002,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.000786476000030234
+      },
+      {
+        "rid": 71,
+        "sent_s": 8.897688639999956,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0008348200000227735
+      },
+      {
+        "rid": 72,
+        "sent_s": 9.006544205999944,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004962909999903786
+      },
+      {
+        "rid": 73,
+        "sent_s": 9.126676118999967,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005823529999133825
+      },
+      {
+        "rid": 74,
+        "sent_s": 9.250531660999968,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004437789999656161
+      },
+      {
+        "rid": 75,
+        "sent_s": 9.376185996000004,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00043265899989819445
+      },
+      {
+        "rid": 76,
+        "sent_s": 9.502649356000006,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0007959260000234281
+      },
+      {
+        "rid": 77,
+        "sent_s": 9.62838534399998,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005377510000244001
+      },
+      {
+        "rid": 78,
+        "sent_s": 9.752684157999965,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005017709999037834
+      },
+      {
+        "rid": 79,
+        "sent_s": 9.879247444999919,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00095597999995789
+      },
+      {
+        "rid": 80,
+        "sent_s": 10.001387323000017,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0015718330000709102
+      },
+      {
+        "rid": 81,
+        "sent_s": 10.135028504999923,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0007545359999312495
+      },
+      {
+        "rid": 82,
+        "sent_s": 10.251155822999976,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0007684160000280826
+      },
+      {
+        "rid": 83,
+        "sent_s": 10.376185463999946,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004245189999210197
+      },
+      {
+        "rid": 84,
+        "sent_s": 10.50088206700002,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00045789900002546347
+      },
+      {
+        "rid": 85,
+        "sent_s": 10.628558329999919,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0023717100000339997
+      },
+      {
+        "rid": 86,
+        "sent_s": 10.762557376000018,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0006248629999845434
+      },
+      {
+        "rid": 87,
+        "sent_s": 10.879360884999983,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005466820000492589
+      },
+      {
+        "rid": 88,
+        "sent_s": 11.00165975899995,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.000498259999972106
+      },
+      {
+        "rid": 89,
+        "sent_s": 11.127116999000009,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0007225750000543485
+      },
+      {
+        "rid": 90,
+        "sent_s": 11.257183575999989,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00045983000006799557
+      },
+      {
+        "rid": 91,
+        "sent_s": 11.378107622000016,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005134310000585174
+      },
+      {
+        "rid": 92,
+        "sent_s": 11.502053079999996,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005086010000923125
+      },
+      {
+        "rid": 93,
+        "sent_s": 11.62582806599994,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.000510351000002629
+      },
+      {
+        "rid": 94,
+        "sent_s": 11.758496887999968,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00046450899992578343
+      },
+      {
+        "rid": 95,
+        "sent_s": 11.87964973999999,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005494509999834918
+      },
+      {
+        "rid": 96,
+        "sent_s": 12.000465669999926,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004964309999877514
+      },
+      {
+        "rid": 97,
+        "sent_s": 12.127596808000021,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00043303899997226836
+      },
+      {
+        "rid": 98,
+        "sent_s": 12.250736740999969,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0009548300000687959
+      },
+      {
+        "rid": 99,
+        "sent_s": 12.375856627999951,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.003012854000076004
+      },
+      {
+        "rid": 100,
+        "sent_s": 12.502242969999998,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0011446439999645008
+      },
+      {
+        "rid": 101,
+        "sent_s": 12.625831342999959,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00046513000006598304
+      },
+      {
+        "rid": 102,
+        "sent_s": 12.754048588999922,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.000457739000012225
+      },
+      {
+        "rid": 103,
+        "sent_s": 12.879262869999934,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004421689999389855
+      },
+      {
+        "rid": 104,
+        "sent_s": 13.006748415999937,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.006756643000016993
+      },
+      {
+        "rid": 105,
+        "sent_s": 13.125787421999917,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005252210000890045
+      },
+      {
+        "rid": 106,
+        "sent_s": 13.254073155000015,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005357510000294496
+      },
+      {
+        "rid": 107,
+        "sent_s": 13.375870168999995,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0019247510000468537
+      },
+      {
+        "rid": 108,
+        "sent_s": 13.505571990000021,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004921800000374787
+      },
+      {
+        "rid": 109,
+        "sent_s": 13.630428981000023,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004821609999225984
+      },
+      {
+        "rid": 110,
+        "sent_s": 13.775666458999922,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0012956069999745523
+      },
+      {
+        "rid": 111,
+        "sent_s": 13.876204176999977,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004304789999878267
+      },
+      {
+        "rid": 112,
+        "sent_s": 14.000905863999947,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005379110000376386
+      },
+      {
+        "rid": 113,
+        "sent_s": 14.12650551799993,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004520990000855818
+      },
+      {
+        "rid": 114,
+        "sent_s": 14.251218375999997,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004720900000165784
+      },
+      {
+        "rid": 115,
+        "sent_s": 14.379939565999962,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0008369479999146279
+      },
+      {
+        "rid": 116,
+        "sent_s": 14.512295603999974,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00045406000003822555
+      },
+      {
+        "rid": 117,
+        "sent_s": 14.650162916999989,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005933730000151627
+      },
+      {
+        "rid": 118,
+        "sent_s": 14.75089676899995,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.011925951999955942
+      },
+      {
+        "rid": 119,
+        "sent_s": 14.882020558000022,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.003878912000004675
+      },
+      {
+        "rid": 120,
+        "sent_s": 15.001153889999955,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0025101429999949687
+      },
+      {
+        "rid": 121,
+        "sent_s": 15.126197213999944,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.004624795000040649
+      },
+      {
+        "rid": 122,
+        "sent_s": 15.255196460999969,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004690200000823097
+      },
+      {
+        "rid": 123,
+        "sent_s": 15.390872937999916,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004261889999952473
+      },
+      {
+        "rid": 124,
+        "sent_s": 15.504640474999974,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0006747740000037084
+      },
+      {
+        "rid": 125,
+        "sent_s": 15.635937458999933,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.000562472000069647
+      },
+      {
+        "rid": 126,
+        "sent_s": 15.763132827999925,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005327910000687552
+      },
+      {
+        "rid": 127,
+        "sent_s": 15.878176541000016,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005364720000216039
+      },
+      {
+        "rid": 128,
+        "sent_s": 16.000980917999982,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0007609259999981077
+      },
+      {
+        "rid": 129,
+        "sent_s": 16.12602467199997,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.007473835999917355
+      },
+      {
+        "rid": 130,
+        "sent_s": 16.251918112999988,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0006998749998956555
+      },
+      {
+        "rid": 131,
+        "sent_s": 16.375882602999923,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005355619999818373
+      },
+      {
+        "rid": 132,
+        "sent_s": 16.50069659199994,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004523999999719308
+      },
+      {
+        "rid": 133,
+        "sent_s": 16.63049274499997,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00044688900004530296
+      },
+      {
+        "rid": 134,
+        "sent_s": 16.752129957999955,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0011796649999951114
+      },
+      {
+        "rid": 135,
+        "sent_s": 16.875902563999944,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0011024640000414365
+      },
+      {
+        "rid": 136,
+        "sent_s": 17.002554661999966,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0251233599999523
+      },
+      {
+        "rid": 137,
+        "sent_s": 17.127128884999934,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0006203529999311286
+      },
+      {
+        "rid": 138,
+        "sent_s": 17.251026894999995,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005214310000383193
+      },
+      {
+        "rid": 139,
+        "sent_s": 17.402088172999925,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0068154040000081295
+      },
+      {
+        "rid": 140,
+        "sent_s": 17.501194434000013,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0076689019999776065
+      },
+      {
+        "rid": 141,
+        "sent_s": 17.626179875999924,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005261610000388828
+      },
+      {
+        "rid": 142,
+        "sent_s": 17.75097420499992,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004932300000746181
+      },
+      {
+        "rid": 143,
+        "sent_s": 17.881616512999926,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.006283213000074284
+      },
+      {
+        "rid": 144,
+        "sent_s": 18.014679188999935,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0009742910000340999
+      },
+      {
+        "rid": 145,
+        "sent_s": 18.13050370899998,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004890999999815904
+      },
+      {
+        "rid": 146,
+        "sent_s": 18.251483516999997,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0008424379999496523
+      },
+      {
+        "rid": 147,
+        "sent_s": 18.37564919099998,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.000804786999992757
+      },
+      {
+        "rid": 148,
+        "sent_s": 18.506973397000024,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00046387000008962787
+      },
+      {
+        "rid": 149,
+        "sent_s": 18.626656277999928,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00045674000000417436
+      },
+      {
+        "rid": 150,
+        "sent_s": 18.750889263999966,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004378689999384733
+      },
+      {
+        "rid": 151,
+        "sent_s": 18.876340995999954,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004475790000242341
+      },
+      {
+        "rid": 152,
+        "sent_s": 19.00383225099995,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004649500000368789
+      },
+      {
+        "rid": 153,
+        "sent_s": 19.129430076999938,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004534390000117128
+      },
+      {
+        "rid": 154,
+        "sent_s": 19.257812310999952,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.01228109900000618
+      },
+      {
+        "rid": 155,
+        "sent_s": 19.384306175999996,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004729600000246137
+      },
+      {
+        "rid": 156,
+        "sent_s": 19.503608687999986,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004661300000634583
+      },
+      {
+        "rid": 157,
+        "sent_s": 19.625328019999984,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.000509011000076498
+      },
+      {
+        "rid": 158,
+        "sent_s": 19.757775179999953,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004538099999535916
+      },
+      {
+        "rid": 159,
+        "sent_s": 19.875679943000023,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.036276346000022386
+      },
+      {
+        "rid": 160,
+        "sent_s": 20.000733896999918,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.001132223000013255
+      },
+      {
+        "rid": 161,
+        "sent_s": 20.133865258000014,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004443699999683304
+      },
+      {
+        "rid": 162,
+        "sent_s": 20.271049450999953,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.024629459000038878
+      },
+      {
+        "rid": 163,
+        "sent_s": 20.375926098999912,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004975209999429353
+      },
+      {
+        "rid": 164,
+        "sent_s": 20.502509636000013,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00045621899994330306
+      },
+      {
+        "rid": 165,
+        "sent_s": 20.62722467100002,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0007498560000840371
+      },
+      {
+        "rid": 166,
+        "sent_s": 20.75928098399993,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.001737227000035091
+      },
+      {
+        "rid": 167,
+        "sent_s": 20.880763651999928,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00047710000001188746
+      },
+      {
+        "rid": 168,
+        "sent_s": 21.002187118999927,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004826399999728892
+      },
+      {
+        "rid": 169,
+        "sent_s": 21.126231376999954,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004926000000295971
+      },
+      {
+        "rid": 170,
+        "sent_s": 21.264618565999967,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0006866339999760385
+      },
+      {
+        "rid": 171,
+        "sent_s": 21.37558021999996,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0011572040000373818
+      },
+      {
+        "rid": 172,
+        "sent_s": 21.50090904199999,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00046856000005846
+      },
+      {
+        "rid": 173,
+        "sent_s": 21.636105718999943,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.002992382999991605
+      },
+      {
+        "rid": 174,
+        "sent_s": 21.750360790999935,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.000523800999985724
+      },
+      {
+        "rid": 175,
+        "sent_s": 21.882196661999956,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.002304008999999496
+      },
+      {
+        "rid": 176,
+        "sent_s": 22.000772274999917,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00048533099993619544
+      },
+      {
+        "rid": 177,
+        "sent_s": 22.12551874600001,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004826699999966877
+      },
+      {
+        "rid": 178,
+        "sent_s": 22.25026336399992,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0051782780000166895
+      },
+      {
+        "rid": 179,
+        "sent_s": 22.375743255999964,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005249319999620639
+      },
+      {
+        "rid": 180,
+        "sent_s": 22.500524783999936,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00047460000007504277
+      },
+      {
+        "rid": 181,
+        "sent_s": 22.625262909999947,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00045332000001963024
+      },
+      {
+        "rid": 182,
+        "sent_s": 22.766192423999996,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004611199999544624
+      },
+      {
+        "rid": 183,
+        "sent_s": 22.878434519999928,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005045399999517031
+      },
+      {
+        "rid": 184,
+        "sent_s": 23.018916472,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005038399999648391
+      },
+      {
+        "rid": 185,
+        "sent_s": 23.125686309000002,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004921109999713735
+      },
+      {
+        "rid": 186,
+        "sent_s": 23.259036137999942,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0007021349999831727
+      },
+      {
+        "rid": 187,
+        "sent_s": 23.378573415999995,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004890100000238817
+      },
+      {
+        "rid": 188,
+        "sent_s": 23.500321867000025,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00047216000007210823
+      },
+      {
+        "rid": 189,
+        "sent_s": 23.628020279999987,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00040539799999805837
+      },
+      {
+        "rid": 190,
+        "sent_s": 23.751079973999936,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004744199999322518
+      },
+      {
+        "rid": 191,
+        "sent_s": 23.87844579099999,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00045015900002454146
+      },
+      {
+        "rid": 192,
+        "sent_s": 24.005327614999942,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0006427839999787466
+      },
+      {
+        "rid": 193,
+        "sent_s": 24.12633365299996,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.000552490999893962
+      },
+      {
+        "rid": 194,
+        "sent_s": 24.251158070999963,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005624319999242289
+      },
+      {
+        "rid": 195,
+        "sent_s": 24.375985840999988,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005187010000327064
+      },
+      {
+        "rid": 196,
+        "sent_s": 24.501566285999957,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0011937950000628916
+      },
+      {
+        "rid": 197,
+        "sent_s": 24.62861646099998,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004935999999133855
+      },
+      {
+        "rid": 198,
+        "sent_s": 24.75036550599998,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004832299999861789
+      },
+      {
+        "rid": 199,
+        "sent_s": 24.876137643999982,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0007052049999174415
+      },
+      {
+        "rid": 200,
+        "sent_s": 25.005017987999963,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004936600000746694
+      },
+      {
+        "rid": 201,
+        "sent_s": 25.128691673999924,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.000527360999967641
+      },
+      {
+        "rid": 202,
+        "sent_s": 25.25048837700001,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0024057709999851795
+      },
+      {
+        "rid": 203,
+        "sent_s": 25.388731819999975,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00073864599994522
+      },
+      {
+        "rid": 204,
+        "sent_s": 25.526126002999945,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004952699999876131
+      },
+      {
+        "rid": 205,
+        "sent_s": 25.625891073999924,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005574419999447855
+      },
+      {
+        "rid": 206,
+        "sent_s": 25.75071225299996,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004637790000288078
+      },
+      {
+        "rid": 207,
+        "sent_s": 25.875442229999976,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005034199999727207
+      },
+      {
+        "rid": 208,
+        "sent_s": 26.00123917899998,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005327610000449567
+      },
+      {
+        "rid": 209,
+        "sent_s": 26.162195622000013,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005563519999896016
+      },
+      {
+        "rid": 210,
+        "sent_s": 26.251239580999936,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00043250900000657566
+      },
+      {
+        "rid": 211,
+        "sent_s": 26.37602119099995,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005056900000681708
+      },
+      {
+        "rid": 212,
+        "sent_s": 26.500783518999924,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0010363320000124077
+      },
+      {
+        "rid": 213,
+        "sent_s": 26.628292054999974,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0009479099999225582
+      },
+      {
+        "rid": 214,
+        "sent_s": 26.753342217999943,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004970610000327724
+      },
+      {
+        "rid": 215,
+        "sent_s": 26.87621844699993,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0008025370000268595
+      },
+      {
+        "rid": 216,
+        "sent_s": 27.00094259299999,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005062709999492654
+      },
+      {
+        "rid": 217,
+        "sent_s": 27.126262522999923,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0007005249999565422
+      },
+      {
+        "rid": 218,
+        "sent_s": 27.258539008999946,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004502090000642056
+      },
+      {
+        "rid": 219,
+        "sent_s": 27.38337374699995,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005013009999856877
+      },
+      {
+        "rid": 220,
+        "sent_s": 27.501124082999922,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005944829999862122
+      },
+      {
+        "rid": 221,
+        "sent_s": 27.625971316000005,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004423689999839553
+      },
+      {
+        "rid": 222,
+        "sent_s": 27.75179708600001,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0009571599999844693
+      },
+      {
+        "rid": 223,
+        "sent_s": 27.876007671000025,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0006051429999160973
+      },
+      {
+        "rid": 224,
+        "sent_s": 28.000905532999923,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0012303060000249388
+      },
+      {
+        "rid": 225,
+        "sent_s": 28.125506136000013,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.003534704999992755
+      },
+      {
+        "rid": 226,
+        "sent_s": 28.250344754000025,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0013043469999729496
+      },
+      {
+        "rid": 227,
+        "sent_s": 28.376753125999926,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.003307350000000042
+      },
+      {
+        "rid": 228,
+        "sent_s": 28.503248428999996,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0009938609999835535
+      },
+      {
+        "rid": 229,
+        "sent_s": 28.625409400999956,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0007717060000231868
+      },
+      {
+        "rid": 230,
+        "sent_s": 28.757171935999963,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00048638999999184307
+      },
+      {
+        "rid": 231,
+        "sent_s": 28.877678273000015,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005747620000420284
+      },
+      {
+        "rid": 232,
+        "sent_s": 29.00041700600002,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005271119999861185
+      },
+      {
+        "rid": 233,
+        "sent_s": 29.126477888999943,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0014475910001010561
+      },
+      {
+        "rid": 234,
+        "sent_s": 29.251222085999984,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004936509999424743
+      },
+      {
+        "rid": 235,
+        "sent_s": 29.376777958999924,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.000505490000023201
+      },
+      {
+        "rid": 236,
+        "sent_s": 29.508838624999953,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0007936770000469551
+      },
+      {
+        "rid": 237,
+        "sent_s": 29.625800470999934,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005003209998903912
+      },
+      {
+        "rid": 238,
+        "sent_s": 29.750520055999914,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005514910000101736
+      },
+      {
+        "rid": 239,
+        "sent_s": 29.875342864000004,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004889900000080161
+      }
+    ]
+  },
+  {
+    "cache": "warm",
+    "node_inventory_reported_cached": false,
+    "ack_s": 1.55587640000158,
+    "rollout_s": 3.8064475000137463,
+    "created": "2026-12-13T03:53:34Z",
+    "scheduled": "2026-12-13T03:53:34Z",
+    "ready": "2026-12-13T03:53:36Z",
+    "started": "2026-12-13T03:53:35Z",
+    "image_id": "127.0.0.1:5000/gateway@sha256:bf973a360a1aec89f2d8b0f61deb882ea178eedb9f189f84413bffc4024ffe28",
+    "pull": [
+      "Container image \"127.0.0.1:5000/gateway:trial\" already present on machine"
+    ],
+    "rows": [
+      {
+        "rid": 0,
+        "sent_s": 0.002291237999997975,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0007619169999770747
+      },
+      {
+        "rid": 1,
+        "sent_s": 0.12543272099992464,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.007640795999918737
+      },
+      {
+        "rid": 2,
+        "sent_s": 0.253638351999939,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004984199999853445
+      },
+      {
+        "rid": 3,
+        "sent_s": 0.37634937299992544,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004210590000184311
+      },
+      {
+        "rid": 4,
+        "sent_s": 0.5010382340000206,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005697320000308537
+      },
+      {
+        "rid": 5,
+        "sent_s": 0.6283752009999262,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004949100000430917
+      },
+      {
+        "rid": 6,
+        "sent_s": 0.7511544919999551,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00048185999992256257
+      },
+      {
+        "rid": 7,
+        "sent_s": 0.8834110829999418,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005537519999734286
+      },
+      {
+        "rid": 8,
+        "sent_s": 1.0083261779999475,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004754300000513467
+      },
+      {
+        "rid": 9,
+        "sent_s": 1.1273300429999153,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005128310000372949
+      },
+      {
+        "rid": 10,
+        "sent_s": 1.2511542779999445,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00047818000007282535
+      },
+      {
+        "rid": 11,
+        "sent_s": 1.3759109159999525,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004831009999861635
+      },
+      {
+        "rid": 12,
+        "sent_s": 1.5021061420000024,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005954329999440233
+      },
+      {
+        "rid": 13,
+        "sent_s": 1.6355281959999957,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005461410000862088
+      },
+      {
+        "rid": 14,
+        "sent_s": 1.7503467220000175,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005254010000044218
+      },
+      {
+        "rid": 15,
+        "sent_s": 1.8762095839999802,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00046334000001024833
+      },
+      {
+        "rid": 16,
+        "sent_s": 2.0011058039999625,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0007784059999949022
+      },
+      {
+        "rid": 17,
+        "sent_s": 2.1261290719999124,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004912409999633383
+      },
+      {
+        "rid": 18,
+        "sent_s": 2.2512794329999224,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00048444599997310434
+      },
+      {
+        "rid": 19,
+        "sent_s": 2.378798584999913,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004867500000500513
+      },
+      {
+        "rid": 20,
+        "sent_s": 2.5004382639999676,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0006359929999462111
+      },
+      {
+        "rid": 21,
+        "sent_s": 2.627191717999949,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.001026797000008628
+      },
+      {
+        "rid": 22,
+        "sent_s": 2.7537152689999402,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004645300000447605
+      },
+      {
+        "rid": 23,
+        "sent_s": 2.875436287999946,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005006300000331976
+      },
+      {
+        "rid": 24,
+        "sent_s": 3.0012677089999897,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0007033900000124049
+      },
+      {
+        "rid": 25,
+        "sent_s": 3.126254301000017,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0006648739999945974
+      },
+      {
+        "rid": 26,
+        "sent_s": 3.25123108899993,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0007761660000369375
+      },
+      {
+        "rid": 27,
+        "sent_s": 3.3757553570000027,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005137709999871731
+      },
+      {
+        "rid": 28,
+        "sent_s": 3.500694124000006,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005021499999884327
+      },
+      {
+        "rid": 29,
+        "sent_s": 3.6254708479999636,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005481509999754053
+      },
+      {
+        "rid": 30,
+        "sent_s": 3.7503082819999918,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005215610000277593
+      },
+      {
+        "rid": 31,
+        "sent_s": 3.876821411999913,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004864499999257532
+      },
+      {
+        "rid": 32,
+        "sent_s": 4.000576363999926,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004934309999953257
+      },
+      {
+        "rid": 33,
+        "sent_s": 4.125641193999968,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004859099999521277
+      },
+      {
+        "rid": 34,
+        "sent_s": 4.250411697000004,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0004504890000589512
+      },
+      {
+        "rid": 35,
+        "sent_s": 4.376138081000022,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00043394000010721356
+      },
+      {
+        "rid": 36,
+        "sent_s": 4.500904783999999,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.00043805899997551023
+      },
+      {
+        "rid": 37,
+        "sent_s": 4.625787238999919,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.000444228999981533
+      },
+      {
+        "rid": 38,
+        "sent_s": 4.750504191999994,
+        "outcome": "ClientConnectorError",
+        "first_s": null,
+        "gap_s": 0,
+        "duration_s": 0.0005214999999907377
+      },
+      {
+        "rid": 39,
+        "sent_s": 4.875311855999939,
+        "outcome": "success",
+        "first_s": 0.04559648400004335,
+        "gap_s": 0.0443358799999487,
+        "duration_s": 0.21138772799997696
+      },
+      {
+        "rid": 40,
+        "sent_s": 5.000617470999941,
+        "outcome": "success",
+        "first_s": 0.04314268300004187,
+        "gap_s": 0.04883847099995364,
+        "duration_s": 0.23093348600002628
+      },
+      {
+        "rid": 41,
+        "sent_s": 5.129988170999923,
+        "outcome": "success",
+        "first_s": 0.053421235999962846,
+        "gap_s": 0.06215310799996132,
+        "duration_s": 0.22467813100001877
+      },
+      {
+        "rid": 42,
+        "sent_s": 5.293790835999971,
+        "outcome": "success",
+        "first_s": 0.04349237499991432,
+        "gap_s": 0.04237172900002406,
+        "duration_s": 0.20771860799993647
+      },
+      {
+        "rid": 43,
+        "sent_s": 5.3772091289999935,
+        "outcome": "success",
+        "first_s": 0.04284835199996451,
+        "gap_s": 0.04131600999994589,
+        "duration_s": 0.2058059419999836
+      },
+      {
+        "rid": 44,
+        "sent_s": 5.500982614000009,
+        "outcome": "success",
+        "first_s": 0.04253321599992432,
+        "gap_s": 0.04220069899997725,
+        "duration_s": 0.20693310899991957
+      },
+      {
+        "rid": 45,
+        "sent_s": 5.626246992000006,
+        "outcome": "success",
+        "first_s": 0.04391592499996477,
+        "gap_s": 0.04089197200005401,
+        "duration_s": 0.2064929990000337
+      },
+      {
+        "rid": 46,
+        "sent_s": 5.7503458059999275,
+        "outcome": "success",
+        "first_s": 0.04198686400002316,
+        "gap_s": 0.041600846000051206,
+        "duration_s": 0.2053438279999682
+      },
+      {
+        "rid": 47,
+        "sent_s": 5.875185424999927,
+        "outcome": "success",
+        "first_s": 0.04230475100007425,
+        "gap_s": 0.04407999399995788,
+        "duration_s": 0.208399489000044
+      },
+      {
+        "rid": 48,
+        "sent_s": 6.000804029999927,
+        "outcome": "success",
+        "first_s": 0.04283229099996788,
+        "gap_s": 0.050844720999975834,
+        "duration_s": 0.2157550030000266
+      },
+      {
+        "rid": 49,
+        "sent_s": 6.125984216000006,
+        "outcome": "success",
+        "first_s": 0.04238334199999372,
+        "gap_s": 0.048271777000081784,
+        "duration_s": 0.21250905200008674
+      },
+      {
+        "rid": 50,
+        "sent_s": 6.2508500059999506,
+        "outcome": "success",
+        "first_s": 0.04351334499995119,
+        "gap_s": 0.040919835000067906,
+        "duration_s": 0.2064794579999898
+      },
+      {
+        "rid": 51,
+        "sent_s": 6.375614309999946,
+        "outcome": "success",
+        "first_s": 0.042263923000064096,
+        "gap_s": 0.04092228399997566,
+        "duration_s": 0.20508211000003485
+      },
+      {
+        "rid": 52,
+        "sent_s": 6.501056285000004,
+        "outcome": "success",
+        "first_s": 0.04557880999993813,
+        "gap_s": 0.04679151200002707,
+        "duration_s": 0.2101329459999306
+      },
+      {
+        "rid": 53,
+        "sent_s": 6.62558629900002,
+        "outcome": "success",
+        "first_s": 0.04982976899998448,
+        "gap_s": 0.04431340300004649,
+        "duration_s": 0.2129458340000383
+      },
+      {
+        "rid": 54,
+        "sent_s": 6.752481240999941,
+        "outcome": "success",
+        "first_s": 0.04302259500002492,
+        "gap_s": 0.044898676000002524,
+        "duration_s": 0.20914498399997683
+      },
+      {
+        "rid": 55,
+        "sent_s": 6.87581757800001,
+        "outcome": "success",
+        "first_s": 0.046581111000023157,
+        "gap_s": 0.04117746700001135,
+        "duration_s": 0.20872784499999852
+      },
+      {
+        "rid": 56,
+        "sent_s": 7.001054604999922,
+        "outcome": "success",
+        "first_s": 0.04395595599999069,
+        "gap_s": 0.04112372700001288,
+        "duration_s": 0.2068900179999673
+      },
+      {
+        "rid": 57,
+        "sent_s": 7.125428333999935,
+        "outcome": "success",
+        "first_s": 0.042047335999995994,
+        "gap_s": 0.043953526999985115,
+        "duration_s": 0.20752015999994455
+      },
+      {
+        "rid": 58,
+        "sent_s": 7.251016869999944,
+        "outcome": "success",
+        "first_s": 0.04351484400001482,
+        "gap_s": 0.06275137999989511,
+        "duration_s": 0.2197456769999917
+      },
+      {
+        "rid": 59,
+        "sent_s": 7.375344767999991,
+        "outcome": "success",
+        "first_s": 0.0631857090000949,
+        "gap_s": 0.041744448999907036,
+        "duration_s": 0.2206834370000479
+      },
+      {
+        "rid": 60,
+        "sent_s": 7.5010322859999405,
+        "outcome": "success",
+        "first_s": 0.044141018000004806,
+        "gap_s": 0.0431786590000911,
+        "duration_s": 0.20936271900006886
+      },
+      {
+        "rid": 61,
+        "sent_s": 7.62677110300001,
+        "outcome": "success",
+        "first_s": 0.04786341699991681,
+        "gap_s": 0.04463574999999764,
+        "duration_s": 0.21183493199998793
+      },
+      {
+        "rid": 62,
+        "sent_s": 7.750802154999974,
+        "outcome": "success",
+        "first_s": 0.044062297999971634,
+        "gap_s": 0.043774741999982325,
+        "duration_s": 0.20794570900000053
+      },
+      {
+        "rid": 63,
+        "sent_s": 7.875861518999955,
+        "outcome": "success",
+        "first_s": 0.04351741600009973,
+        "gap_s": 0.053409154999940256,
+        "duration_s": 0.21404587800009267
+      },
+      {
+        "rid": 64,
+        "sent_s": 8.000195677999955,
+        "outcome": "success",
+        "first_s": 0.052216258999919773,
+        "gap_s": 0.04758943199999521,
+        "duration_s": 0.22447971599990524
+      },
+      {
+        "rid": 65,
+        "sent_s": 8.125218180999923,
+        "outcome": "success",
+        "first_s": 0.045304213999997955,
+        "gap_s": 0.060294128999998975,
+        "duration_s": 0.20743537799990008
+      },
+      {
+        "rid": 66,
+        "sent_s": 8.270500878999997,
+        "outcome": "success",
+        "first_s": 0.04287823300001037,
+        "gap_s": 0.04311312799995903,
+        "duration_s": 0.2107000879999532
+      },
+      {
+        "rid": 67,
+        "sent_s": 8.380909104000011,
+        "outcome": "success",
+        "first_s": 0.04295510499991906,
+        "gap_s": 0.04609257000004163,
+        "duration_s": 0.2170595999999705
+      },
+      {
+        "rid": 68,
+        "sent_s": 8.500535372999934,
+        "outcome": "success",
+        "first_s": 0.04544257199995627,
+        "gap_s": 0.0483013520000668,
+        "duration_s": 0.21289269399994737
+      },
+      {
+        "rid": 69,
+        "sent_s": 8.629688772999998,
+        "outcome": "success",
+        "first_s": 0.04387814000006074,
+        "gap_s": 0.04080292999992707,
+        "duration_s": 0.20610109100005047
+      },
+      {
+        "rid": 70,
+        "sent_s": 8.750667312000019,
+        "outcome": "success",
+        "first_s": 0.04306846700001188,
+        "gap_s": 0.04167089800000667,
+        "duration_s": 0.20710518099997444
+      },
+      {
+        "rid": 71,
+        "sent_s": 8.876112203999924,
+        "outcome": "success",
+        "first_s": 0.04226758000004338,
+        "gap_s": 0.04160044600007495,
+        "duration_s": 0.20549231699999382
+      },
+      {
+        "rid": 72,
+        "sent_s": 9.001086514999997,
+        "outcome": "success",
+        "first_s": 0.04433794399994895,
+        "gap_s": 0.04297875500003556,
+        "duration_s": 0.20936825000001136
+      },
+      {
+        "rid": 73,
+        "sent_s": 9.125711338999963,
+        "outcome": "success",
+        "first_s": 0.04370291999998699,
+        "gap_s": 0.043719800999951985,
+        "duration_s": 0.20921302700003253
+      },
+      {
+        "rid": 74,
+        "sent_s": 9.250143119999962,
+        "outcome": "success",
+        "first_s": 0.043773112000053516,
+        "gap_s": 0.04175151900005858,
+        "duration_s": 0.20771712300006584
+      },
+      {
+        "rid": 75,
+        "sent_s": 9.375201414000003,
+        "outcome": "success",
+        "first_s": 0.05326454200007902,
+        "gap_s": 0.04474475300003178,
+        "duration_s": 0.215587919000086
+      },
+      {
+        "rid": 76,
+        "sent_s": 9.501157955999929,
+        "outcome": "success",
+        "first_s": 0.04926019799995629,
+        "gap_s": 0.04770824199999879,
+        "duration_s": 0.21943664199989144
+      },
+      {
+        "rid": 77,
+        "sent_s": 9.63033308699994,
+        "outcome": "success",
+        "first_s": 0.04954201199996078,
+        "gap_s": 0.061094765999996525,
+        "duration_s": 0.2401387679999516
+      },
+      {
+        "rid": 78,
+        "sent_s": 9.750809274999938,
+        "outcome": "success",
+        "first_s": 0.060590645000047516,
+        "gap_s": 0.05831423899996935,
+        "duration_s": 0.26202150699998583
+      },
+      {
+        "rid": 79,
+        "sent_s": 9.87568752499999,
+        "outcome": "success",
+        "first_s": 0.04555975899995701,
+        "gap_s": 0.04752184999995279,
+        "duration_s": 0.21343568399993273
+      },
+      {
+        "rid": 80,
+        "sent_s": 10.001012633999949,
+        "outcome": "success",
+        "first_s": 0.05037192099996446,
+        "gap_s": 0.04948470199997246,
+        "duration_s": 0.21236686199995347
+      },
+      {
+        "rid": 81,
+        "sent_s": 10.126624999,
+        "outcome": "success",
+        "first_s": 0.05624121899995771,
+        "gap_s": 0.05868577199998981,
+        "duration_s": 0.24375483299991174
+      },
+      {
+        "rid": 82,
+        "sent_s": 10.250523057999999,
+        "outcome": "success",
+        "first_s": 0.044535288000020046,
+        "gap_s": 0.04274313999997048,
+        "duration_s": 0.20888094899999032
+      },
+      {
+        "rid": 83,
+        "sent_s": 10.375627841999972,
+        "outcome": "success",
+        "first_s": 0.044304162999992514,
+        "gap_s": 0.06009982199998376,
+        "duration_s": 0.2185466240000551
+      },
+      {
+        "rid": 84,
+        "sent_s": 10.501230716999999,
+        "outcome": "success",
+        "first_s": 0.06824393799990958,
+        "gap_s": 0.04262275899998258,
+        "duration_s": 0.22361985099996673
+      },
+      {
+        "rid": 85,
+        "sent_s": 10.62718411100002,
+        "outcome": "success",
+        "first_s": 0.04477437299999565,
+        "gap_s": 0.060995147000085126,
+        "duration_s": 0.254538000000025
+      },
+      {
+        "rid": 86,
+        "sent_s": 10.75417422999999,
+        "outcome": "success",
+        "first_s": 0.06165723100002651,
+        "gap_s": 0.07336163799993756,
+        "duration_s": 0.23420833700004096
+      },
+      {
+        "rid": 87,
+        "sent_s": 10.881762141999957,
+        "outcome": "success",
+        "first_s": 0.04859775299996727,
+        "gap_s": 0.04418127999997523,
+        "duration_s": 0.2135356569999658
+      },
+      {
+        "rid": 88,
+        "sent_s": 11.00208648599994,
+        "outcome": "success",
+        "first_s": 0.05400387699990006,
+        "gap_s": 0.05739577700001064,
+        "duration_s": 0.2443343019999702
+      },
+      {
+        "rid": 89,
+        "sent_s": 11.137416415999951,
+        "outcome": "success",
+        "first_s": 0.06463429999996606,
+        "gap_s": 0.05968451899991578,
+        "duration_s": 0.24828292899996995
+      },
+      {
+        "rid": 90,
+        "sent_s": 11.25112164699999,
+        "outcome": "success",
+        "first_s": 0.05473328499999752,
+        "gap_s": 0.05411235899998701,
+        "duration_s": 0.22218202200008363
+      },
+      {
+        "rid": 91,
+        "sent_s": 11.37601512099991,
+        "outcome": "success",
+        "first_s": 0.06405575799999497,
+        "gap_s": 0.0497078229999488,
+        "duration_s": 0.23488628400002654
+      },
+      {
+        "rid": 92,
+        "sent_s": 11.505353404999937,
+        "outcome": "success",
+        "first_s": 0.04696645899991836,
+        "gap_s": 0.05530779499997607,
+        "duration_s": 0.23042906299997412
+      },
+      {
+        "rid": 93,
+        "sent_s": 11.626358880999987,
+        "outcome": "success",
+        "first_s": 0.042992607000087446,
+        "gap_s": 0.044145789000026525,
+        "duration_s": 0.21231088199999704
+      },
+      {
+        "rid": 94,
+        "sent_s": 11.751275753999948,
+        "outcome": "success",
+        "first_s": 0.047695292999947014,
+        "gap_s": 0.04271535199995924,
+        "duration_s": 0.2115869130000192
+      },
+      {
+        "rid": 95,
+        "sent_s": 11.876345607999951,
+        "outcome": "success",
+        "first_s": 0.04498097699990922,
+        "gap_s": 0.04353234699999575,
+        "duration_s": 0.21953783300000396
+      },
+      {
+        "rid": 96,
+        "sent_s": 12.001173526000002,
+        "outcome": "success",
+        "first_s": 0.046006569000041964,
+        "gap_s": 0.04346886500002256,
+        "duration_s": 0.215787975000012
+      },
+      {
+        "rid": 97,
+        "sent_s": 12.126085556000021,
+        "outcome": "success",
+        "first_s": 0.04811081299999387,
+        "gap_s": 0.05478596299997207,
+        "duration_s": 0.22068174799994722
+      },
+      {
+        "rid": 98,
+        "sent_s": 12.253640453000003,
+        "outcome": "success",
+        "first_s": 0.05555277999997088,
+        "gap_s": 0.04348613599995588,
+        "duration_s": 0.22603910999998789
+      },
+      {
+        "rid": 99,
+        "sent_s": 12.375539881000009,
+        "outcome": "success",
+        "first_s": 0.04646877400000449,
+        "gap_s": 0.05265812800007552,
+        "duration_s": 0.22399770599997737
+      },
+      {
+        "rid": 100,
+        "sent_s": 12.500969122000015,
+        "outcome": "success",
+        "first_s": 0.045134110999924815,
+        "gap_s": 0.05239797300009741,
+        "duration_s": 0.23726755600000615
+      },
+      {
+        "rid": 101,
+        "sent_s": 12.628823292999982,
+        "outcome": "success",
+        "first_s": 0.05149044600000252,
+        "gap_s": 0.05641840800001319,
+        "duration_s": 0.21586969700001646
+      },
+      {
+        "rid": 102,
+        "sent_s": 12.75250511899992,
+        "outcome": "success",
+        "first_s": 0.04664925199995196,
+        "gap_s": 0.06469205199994121,
+        "duration_s": 0.24644837999994706
+      },
+      {
+        "rid": 103,
+        "sent_s": 12.875979318999953,
+        "outcome": "success",
+        "first_s": 0.05071657600001345,
+        "gap_s": 0.043528529000013805,
+        "duration_s": 0.22084538199999315
+      },
+      {
+        "rid": 104,
+        "sent_s": 13.001144684999986,
+        "outcome": "success",
+        "first_s": 0.04747047000000748,
+        "gap_s": 0.04690552700003536,
+        "duration_s": 0.22351075599999604
+      },
+      {
+        "rid": 105,
+        "sent_s": 13.132964210999944,
+        "outcome": "success",
+        "first_s": 0.04662240100003601,
+        "gap_s": 0.04905937299997731,
+        "duration_s": 0.2211209270000154
+      },
+      {
+        "rid": 106,
+        "sent_s": 13.261676533000013,
+        "outcome": "success",
+        "first_s": 0.0487217759999794,
+        "gap_s": 0.0470667910000202,
+        "duration_s": 0.21804425099992386
+      },
+      {
+        "rid": 107,
+        "sent_s": 13.377737675999924,
+        "outcome": "success",
+        "first_s": 0.04421880099994269,
+        "gap_s": 0.04506524900000386,
+        "duration_s": 0.21527447300002223
+      },
+      {
+        "rid": 108,
+        "sent_s": 13.500920528999927,
+        "outcome": "success",
+        "first_s": 0.0507455580000169,
+        "gap_s": 0.047062570999969466,
+        "duration_s": 0.22250654499998745
+      },
+      {
+        "rid": 109,
+        "sent_s": 13.627347912999994,
+        "outcome": "success",
+        "first_s": 0.045452106000084314,
+        "gap_s": 0.048359269000002314,
+        "duration_s": 0.21881987800009028
+      },
+      {
+        "rid": 110,
+        "sent_s": 13.750622308999937,
+        "outcome": "success",
+        "first_s": 0.04284043199993448,
+        "gap_s": 0.04947850199994264,
+        "duration_s": 0.220032162999928
+      },
+      {
+        "rid": 111,
+        "sent_s": 13.883519137999997,
+        "outcome": "success",
+        "first_s": 0.04646313800003554,
+        "gap_s": 0.04511694999996507,
+        "duration_s": 0.21177353799998855
+      },
+      {
+        "rid": 112,
+        "sent_s": 14.001341727999943,
+        "outcome": "success",
+        "first_s": 0.05616017299996656,
+        "gap_s": 0.05007252900009007,
+        "duration_s": 0.22917667699994126
+      },
+      {
+        "rid": 113,
+        "sent_s": 14.12992920499994,
+        "outcome": "success",
+        "first_s": 0.04449688800002605,
+        "gap_s": 0.053573928999981035,
+        "duration_s": 0.210639866000065
+      },
+      {
+        "rid": 114,
+        "sent_s": 14.250980625000011,
+        "outcome": "success",
+        "first_s": 0.04897351099998559,
+        "gap_s": 0.04510603999995055,
+        "duration_s": 0.2213810509999803
+      },
+      {
+        "rid": 115,
+        "sent_s": 14.375769821999938,
+        "outcome": "success",
+        "first_s": 0.04898487200000545,
+        "gap_s": 0.04341390500007947,
+        "duration_s": 0.21405145899996114
+      },
+      {
+        "rid": 116,
+        "sent_s": 14.50110478299996,
+        "outcome": "success",
+        "first_s": 0.047383226999954786,
+        "gap_s": 0.043756890999929965,
+        "duration_s": 0.215934897000011
+      },
+      {
+        "rid": 117,
+        "sent_s": 14.627111175999971,
+        "outcome": "success",
+        "first_s": 0.047148073000016666,
+        "gap_s": 0.044890554999938104,
+        "duration_s": 0.2145413790000248
+      },
+      {
+        "rid": 118,
+        "sent_s": 14.750260758999957,
+        "outcome": "success",
+        "first_s": 0.04978585900005328,
+        "gap_s": 0.0823936550000326,
+        "duration_s": 0.25460798200003865
+      },
+      {
+        "rid": 119,
+        "sent_s": 14.876000406999992,
+        "outcome": "success",
+        "first_s": 0.04626633399993807,
+        "gap_s": 0.08237209499998244,
+        "duration_s": 0.2506871799999999
+      },
+      {
+        "rid": 120,
+        "sent_s": 15.001689127999953,
+        "outcome": "success",
+        "first_s": 0.0452723479999122,
+        "gap_s": 0.04817257399997743,
+        "duration_s": 0.2184359459999996
+      },
+      {
+        "rid": 121,
+        "sent_s": 15.125773786999957,
+        "outcome": "success",
+        "first_s": 0.051520763999974406,
+        "gap_s": 0.04287706400009483,
+        "duration_s": 0.21461230400007025
+      },
+      {
+        "rid": 122,
+        "sent_s": 15.25256918699995,
+        "outcome": "success",
+        "first_s": 0.04339599399997951,
+        "gap_s": 0.0484674909999967,
+        "duration_s": 0.21847641099998327
+      },
+      {
+        "rid": 123,
+        "sent_s": 15.375788907000015,
+        "outcome": "success",
+        "first_s": 0.047814811999955964,
+        "gap_s": 0.04746978000002855,
+        "duration_s": 0.21250522699995145
+      },
+      {
+        "rid": 124,
+        "sent_s": 15.503119103000017,
+        "outcome": "success",
+        "first_s": 0.04405347800002346,
+        "gap_s": 0.04562752399999681,
+        "duration_s": 0.21373694100009288
+      },
+      {
+        "rid": 125,
+        "sent_s": 15.630577387000017,
+        "outcome": "success",
+        "first_s": 0.043929494999929375,
+        "gap_s": 0.042007115000046724,
+        "duration_s": 0.20803128099998958
+      },
+      {
+        "rid": 126,
+        "sent_s": 15.75107625399994,
+        "outcome": "success",
+        "first_s": 0.045923556999923676,
+        "gap_s": 0.04680629500001032,
+        "duration_s": 0.21572179699990102
+      },
+      {
+        "rid": 127,
+        "sent_s": 15.87820874199997,
+        "outcome": "success",
+        "first_s": 0.047017460000006395,
+        "gap_s": 0.04308536200005619,
+        "duration_s": 0.21140132000004996
+      },
+      {
+        "rid": 128,
+        "sent_s": 16.000391243999957,
+        "outcome": "success",
+        "first_s": 0.04801520199998777,
+        "gap_s": 0.04595937800002048,
+        "duration_s": 0.23305335400004878
+      },
+      {
+        "rid": 129,
+        "sent_s": 16.13021920899996,
+        "outcome": "success",
+        "first_s": 0.0615023719999499,
+        "gap_s": 0.049772479000012027,
+        "duration_s": 0.24106445399991117
+      },
+      {
+        "rid": 130,
+        "sent_s": 16.252662826000005,
+        "outcome": "success",
+        "first_s": 0.04344233399990571,
+        "gap_s": 0.04341273399995771,
+        "duration_s": 0.21092526199993245
+      },
+      {
+        "rid": 131,
+        "sent_s": 16.375512481999976,
+        "outcome": "success",
+        "first_s": 0.04412542099998973,
+        "gap_s": 0.04580977199998415,
+        "duration_s": 0.2121855369999821
+      },
+      {
+        "rid": 132,
+        "sent_s": 16.50128288199994,
+        "outcome": "success",
+        "first_s": 0.04775182599996697,
+        "gap_s": 0.04976557099996626,
+        "duration_s": 0.22180955800001811
+      },
+      {
+        "rid": 133,
+        "sent_s": 16.625401285999942,
+        "outcome": "success",
+        "first_s": 0.043418363999990106,
+        "gap_s": 0.04381896400002461,
+        "duration_s": 0.21557480000001306
+      },
+      {
+        "rid": 134,
+        "sent_s": 16.750429106999945,
+        "outcome": "success",
+        "first_s": 0.04787488099998427,
+        "gap_s": 0.04268660900004306,
+        "duration_s": 0.2146768530000145
+      },
+      {
+        "rid": 135,
+        "sent_s": 16.87833728199996,
+        "outcome": "success",
+        "first_s": 0.04399744600004851,
+        "gap_s": 0.04325313300000744,
+        "duration_s": 0.2106535550000217
+      },
+      {
+        "rid": 136,
+        "sent_s": 17.000322558999983,
+        "outcome": "success",
+        "first_s": 0.046862909000083164,
+        "gap_s": 0.044535618000054455,
+        "duration_s": 0.21845296200001485
+      },
+      {
+        "rid": 137,
+        "sent_s": 17.12856301299996,
+        "outcome": "success",
+        "first_s": 0.04912859399996705,
+        "gap_s": 0.04143590299997868,
+        "duration_s": 0.21262923699998737
+      },
+      {
+        "rid": 138,
+        "sent_s": 17.253913271999977,
+        "outcome": "success",
+        "first_s": 0.04971607599998151,
+        "gap_s": 0.041849320999972406,
+        "duration_s": 0.21465093000006163
+      },
+      {
+        "rid": 139,
+        "sent_s": 17.375524101999986,
+        "outcome": "success",
+        "first_s": 0.046295055000086904,
+        "gap_s": 0.043014230999915526,
+        "duration_s": 0.21133794000002126
+      },
+      {
+        "rid": 140,
+        "sent_s": 17.500768259999973,
+        "outcome": "success",
+        "first_s": 0.04412545900004261,
+        "gap_s": 0.04419658100005108,
+        "duration_s": 0.21404758699998183
+      },
+      {
+        "rid": 141,
+        "sent_s": 17.625758561999987,
+        "outcome": "success",
+        "first_s": 0.04922789699992336,
+        "gap_s": 0.04301251500010039,
+        "duration_s": 0.21797599000001355
+      },
+      {
+        "rid": 142,
+        "sent_s": 17.75089259799995,
+        "outcome": "success",
+        "first_s": 0.04564855000000989,
+        "gap_s": 0.08511394200002087,
+        "duration_s": 0.22026072699998167
+      },
+      {
+        "rid": 143,
+        "sent_s": 17.875958129999958,
+        "outcome": "success",
+        "first_s": 0.09563450300004206,
+        "gap_s": 0.04158837499994661,
+        "duration_s": 0.2567998480000142
+      },
+      {
+        "rid": 144,
+        "sent_s": 18.001788200999954,
+        "outcome": "success",
+        "first_s": 0.051867690999984006,
+        "gap_s": 0.04348591600000873,
+        "duration_s": 0.21627144399997178
+      },
+      {
+        "rid": 145,
+        "sent_s": 18.125590998000007,
+        "outcome": "success",
+        "first_s": 0.053706651000084094,
+        "gap_s": 0.04631495600006019,
+        "duration_s": 0.21946641099998487
+      },
+      {
+        "rid": 146,
+        "sent_s": 18.250253402999988,
+        "outcome": "success",
+        "first_s": 0.04534400399995775,
+        "gap_s": 0.044279891999963183,
+        "duration_s": 0.2160945499999798
+      },
+      {
+        "rid": 147,
+        "sent_s": 18.37534773599998,
+        "outcome": "success",
+        "first_s": 0.04799545200000921,
+        "gap_s": 0.049705297000059545,
+        "duration_s": 0.22274082199999157
+      },
+      {
+        "rid": 148,
+        "sent_s": 18.502323101,
+        "outcome": "success",
+        "first_s": 0.04993779199992332,
+        "gap_s": 0.044462105999969026,
+        "duration_s": 0.22110548599994218
+      },
+      {
+        "rid": 149,
+        "sent_s": 18.625285459999986,
+        "outcome": "success",
+        "first_s": 0.04306333700003506,
+        "gap_s": 0.053493606999950316,
+        "duration_s": 0.23210592800000995
+      },
+      {
+        "rid": 150,
+        "sent_s": 18.750778961999913,
+        "outcome": "success",
+        "first_s": 0.0529476159999831,
+        "gap_s": 0.0534859660000393,
+        "duration_s": 0.2336616210000102
+      },
+      {
+        "rid": 151,
+        "sent_s": 18.876593181999965,
+        "outcome": "success",
+        "first_s": 0.0519323539999732,
+        "gap_s": 0.044316412999933164,
+        "duration_s": 0.21900820200005455
+      },
+      {
+        "rid": 152,
+        "sent_s": 19.000640553999915,
+        "outcome": "success",
+        "first_s": 0.05000260300005266,
+        "gap_s": 0.04652734999990571,
+        "duration_s": 0.21699768999997104
+      },
+      {
+        "rid": 153,
+        "sent_s": 19.129650820999927,
+        "outcome": "success",
+        "first_s": 0.04765472300005058,
+        "gap_s": 0.04646905900006004,
+        "duration_s": 0.2114789940000037
+      },
+      {
+        "rid": 154,
+        "sent_s": 19.251513601999932,
+        "outcome": "success",
+        "first_s": 0.054579472999989775,
+        "gap_s": 0.04500037799994061,
+        "duration_s": 0.22404278399994837
+      },
+      {
+        "rid": 155,
+        "sent_s": 19.375903246000007,
+        "outcome": "success",
+        "first_s": 0.05170329899999615,
+        "gap_s": 0.044085667999979705,
+        "duration_s": 0.2226595989999396
+      },
+      {
+        "rid": 156,
+        "sent_s": 19.500750325000013,
+        "outcome": "success",
+        "first_s": 0.04830433600000106,
+        "gap_s": 0.04234446200007369,
+        "duration_s": 0.20671307400004935
+      },
+      {
+        "rid": 157,
+        "sent_s": 19.62597753199998,
+        "outcome": "success",
+        "first_s": 0.058528282999986914,
+        "gap_s": 0.06054661399991801,
+        "duration_s": 0.24448527899994588
+      },
+      {
+        "rid": 158,
+        "sent_s": 19.752989458000002,
+        "outcome": "success",
+        "first_s": 0.04644018800001959,
+        "gap_s": 0.056881228000065676,
+        "duration_s": 0.24164282900005674
+      },
+      {
+        "rid": 159,
+        "sent_s": 19.877924398000005,
+        "outcome": "success",
+        "first_s": 0.05923576699990463,
+        "gap_s": 0.05330359300000964,
+        "duration_s": 0.21568554199996015
+      },
+      {
+        "rid": 160,
+        "sent_s": 20.000932328999966,
+        "outcome": "success",
+        "first_s": 0.04978563800000302,
+        "gap_s": 0.04368844500004343,
+        "duration_s": 0.2192154509999682
+      },
+      {
+        "rid": 161,
+        "sent_s": 20.132323200999963,
+        "outcome": "success",
+        "first_s": 0.04800120599998081,
+        "gap_s": 0.04161971700000322,
+        "duration_s": 0.2106621959999302
+      },
+      {
+        "rid": 162,
+        "sent_s": 20.250362370999937,
+        "outcome": "success",
+        "first_s": 0.05255653699998675,
+        "gap_s": 0.04194263299996237,
+        "duration_s": 0.21729879100007565
+      },
+      {
+        "rid": 163,
+        "sent_s": 20.37572633100001,
+        "outcome": "success",
+        "first_s": 0.047801836999951774,
+        "gap_s": 0.0538292989999718,
+        "duration_s": 0.229668186999902
+      },
+      {
+        "rid": 164,
+        "sent_s": 20.501636891999965,
+        "outcome": "success",
+        "first_s": 0.05051021400004174,
+        "gap_s": 0.05315975899998193,
+        "duration_s": 0.22321401900001092
+      },
+      {
+        "rid": 165,
+        "sent_s": 20.630086896999956,
+        "outcome": "success",
+        "first_s": 0.04938809099996888,
+        "gap_s": 0.0630589490000375,
+        "duration_s": 0.2323140839999951
+      },
+      {
+        "rid": 166,
+        "sent_s": 20.752303370999925,
+        "outcome": "success",
+        "first_s": 0.04356798800006345,
+        "gap_s": 0.055987830000049144,
+        "duration_s": 0.23377697400007946
+      },
+      {
+        "rid": 167,
+        "sent_s": 20.88296952299993,
+        "outcome": "success",
+        "first_s": 0.044863093999993,
+        "gap_s": 0.058283837999965726,
+        "duration_s": 0.23079391999999643
+      },
+      {
+        "rid": 168,
+        "sent_s": 21.001196842000013,
+        "outcome": "success",
+        "first_s": 0.04622722299995985,
+        "gap_s": 0.0511087969999835,
+        "duration_s": 0.21146422399999665
+      },
+      {
+        "rid": 169,
+        "sent_s": 21.12596930699999,
+        "outcome": "success",
+        "first_s": 0.04455344099994818,
+        "gap_s": 0.04855220299998564,
+        "duration_s": 0.22007802699999957
+      },
+      {
+        "rid": 170,
+        "sent_s": 21.250870351000003,
+        "outcome": "success",
+        "first_s": 0.049939031999997496,
+        "gap_s": 0.04769144600004438,
+        "duration_s": 0.2257162820000076
+      },
+      {
+        "rid": 171,
+        "sent_s": 21.38083208699993,
+        "outcome": "success",
+        "first_s": 0.04760015099998327,
+        "gap_s": 0.04609119200006262,
+        "duration_s": 0.21744066899998415
+      },
+      {
+        "rid": 172,
+        "sent_s": 21.501999608999995,
+        "outcome": "success",
+        "first_s": 0.04723542500005351,
+        "gap_s": 0.044535289999998895,
+        "duration_s": 0.21483577900005457
+      },
+      {
+        "rid": 173,
+        "sent_s": 21.626357676999987,
+        "outcome": "success",
+        "first_s": 0.046739713000079064,
+        "gap_s": 0.043770978999987165,
+        "duration_s": 0.21162992699998995
+      },
+      {
+        "rid": 174,
+        "sent_s": 21.751121524999917,
+        "outcome": "success",
+        "first_s": 0.04333267300000898,
+        "gap_s": 0.04815275900000415,
+        "duration_s": 0.2150059880000299
+      },
+      {
+        "rid": 175,
+        "sent_s": 21.875254638,
+        "outcome": "success",
+        "first_s": 0.04250131700007387,
+        "gap_s": 0.048599212999988595,
+        "duration_s": 0.21170734800000446
+      },
+      {
+        "rid": 176,
+        "sent_s": 22.002936212999998,
+        "outcome": "success",
+        "first_s": 0.04372915199996896,
+        "gap_s": 0.04431740500001524,
+        "duration_s": 0.20720987900006094
+      },
+      {
+        "rid": 177,
+        "sent_s": 22.125631321000014,
+        "outcome": "success",
+        "first_s": 0.04349138500003846,
+        "gap_s": 0.04646022899999025,
+        "duration_s": 0.2140687190000108
+      },
+      {
+        "rid": 178,
+        "sent_s": 22.250919910999983,
+        "outcome": "success",
+        "first_s": 0.044482206999987284,
+        "gap_s": 0.044324463000066316,
+        "duration_s": 0.21202956500007986
+      },
+      {
+        "rid": 179,
+        "sent_s": 22.37706562699998,
+        "outcome": "success",
+        "first_s": 0.04424996199998077,
+        "gap_s": 0.0416577270000289,
+        "duration_s": 0.20873411700006272
+      },
+      {
+        "rid": 180,
+        "sent_s": 22.50019819900001,
+        "outcome": "success",
+        "first_s": 0.0428590730000451,
+        "gap_s": 0.04218448799997532,
+        "duration_s": 0.20904186300003857
+      },
+      {
+        "rid": 181,
+        "sent_s": 22.62601481999991,
+        "outcome": "success",
+        "first_s": 0.042110366000088106,
+        "gap_s": 0.042458162999992055,
+        "duration_s": 0.2079489080000485
+      },
+      {
+        "rid": 182,
+        "sent_s": 22.750550953000015,
+        "outcome": "success",
+        "first_s": 0.0444581859999289,
+        "gap_s": 0.05129146000001583,
+        "duration_s": 0.21950152099998377
+      },
+      {
+        "rid": 183,
+        "sent_s": 22.876845931999924,
+        "outcome": "success",
+        "first_s": 0.04585833700002695,
+        "gap_s": 0.05032893899999635,
+        "duration_s": 0.2169987190000029
+      },
+      {
+        "rid": 184,
+        "sent_s": 23.00040014399997,
+        "outcome": "success",
+        "first_s": 0.04299977499999841,
+        "gap_s": 0.050305619000027946,
+        "duration_s": 0.20940405700002884
+      },
+      {
+        "rid": 185,
+        "sent_s": 23.12531065500002,
+        "outcome": "success",
+        "first_s": 0.046424377999983335,
+        "gap_s": 0.04351942699997835,
+        "duration_s": 0.21085963699999866
+      },
+      {
+        "rid": 186,
+        "sent_s": 23.25138253,
+        "outcome": "success",
+        "first_s": 0.04612071099995774,
+        "gap_s": 0.04348809900000106,
+        "duration_s": 0.20691847800003416
+      },
+      {
+        "rid": 187,
+        "sent_s": 23.379632669999978,
+        "outcome": "success",
+        "first_s": 0.045321715999989465,
+        "gap_s": 0.045436207000079776,
+        "duration_s": 0.21697887099992386
+      },
+      {
+        "rid": 188,
+        "sent_s": 23.501341024,
+        "outcome": "success",
+        "first_s": 0.05264604900003178,
+        "gap_s": 0.04272295999999187,
+        "duration_s": 0.2184465300000511
+      },
+      {
+        "rid": 189,
+        "sent_s": 23.625952937999955,
+        "outcome": "success",
+        "first_s": 0.04621660099996916,
+        "gap_s": 0.04483549500002937,
+        "duration_s": 0.21919074699997054
+      },
+      {
+        "rid": 190,
+        "sent_s": 23.750997231999918,
+        "outcome": "success",
+        "first_s": 0.043169838999915555,
+        "gap_s": 0.04339547400002175,
+        "duration_s": 0.2125407459999451
+      },
+      {
+        "rid": 191,
+        "sent_s": 23.875345229999994,
+        "outcome": "success",
+        "first_s": 0.04535768499999904,
+        "gap_s": 0.04290875900005631,
+        "duration_s": 0.21490061499991953
+      },
+      {
+        "rid": 192,
+        "sent_s": 24.000744111000017,
+        "outcome": "success",
+        "first_s": 0.04341437400000814,
+        "gap_s": 0.04185904199994184,
+        "duration_s": 0.20851738099997874
+      },
+      {
+        "rid": 193,
+        "sent_s": 24.125508609999997,
+        "outcome": "success",
+        "first_s": 0.043498405000036655,
+        "gap_s": 0.04104107399996337,
+        "duration_s": 0.20676175400001284
+      },
+      {
+        "rid": 194,
+        "sent_s": 24.250045910999916,
+        "outcome": "success",
+        "first_s": 0.04274153000005754,
+        "gap_s": 0.04220032899991111,
+        "duration_s": 0.2068462270000282
+      },
+      {
+        "rid": 195,
+        "sent_s": 24.375083765,
+        "outcome": "success",
+        "first_s": 0.04418196100004934,
+        "gap_s": 0.041926882999973714,
+        "duration_s": 0.2076357780000535
+      },
+      {
+        "rid": 196,
+        "sent_s": 24.50065331999997,
+        "outcome": "success",
+        "first_s": 0.04255415599993739,
+        "gap_s": 0.04196380400003363,
+        "duration_s": 0.20725652900000568
+      },
+      {
+        "rid": 197,
+        "sent_s": 24.626260515000013,
+        "outcome": "success",
+        "first_s": 0.048671415000058005,
+        "gap_s": 0.04315326899995853,
+        "duration_s": 0.214500297000086
+      },
+      {
+        "rid": 198,
+        "sent_s": 24.751091542999916,
+        "outcome": "success",
+        "first_s": 0.04748359100005928,
+        "gap_s": 0.0420220439999639,
+        "duration_s": 0.21179207100010444
+      },
+      {
+        "rid": 199,
+        "sent_s": 24.876165721999996,
+        "outcome": "success",
+        "first_s": 0.04644180399998277,
+        "gap_s": 0.04190346200005024,
+        "duration_s": 0.20762513399995441
+      },
+      {
+        "rid": 200,
+        "sent_s": 25.00106838900001,
+        "outcome": "success",
+        "first_s": 0.044704721000016434,
+        "gap_s": 0.04209141599994837,
+        "duration_s": 0.20753890999992564
+      },
+      {
+        "rid": 201,
+        "sent_s": 25.12619724299998,
+        "outcome": "success",
+        "first_s": 0.04421725099996365,
+        "gap_s": 0.04339333400002943,
+        "duration_s": 0.21192444200005411
+      },
+      {
+        "rid": 202,
+        "sent_s": 25.251276556999983,
+        "outcome": "success",
+        "first_s": 0.043559827999956724,
+        "gap_s": 0.043319072000031156,
+        "duration_s": 0.20682380699997793
+      },
+      {
+        "rid": 203,
+        "sent_s": 25.375400630999934,
+        "outcome": "success",
+        "first_s": 0.0423091889999796,
+        "gap_s": 0.04146660300000349,
+        "duration_s": 0.206836097000064
+      },
+      {
+        "rid": 204,
+        "sent_s": 25.50200843799996,
+        "outcome": "success",
+        "first_s": 0.04769508999993377,
+        "gap_s": 0.042365506999999525,
+        "duration_s": 0.2167941149999706
+      },
+      {
+        "rid": 205,
+        "sent_s": 25.625442136999936,
+        "outcome": "success",
+        "first_s": 0.046194692000085524,
+        "gap_s": 0.04149192399995627,
+        "duration_s": 0.21065784500001428
+      },
+      {
+        "rid": 206,
+        "sent_s": 25.75114169099993,
+        "outcome": "success",
+        "first_s": 0.043343165999999655,
+        "gap_s": 0.041968604999965464,
+        "duration_s": 0.20832401100005882
+      },
+      {
+        "rid": 207,
+        "sent_s": 25.87533505099998,
+        "outcome": "success",
+        "first_s": 0.04247680399998899,
+        "gap_s": 0.04317577900008018,
+        "duration_s": 0.20894240999996327
+      },
+      {
+        "rid": 208,
+        "sent_s": 26.000919415,
+        "outcome": "success",
+        "first_s": 0.04717812399997001,
+        "gap_s": 0.04141282199998386,
+        "duration_s": 0.213004815999966
+      },
+      {
+        "rid": 209,
+        "sent_s": 26.126225810999927,
+        "outcome": "success",
+        "first_s": 0.04453405100002783,
+        "gap_s": 0.04332554799998434,
+        "duration_s": 0.2117605309999817
+      },
+      {
+        "rid": 210,
+        "sent_s": 26.252462601999923,
+        "outcome": "success",
+        "first_s": 0.04973790799999733,
+        "gap_s": 0.041319960000009814,
+        "duration_s": 0.2102814690000514
+      },
+      {
+        "rid": 211,
+        "sent_s": 26.376627601999985,
+        "outcome": "success",
+        "first_s": 0.043813728000031915,
+        "gap_s": 0.04198478499995417,
+        "duration_s": 0.20640173200001755
+      },
+      {
+        "rid": 212,
+        "sent_s": 26.500935074999916,
+        "outcome": "success",
+        "first_s": 0.04371897099997568,
+        "gap_s": 0.04099997399998756,
+        "duration_s": 0.20653174599999602
+      },
+      {
+        "rid": 213,
+        "sent_s": 26.625788633999946,
+        "outcome": "success",
+        "first_s": 0.04198052399999597,
+        "gap_s": 0.04198933600002874,
+        "duration_s": 0.20640164799999638
+      },
+      {
+        "rid": 214,
+        "sent_s": 26.750672993999956,
+        "outcome": "success",
+        "first_s": 0.04306221700005608,
+        "gap_s": 0.04228424999996605,
+        "duration_s": 0.20845513100005064
+      },
+      {
+        "rid": 215,
+        "sent_s": 26.87554657499993,
+        "outcome": "success",
+        "first_s": 0.044934785999998894,
+        "gap_s": 0.04272408999997879,
+        "duration_s": 0.2105322930000284
+      },
+      {
+        "rid": 216,
+        "sent_s": 27.000807081999938,
+        "outcome": "success",
+        "first_s": 0.044892775999983314,
+        "gap_s": 0.04310262700005296,
+        "duration_s": 0.21023760399998537
+      },
+      {
+        "rid": 217,
+        "sent_s": 27.125675461000014,
+        "outcome": "success",
+        "first_s": 0.044423105999953805,
+        "gap_s": 0.041994810999995025,
+        "duration_s": 0.20805549299996073
+      },
+      {
+        "rid": 218,
+        "sent_s": 27.250259683999957,
+        "outcome": "success",
+        "first_s": 0.043042447999937394,
+        "gap_s": 0.04537487599998258,
+        "duration_s": 0.21095915399996557
+      },
+      {
+        "rid": 219,
+        "sent_s": 27.37661083699993,
+        "outcome": "success",
+        "first_s": 0.04299951600000895,
+        "gap_s": 0.04131219499993222,
+        "duration_s": 0.20755917099995713
+      },
+      {
+        "rid": 220,
+        "sent_s": 27.500422923999963,
+        "outcome": "success",
+        "first_s": 0.04278670099995452,
+        "gap_s": 0.04196639300005245,
+        "duration_s": 0.20606984599999123
+      },
+      {
+        "rid": 221,
+        "sent_s": 27.625386564999985,
+        "outcome": "success",
+        "first_s": 0.04293357400001696,
+        "gap_s": 0.042618527999934486,
+        "duration_s": 0.20839793000004647
+      },
+      {
+        "rid": 222,
+        "sent_s": 27.75203782199992,
+        "outcome": "success",
+        "first_s": 0.044741893000036725,
+        "gap_s": 0.04247159399994871,
+        "duration_s": 0.20886856000004173
+      },
+      {
+        "rid": 223,
+        "sent_s": 27.877440524000008,
+        "outcome": "success",
+        "first_s": 0.04321394999999484,
+        "gap_s": 0.040940271999943434,
+        "duration_s": 0.20668268099996112
+      },
+      {
+        "rid": 224,
+        "sent_s": 28.00120875999994,
+        "outcome": "success",
+        "first_s": 0.04238567700008389,
+        "gap_s": 0.04205609500002083,
+        "duration_s": 0.2068737570000394
+      },
+      {
+        "rid": 225,
+        "sent_s": 28.12523824199991,
+        "outcome": "success",
+        "first_s": 0.045348594999950365,
+        "gap_s": 0.04192703299997902,
+        "duration_s": 0.20915458399997533
+      },
+      {
+        "rid": 226,
+        "sent_s": 28.250288167000008,
+        "outcome": "success",
+        "first_s": 0.04304878599998574,
+        "gap_s": 0.04409829999997328,
+        "duration_s": 0.20731953599999997
+      },
+      {
+        "rid": 227,
+        "sent_s": 28.376328951000005,
+        "outcome": "success",
+        "first_s": 0.04449618699993607,
+        "gap_s": 0.042434892999949625,
+        "duration_s": 0.20652504899999258
+      },
+      {
+        "rid": 228,
+        "sent_s": 28.501937565999924,
+        "outcome": "success",
+        "first_s": 0.04368767000005391,
+        "gap_s": 0.04139432299996315,
+        "duration_s": 0.20644458700007817
+      },
+      {
+        "rid": 229,
+        "sent_s": 28.625348483999915,
+        "outcome": "success",
+        "first_s": 0.04313220899996395,
+        "gap_s": 0.04378986199992596,
+        "duration_s": 0.20721638500003792
+      },
+      {
+        "rid": 230,
+        "sent_s": 28.75211328399996,
+        "outcome": "success",
+        "first_s": 0.04523311299999477,
+        "gap_s": 0.04280299100003049,
+        "duration_s": 0.20963156499999513
+      },
+      {
+        "rid": 231,
+        "sent_s": 28.876051213999972,
+        "outcome": "success",
+        "first_s": 0.04274353899995731,
+        "gap_s": 0.0425716670000611,
+        "duration_s": 0.20908999400000994
+      },
+      {
+        "rid": 232,
+        "sent_s": 29.001084157999912,
+        "outcome": "success",
+        "first_s": 0.04663280099998701,
+        "gap_s": 0.04161913599989475,
+        "duration_s": 0.21101815300005455
+      },
+      {
+        "rid": 233,
+        "sent_s": 29.12589861699996,
+        "outcome": "success",
+        "first_s": 0.04383717300004264,
+        "gap_s": 0.04327474199999415,
+        "duration_s": 0.20895725000002585
+      },
+      {
+        "rid": 234,
+        "sent_s": 29.253907331999926,
+        "outcome": "success",
+        "first_s": 0.04263047799997821,
+        "gap_s": 0.043495446000065385,
+        "duration_s": 0.20611357000007047
+      },
+      {
+        "rid": 235,
+        "sent_s": 29.375272097999982,
+        "outcome": "success",
+        "first_s": 0.044120618999954786,
+        "gap_s": 0.04095653299998503,
+        "duration_s": 0.2068303469999364
+      },
+      {
+        "rid": 236,
+        "sent_s": 29.50039997199997,
+        "outcome": "success",
+        "first_s": 0.04216281800006527,
+        "gap_s": 0.04201600500005043,
+        "duration_s": 0.20616349300007641
+      },
+      {
+        "rid": 237,
+        "sent_s": 29.625387565999972,
+        "outcome": "success",
+        "first_s": 0.043588285000055293,
+        "gap_s": 0.04292860400005338,
+        "duration_s": 0.21014718500009621
+      },
+      {
+        "rid": 238,
+        "sent_s": 29.751602472999934,
+        "outcome": "success",
+        "first_s": 0.04240054199999577,
+        "gap_s": 0.04158502600000702,
+        "duration_s": 0.20602875300005508
+      },
+      {
+        "rid": 239,
+        "sent_s": 29.87577777799993,
+        "outcome": "success",
+        "first_s": 0.04237939299991922,
+        "gap_s": 0.04369050000002517,
+        "duration_s": 0.20795157899999595
+      }
+    ]
+  }
+]

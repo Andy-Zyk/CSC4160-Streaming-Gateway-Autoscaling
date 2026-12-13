@@ -7,8 +7,10 @@ import sys
 import tempfile
 from pathlib import Path
 
+from experiments.diagnostics import evaluate as diagnostics
 from experiments.evaluate import read
 from experiments.fairness import evaluate
+from experiments.p1 import evaluate as evaluate_p1
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -67,6 +69,13 @@ def reproduce():
 
         if arrivals(a) != arrivals(b) or a["switches"][0]["profile"] == b["switches"][0]["profile"]:
             raise ValueError(f"Bad recovery pair {p.name}")
+    for name in ("surface", "probe", "focus"):
+        folder = results / "p1" / name
+        rebuilt = evaluate_p1(folder)
+        check(folder / "summary.json", rebuilt)
+        print("Verified", name, rebuilt["trials"], sum(rebuilt["outcomes"].values()), flush=True)
+    folder = results / "p1" / "diagnostics"
+    check(folder / "summary.json", diagnostics(folder))
     print("All summaries match. Recovery pairs use identical arrivals.")
 
 

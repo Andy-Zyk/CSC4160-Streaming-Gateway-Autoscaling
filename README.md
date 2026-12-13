@@ -4,6 +4,16 @@ When a streaming request waits several seconds for its first reply, would one mo
 
 ![Five-run results and paired scale-out effects](results/overview.png)
 
+## Probe feedback and capacity sweep
+
+The [P1 study](docs/p1-experiments.md) examines **when a second gateway helps** and whether the oldest queued request should trigger a one-Pod probe. It includes a 350-trial K3s sweep, an isolated ten-seed follow-up, a 60-trial policy comparison and independent failure checks. The existing default policy is unchanged.
+
+![Extra timely completions and scheduled Pod-seconds by load and upstream capacity](results/p1/surface/surface.png)
+
+The age trigger improved partial recovery, but the measurement window sometimes closed before the backlog drained. Review the [seed-level results](results/p1/probe/summary.json) before selecting a policy. The [operational checks](results/p1/diagnostics/summary.json) cover real image pulls, a Pod replacement, controller restart, missing scrapes, a delayed TCP link and upstream HTTP errors.
+
+Run `uv run --locked python -m experiments.verify` to check archived evidence without starting a cluster. See [reproduction commands](docs/p1-experiments.md#reproduction) for new runs. The existing report and video below cover the earlier queue study.
+
 ## Queue placement study
 
 Review copies of the [five-page report](deliverables/124090902_Final_Report.pdf), [live demonstration](deliverables/124090902_Demo.mp4) and [captions](deliverables/124090902_Demo.srt) accompany the code. The video uses synthetic English narration, local K3s telemetry captured at normal speed (seed 4701), and a separate analysis of the recorded EC2 trials. Its live runs are excluded from the published study totals.

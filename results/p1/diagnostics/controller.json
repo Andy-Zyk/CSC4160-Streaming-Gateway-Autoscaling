@@ -1,0 +1,188 @@
+{
+  "drop": [
+    {
+      "t": 0.013637807000122848,
+      "ready": 2,
+      "observed": 0,
+      "target": 2,
+      "reason": "missing"
+    },
+    {
+      "t": 0.4987254730001496,
+      "ready": 2,
+      "observed": 0,
+      "target": 2,
+      "reason": "missing"
+    },
+    {
+      "t": 0.9850140620001184,
+      "ready": 2,
+      "observed": 1,
+      "target": 2,
+      "reason": "missing"
+    },
+    {
+      "t": 1.475455416000159,
+      "ready": 2,
+      "observed": 2,
+      "target": 2,
+      "reason": "stabilize"
+    }
+  ],
+  "restart": [
+    {
+      "t": 0.01472803899991959,
+      "ready": 2,
+      "observed": 2,
+      "target": 2,
+      "reason": "stabilize"
+    },
+    {
+      "t": 0.49982824099993195,
+      "ready": 2,
+      "observed": 2,
+      "target": 2,
+      "reason": "observe"
+    },
+    {
+      "t": 0.9885987759998898,
+      "ready": 2,
+      "observed": 2,
+      "target": 2,
+      "reason": "observe"
+    },
+    {
+      "t": 1.4742331639999975,
+      "ready": 2,
+      "observed": 2,
+      "target": 2,
+      "reason": "observe"
+    },
+    {
+      "t": 1.9595856959999765,
+      "ready": 2,
+      "observed": 2,
+      "target": 2,
+      "reason": "stabilize"
+    },
+    {
+      "t": 2.445833956999877,
+      "ready": 2,
+      "observed": 2,
+      "target": 2,
+      "reason": "observe"
+    },
+    {
+      "t": 2.9323767169998973,
+      "ready": 2,
+      "observed": 2,
+      "target": 2,
+      "reason": "observe"
+    },
+    {
+      "t": 3.4177189520000866,
+      "ready": 2,
+      "observed": 2,
+      "target": 2,
+      "reason": "observe"
+    },
+    {
+      "t": 3.902155915000094,
+      "ready": 2,
+      "observed": 2,
+      "target": 2,
+      "reason": "stabilize"
+    },
+    {
+      "t": 4.387084451999954,
+      "ready": 2,
+      "observed": 2,
+      "target": 2,
+      "reason": "observe"
+    },
+    {
+      "t": 4.8743801509999685,
+      "ready": 2,
+      "observed": 2,
+      "target": 2,
+      "reason": "observe"
+    },
+    {
+      "t": 5.3597700669999995,
+      "ready": 2,
+      "observed": 2,
+      "target": 2,
+      "reason": "observe"
+    },
+    {
+      "t": 5.845478230000026,
+      "ready": 2,
+      "observed": 2,
+      "target": 2,
+      "reason": "stabilize"
+    },
+    {
+      "t": 6.330151181000019,
+      "ready": 2,
+      "observed": 2,
+      "target": 2,
+      "reason": "observe"
+    },
+    {
+      "t": 6.81675012300002,
+      "ready": 2,
+      "observed": 2,
+      "target": 2,
+      "reason": "observe"
+    },
+    {
+      "t": 7.3020104960000936,
+      "ready": 2,
+      "observed": 2,
+      "target": 2,
+      "reason": "observe"
+    },
+    {
+      "t": 7.787211708000086,
+      "ready": 2,
+      "observed": 2,
+      "target": 2,
+      "reason": "stabilize"
+    },
+    {
+      "t": 8.272996882999905,
+      "ready": 2,
+      "observed": 2,
+      "target": 2,
+      "reason": "observe"
+    },
+    {
+      "t": 8.758801667999933,
+      "ready": 2,
+      "observed": 2,
+      "target": 2,
+      "reason": "observe"
+    },
+    {
+      "t": 9.243891847999976,
+      "ready": 2,
+      "observed": 2,
+      "target": 2,
+      "reason": "observe"
+    },
+    {
+      "t": 9.729975209000031,
+      "ready": 2,
+      "observed": 2,
+      "target": 1,
+      "reason": "drain"
+    },
+    {
+      "t": 10.221431853000013,
+      "ready": 1,
+      "observed": 1,
+      "target": 1,
+      "reason": "observe"
+    }
+  ]
+}

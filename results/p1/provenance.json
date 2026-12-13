@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-13",
+  "environment": "Windows Docker Desktop, linux/amd64, 16 logical CPUs, K3s v1.34.3+k3s1, single shared host",
+  "namespace": "p1-study",
+  "formal": {
+    "surface": {
+      "runtime": "012444f",
+      "trials": 350,
+      "requests": 115000
+    },
+    "probe": {
+      "runtime": "2b49138",
+      "trials": 60,
+      "requests": 25600
+    },
+    "focus": {
+      "runtime": "399ce49",
+      "trials": 20,
+      "requests": 7600,
+      "selection": "Post-hoc, one pair at a time at 30/s and eight slots"
+    }
+  },
+  "excluded": [
+    "Pilot seed 4600",
+    "Probe development seed 4800",
+    "Operational diagnostics"
+  ],
+  "diagnostics": {
+    "startup_image": "csc4160/gateway:study-902d93cf08604af9",
+    "initial": "Three fresh nodes, measured before waiting for CoreDNS. These and the sweep partially overlapped. Network initialization and shared-resource interference matter.",
+    "ready": "Separate new node, waited for CoreDNS before a cold and warm pair, then removed a single fixture Pod during a live burst. Shared Docker host with probe experiments.",
+    "network": "Local HTTP/SSE relay with one-way delayed TCP delivery. Threshold comparison uses replayed decisions and a separate calibration window.",
+    "controller": "Fresh process after parent terminated the original sole writer. Missed scrapes were injected at the observation boundary."
+  }
+}

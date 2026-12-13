@@ -1,4 +1,5 @@
 """A bounded, observation-only extension to the confirmed policy."""
+
 from dataclasses import dataclass
 from math import ceil
 
@@ -50,8 +51,11 @@ class AgeAwarePolicy(ConfirmedPolicy):
     def _assess(self, now, obs, fresh_count, fresh_max):
         p = self.probe
         if p.started is None:
-            new = [(when, pod) for pod, when in obs.first_use.items()
-                   if pod not in p.before.first_use and when is not None and when >= p.requested]
+            new = [
+                (when, pod)
+                for pod, when in obs.first_use.items()
+                if pod not in p.before.first_use and when is not None and when >= p.requested
+            ]
             if new:
                 _, p.pod = min(new)
                 # Start at the first observation of actual use, never the scale request.
@@ -66,15 +70,37 @@ class AgeAwarePolicy(ConfirmedPolicy):
             return "unknown"
         return "gain" if obs.goodput > p.before.goodput else "flat"
 
-    def decide(self, now, ready, outstanding, upstream, gap, pressure, queue=0,
-               throttled=False, *, fresh_count=0, fresh_max=0, observation):
+    def decide(
+        self,
+        now,
+        ready,
+        outstanding,
+        upstream,
+        gap,
+        pressure,
+        queue=0,
+        throttled=False,
+        *,
+        fresh_count=0,
+        fresh_max=0,
+        observation,
+    ):
         obs = observation
         if not obs.complete:
             self.invalidate()
             return ready, "missing"
         target, reason = super().decide(
-            now, ready, outstanding, upstream, gap, pressure, queue, throttled,
-            fresh_count=fresh_count, fresh_max=fresh_max)
+            now,
+            ready,
+            outstanding,
+            upstream,
+            gap,
+            pressure,
+            queue,
+            throttled,
+            fresh_count=fresh_count,
+            fresh_max=fresh_max,
+        )
         if pressure or throttled or upstream < self.threshold or reason == "recovered":
             self.invalidate()
             if throttled and not pressure and target > ready:
