@@ -58,10 +58,14 @@ case "${1:-}" in
         uv run --locked python deploy/render.py | k apply -f -
         k rollout status deployment --timeout=180s
         ;;
+    p1-restart)
+        ns=p1-study
+        k exec deploy/runner -- python -m src.resilience
+        ;;
     p1)
         ns=p1-study
         batch=${2:?Provide a batch}
-        case "$batch" in pilot|surface) ;; *) exit 2 ;; esac
+        case "$batch" in pilot|surface|tune|probe) ;; *) exit 2 ;; esac
         name="p1-$batch-$(date +%Y%m%d-%H%M%S)-$$"
         dest="results/studies/$name"
         mkdir -p results/studies
@@ -150,7 +154,7 @@ case "${1:-}" in
         docker stop "$node"
         ;;
     *)
-        echo 'Usage: ./lab.sh up | status | live | demo | run | replicate | drain | study-up | study BATCH | console | aws-{plan,up,status,collect,down} | stop' >&2
+        echo 'Usage: ./lab.sh up | status | live | demo | run | replicate | drain | study-up | study BATCH | p1-up | p1 BATCH | p1-restart | console | aws-{plan,up,status,collect,down} | stop' >&2
         exit 2
         ;;
 esac

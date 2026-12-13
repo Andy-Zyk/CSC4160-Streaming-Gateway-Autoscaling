@@ -7,6 +7,7 @@ from aiohttp import ClientSession, web
 
 from src.cluster import Cluster
 from src.policy import AdaptivePolicy, ConfirmedPolicy, Policy
+from src.probe import AgeAwarePolicy, Observation
 
 LIVE = {}
 
@@ -14,9 +15,13 @@ LIVE = {}
 async def watch(cluster, lane, origin, duration=float('inf'), *, dispatch=None, strategy=None):
     policies = {'guard': Policy(), 'concurrency': Policy(guard=False),
                 'sensitive': Policy(threshold=.32), 'adaptive': AdaptivePolicy(),
-                'confirmed': ConfirmedPolicy()}
+                'confirmed': ConfirmedPolicy(), 'age': AgeAwarePolicy(),
+                'noage': AgeAwarePolicy(age=False), 'nofeedback': AgeAwarePolicy(feedback=False)}
     strategy = strategy or lane
     policy = policies.get(strategy)
+    probing = isinstance(policy, AgeAwarePolicy)
+    if probing and dispatch is None:
+        raise ValueError('Age-aware policies require an ingress ledger')
     previous_cpu = {}
     next_tick = 0
     while True:
@@ -52,20 +57,42 @@ async def watch(cluster, lane, origin, duration=float('inf'), *, dispatch=None, 
                      fresh_max=max((m.get('fresh_max', 0) for m in values), default=0))
         reason = 'observe'
         target = desired
-        if now >= next_tick and now < duration and len(observed) == len(pods) == desired:
+        extra = {}
+        if policy and (len(observed) != len(pods) or not pods):
+            # A gap in observations is not idle time. Require stabilization again.
+            policy.last_busy = now
+            policy.hold_since = None
+            if isinstance(policy, AdaptivePolicy):
+                policy.last_observation = None
+            if probing:
+                reason = 'missing'
+        if isinstance(policy, ConfirmedPolicy):
+            extra.update(fresh)
+        if probing:
+            rate = dispatch.goodput(time.monotonic(), policy.window)
+            used = {pod: dispatch.first_use[pod]-origin if pod in dispatch.first_use else None
+                    for pod in pods}
+            extra['observation'] = Observation(ledger['oldest_s'], rate, dispatch.arrivals, used)
+            ledger['goodput_2s'] = rate
+            if len(observed) != len(pods) or not pods:
+                policy.invalidate()
+        if now >= next_tick and now < duration and pods and len(observed) == len(pods) == desired:
             next_tick = now + 1.9
             if policy is not None:
                 pressure = max(cpu, default=0) >= .35 or peak >= 100 * 1024
                 target, reason = policy.decide(
                     now, desired, outstanding, pressure=pressure,
-                    throttled=any(m['throttled'] for m in values), **stages,
-                    **(fresh if strategy == 'confirmed' else {}))
+                    throttled=any(m['throttled'] for m in values), **stages, **extra)
             elif strategy == 'plus' and now >= 4:
                 target, reason = 2, 'paired-step'
-            if strategy in ('adaptive', 'confirmed') and reason == 'hold':
+            if ((strategy in ('adaptive', 'confirmed') or probing) and reason == 'hold') or (
+                    probing and reason in ('measuring', 'age-probe', 'probe', 'cooldown')):
                 next_tick = now + .45
             if target != desired:
                 await cluster.scale(lane, target)
+        if probing:
+            ledger['probe_result'] = policy.last_result
+            ledger['probe_start_s'] = policy.probe.started if policy.probe else None
         sample = dict(t=now, ready=len(pods), scheduled=scheduled, desired=desired,
                       target=target, reason=reason, outstanding=outstanding,
                       queued=sampled - active + ledger.get('ingress', 0),

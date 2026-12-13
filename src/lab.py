@@ -204,6 +204,8 @@ async def trial(cluster, lane, scenario, seed, output, barrier, upstream=None, *
         outcomes[result['outcome']] += 1
         if result['outcome'] == 'success' and result['first_s'] <= .5:
             good += 1
+            if dispatch is not None:
+                dispatch.timely_ends.append(time.monotonic())
         rows.append(dict(rid=i, scheduled_s=offset, phase=phase, lag_s=lag,
                          pod=pod, cancel_requested=cancel, **result))
 

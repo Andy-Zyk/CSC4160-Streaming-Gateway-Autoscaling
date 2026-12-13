@@ -38,6 +38,8 @@ def make_upstream(capacity=64, first_delay=.04, gap=.04, records=None, log=None)
     profiles = {'healthy': (64, .04, .04), 'limited': (4, .24, .05),
                 'decode': (64, .04, .18), 'throttle': (4, .04, .04)}
     profiles.update({f'slots-{n}': (n, .04, .04) for n in (2, 4, 8, 16, 64)})
+    profiles.update({'partial': (64, .18, .04), 'capped': (4, .18, .04),
+                     'unavailable': (4, .04, .04)})
     profile = 'initial'
 
     async def configure(request):
@@ -60,6 +62,9 @@ def make_upstream(capacity=64, first_delay=.04, gap=.04, records=None, log=None)
         acquired = False
         try:
             async with available:
+                if profile == 'unavailable':
+                    row['outcome'] = 'unavailable'
+                    return web.Response(status=503)
                 if profile == 'throttle' and state['active'] >= state['capacity']:
                     row['outcome'] = 'throttled'
                     return web.Response(status=429)

@@ -18,7 +18,14 @@ from src.study import fingerprint
 RATES = (5, 10, 15, 20, 30, 40, 60)
 CAPACITIES = (2, 4, 8, 16, 64)
 LANES = tuple(f"slot-{i:02}" for i in range(2 * len(RATES)))
-SEEDS = {"pilot": (4600,), "surface": tuple(range(4601, 4606))}
+SEEDS = {"pilot": (4600,), "surface": tuple(range(4601, 4606)),
+         "probe": tuple(range(4801, 4806)), "tune": (4800,)}
+PROBES = {
+    "partial": [("limited", 8, 10), ("partial", 22, 16)],
+    "capped": [("limited", 8, 10), ("capped", 22, 16)],
+    "relief": [("limited", 8, 10), ("healthy", 14, 24)],
+}
+VARIANTS = ("confirmed", "age", "noage", "nofeedback")
 
 
 @dataclass(frozen=True)
@@ -31,6 +38,10 @@ class Cell:
 def design(batch):
     if batch not in SEEDS:
         raise ValueError(batch)
+    if batch in ("probe", "tune"):
+        return [[Cell(scenario, policy, LANES[i])
+                 for i, (scenario, policy) in enumerate(
+                     (s, p) for s in PROBES for p in VARIANTS)]]
     pilot = batch == "pilot"
     rates = (5, 30, 60) if pilot else RATES
     capacities = (2, 8, 64) if pilot else CAPACITIES
@@ -43,6 +54,7 @@ def design(batch):
 
 
 def register():
+    WORKLOADS.update(PROBES)
     for capacity in CAPACITIES:
         profile = f"slots-{capacity}"
         for rate in RATES:

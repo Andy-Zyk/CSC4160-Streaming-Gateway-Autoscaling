@@ -11,7 +11,7 @@ from statistics import mean
 from experiments.evaluate import read, replay_effect
 from experiments.fairness import describe
 from src.lab import WORKLOADS
-from src.p1 import CAPACITIES, RATES, SEEDS, design, register
+from src.p1 import CAPACITIES, RATES, SEEDS, VARIANTS, design, register
 
 
 def interval(differences):
@@ -76,6 +76,8 @@ def evaluate(folder):
     count = 0
     for batch, trial in verify_inputs(folder):
         stat = describe(trial)
+        stat["actions"] = dict(Counter(s["reason"] for s in trial["samples"]
+                                       if s["reason"] not in ("observe", "steady")))
         count += 1
         outcomes.update(stat["outcomes"])
         grouped.setdefault(trial["scenario"], {}).setdefault(trial["strategy"], []).append(
@@ -89,6 +91,15 @@ def evaluate(folder):
             result[scenario] = dict(runs=stats, pairs=pairs,
                                     gain=comparison([p["gain_per100"] for p in pairs]),
                                     allocation=comparison([p["extra_pod_s"] for p in pairs]))
+        else:
+            deltas={}
+            for policy in VARIANTS:
+                if policy=="age":
+                    continue
+                pairs = list(zip(stats["age"],stats[policy],strict=True))
+                deltas[policy]={key:comparison([a[key]-b[key] for a,b in pairs])
+                                for key in ("timely_pct","pod_s","rejected","over10")}
+            result[scenario] = dict(runs=stats, age_minus=deltas)
     return dict(batch=batch, trials=count, outcomes=outcomes, results=result)
 
 
@@ -100,6 +111,12 @@ if __name__ == "__main__":
     data=evaluate(args.folder)
     print(data["batch"],data["trials"],data["outcomes"])
     for name, row in data["results"].items():
-        print(name, round(row["gain"]["mean"],2),round(row["allocation"]["mean"],2))
+        if "gain" in row:
+            print(name, round(row["gain"]["mean"],2),round(row["allocation"]["mean"],2))
+        else:
+            for lane, runs in row["runs"].items():
+                print(name,lane,*(round(mean(r[k] for r in runs),2)
+                                  for k in ("timely_pct","pod_s","rejected","over10")),
+                      sum((Counter(r["actions"]) for r in runs),Counter()))
     if args.save:
         (args.folder/"summary.json").write_text(json.dumps(data,indent=2,allow_nan=False)+"\n")
