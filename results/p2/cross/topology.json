@@ -1,0 +1,23 @@
+{
+  "zones": {
+    "control": "us-east-1a",
+    "gateway": "us-east-1b"
+  },
+  "cross_az": true,
+  "placement": {
+    "gw-adaptive-fixed-fifo": "study-gateway",
+    "gw-adaptive-fixed-local": "study-gateway",
+    "gw-confirmed-fixed-fifo": "study-gateway",
+    "gw-confirmed-fixed-local": "study-gateway",
+    "gw-one-dynamic-local": "study-gateway",
+    "gw-plus-dynamic-local": "study-gateway",
+    "runner": "study-control",
+    "up-adaptive-fixed-fifo": "study-control",
+    "up-adaptive-fixed-local": "study-control",
+    "up-confirmed-fixed-fifo": "study-control",
+    "up-confirmed-fixed-local": "study-control",
+    "up-one-dynamic-local": "study-control",
+    "up-plus-dynamic-local": "study-control"
+  },
+  "archive_sha256": "4a8f5a082fbe5f4b34ce73601445a727538308db5ea6cb552be0dd52c71987e6"
+}

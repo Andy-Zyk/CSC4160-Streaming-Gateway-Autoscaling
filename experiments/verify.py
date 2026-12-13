@@ -11,6 +11,8 @@ from experiments.diagnostics import evaluate as diagnostics
 from experiments.evaluate import read
 from experiments.fairness import evaluate
 from experiments.p1 import evaluate as evaluate_p1
+from experiments.p2 import rebuild
+from experiments.p2_explorer import render
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -76,6 +78,12 @@ def reproduce():
         print("Verified", name, rebuilt["trials"], sum(rebuilt["outcomes"].values()), flush=True)
     folder = results / "p1" / "diagnostics"
     check(folder / "summary.json", diagnostics(folder))
+    p2 = rebuild(results)
+    for path, data in p2.items():
+        check(path, data)
+        print("Verified", path.relative_to(ROOT), flush=True)
+    if (results / "p2/explorer.html").read_text(encoding="utf-8") != render(results, p2):
+        raise ValueError("The offline P2 explorer has drifted from the measurements")
     print("All summaries match. Recovery pairs use identical arrivals.")
 
 

@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Streams and placement | CSC4160</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #faf9f6;
+      --card: #fff;
+      --ink: #172333;
+      --quiet: #536172;
+      --rule: #d8dce0;
+      --accent: #254b78;
+      --hint: #edf3fa;
+      --rust: #a04a29;
+      --base: #afb9c7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14181e;
+        --card: #1c222b;
+        --ink: #f1f3f6;
+        --quiet: #bdc9d8;
+        --rule: #435063;
+        --accent: #a5c7fa;
+        --hint: #25374c;
+        --rust: #f5ad8d;
+        --base: #788392;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font:
+        1rem/1.5 "Segoe UI",
+        system-ui,
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    header,
+    main,
+    footer {
+      margin: auto;
+      width: min(1150px, 93%);
+      container-type: inline-size;
+    }
+    header {
+      padding: 22px 0 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .row,
+    header,
+    .switch,
+    .legend {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header strong {
+      margin-right: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.025em;
+      font-size: 1.1rem;
+    }
+    header svg {
+      width: 34px;
+      color: var(--accent);
+    }
+    .switch {
+      gap: 3px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 9px;
+      padding: 4px;
+    }
+    button,
+    select {
+      font: inherit;
+      font-weight: 600;
+      border-radius: 6px;
+      color: var(--ink);
+      padding: 8px 14px;
+      cursor: pointer;
+      min-height: 42px;
+    }
+    select {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      font-size: 0.96rem;
+      margin-top: 4px;
+    }
+    button {
+      background: none;
+      border: 0;
+      font-size: 0.93rem;
+    }
+    button[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    h1 {
+      font:
+        normal clamp(1.95rem, 1.2rem + 2.4vw, 3.05rem) / 1.15 Georgia,
+        serif;
+      letter-spacing: -0.04em;
+      margin: 28px 0 9px;
+    }
+    h2 {
+      font-size: 1.16rem;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    p,
+    small,
+    label,
+    footer {
+      color: var(--quiet);
+    }
+    p {
+      margin: 4px 0 12px;
+      max-width: 88ch;
+    }
+    label,
+    small {
+      font-size: 0.88rem;
+    }
+    .row {
+      justify-content: space-between;
+    }
+    .controls {
+      justify-content: flex-start;
+      margin: 22px 0;
+      gap: 22px;
+    }
+    article,
+    .sheet {
+      background: var(--card);
+      padding: 22px;
+      border: 1px solid var(--rule);
+      border-radius: 11px;
+      min-width: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .figure {
+      margin: 15px 0 8px;
+    }
+    .trace {
+      display: grid;
+      align-items: center;
+      grid-template-columns: 5.8rem 1fr 5.2rem;
+      gap: 0.55rem;
+      min-height: 32px;
+      font-size: 0.88rem;
+    }
+    .trace > span:last-child {
+      text-align: right;
+    }
+    .rail {
+      height: 12px;
+      position: relative;
+      background: var(--bg);
+      border-radius: 2px;
+    }
+    .bar,
+    .mark {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+    }
+    .bar {
+      background: var(--base);
+      border-radius: 2px;
+    }
+    .mark {
+      background: var(--accent);
+      width: 3px;
+      top: -3px;
+      bottom: -3px;
+    }
+    .failed .bar {
+      background: repeating-linear-gradient(135deg, var(--rust) 0 2px, transparent 2px 5px);
+    }
+    .failed {
+      color: var(--rust);
+    }
+    .legend {
+      font-size: 0.85rem;
+      color: var(--quiet);
+      gap: 18px;
+    }
+    .legend span:before {
+      content: "";
+      display: inline-block;
+      vertical-align: middle;
+      width: 18px;
+      height: 9px;
+      margin-right: 6px;
+      background: var(--base);
+    }
+    .legend span:nth-child(2):before {
+      background: var(--accent);
+      width: 3px;
+      height: 15px;
+    }
+    .legend span:nth-child(3):before {
+      background: repeating-linear-gradient(135deg, var(--rust) 0 2px, transparent 2px 5px);
+    }
+    .sheet {
+      margin-top: 18px;
+    }
+    .scroll {
+      overflow: auto;
+      max-width: 100%;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: right;
+      white-space: nowrap;
+      font-size: 0.95rem;
+    }
+    caption {
+      white-space: normal;
+      max-width: min(75vw, 50rem);
+      font-size: 1.1rem;
+      letter-spacing: -0.015em;
+      font-weight: 650;
+      text-align: left;
+      padding-bottom: 8px;
+    }
+    th,
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: var(--card);
+      font-size: 0.84rem;
+      color: var(--quiet);
+    }
+    th:first-child {
+      text-align: left;
+      position: sticky;
+      left: 0;
+      background: var(--card);
+    }
+    thead th:first-child {
+      z-index: 2;
+    }
+    tr:hover > * {
+      background: var(--hint);
+    }
+    details {
+      margin-top: 16px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      min-height: 34px;
+    }
+    footer {
+      margin-top: 18px;
+      padding: 10px 0 32px;
+      font-size: 0.87rem;
+    }
+    .note {
+      padding: 14px 17px;
+      border-left: 3px solid var(--accent);
+      background: var(--hint);
+      margin-top: 15px;
+    }
+    .note p {
+      margin: 0;
+      max-width: none;
+    }
+    #axis {
+      margin: 14px 0 0;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @container (width < 810px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .controls {
+        gap: 10px;
+      }
+      article,
+      .sheet {
+        padding: 15px;
+      }
+    }
+    @container (width < 500px) {
+      label {
+        flex: 1 0 12rem;
+      }
+      select {
+        width: 100%;
+      }
+      .trace {
+        grid-template-columns: 5rem 1fr 4.7rem;
+        gap: 6px;
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+  <header>
+    <strong
+      ><svg aria-hidden="true" viewBox="0 0 38 26">
+        <path d="M1 14h8l6-11 8 20 6-11h8" fill="none" stroke="currentColor" stroke-width="3" /></svg
+      >Streaming gateway lab</strong
+    >
+    <div class="switch" role="group" aria-label="Experiment">
+      <button id="toModel" aria-pressed="true">Local model</button
+      ><button id="toCloud" aria-pressed="false">EC2 placement</button>
+    </div>
+  </header>
+  <main>
+    <h1 id="title">Where does a stream wait?</h1>
+    <section id="model">
+      <p>
+        Eight requests share one Qwen2.5-0.5B server. Compare one and two four-slot gateways on the same
+        arrival schedule.
+      </p>
+      <div class="row controls">
+        <label
+          >Experiment<select id="batch">
+            <option value="model">Initial · 30 runs</option>
+            <option value="repeat">Warm repeat · 18 runs</option>
+          </select></label
+        >
+        <label
+          >Output mix<select id="mix">
+            <option value="mixed">Mixed</option>
+            <option value="short">Short</option>
+            <option value="long">Long</option>
+          </select></label
+        >
+        <label>Paired seed<select id="seed"></select></label>
+        <label
+          >Bar length<select id="metric">
+            <option value="duration">Total duration</option>
+            <option value="queue">Gateway wait</option>
+            <option value="provider">Upstream wait</option>
+            <option value="first">First text</option>
+          </select></label
+        >
+      </div>
+      <div class="grid" id="cards"></div>
+      <div class="row" id="axis">
+        <div class="legend">
+          <span id="barLabel">Total duration</span><span>First text</span><span>Incomplete</span>
+        </div>
+        <small id="scale"></small>
+      </div>
+      <div id="callout" class="note"><p id="analysis"></p></div>
+      <div class="sheet">
+        <div class="scroll" tabindex="0" role="region" aria-label="Model summary">
+          <table id="modelTable"></table>
+        </div>
+        <p>
+          <small
+            >500 ms to first nonempty text plus a valid finish and [DONE]. Limit means the model reached
+            its output cap. It does not imply a complete answer.</small
+          >
+        </p>
+        <details>
+          <summary>Inspect individual streams</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="Per-request observations">
+            <table id="requests"></table>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section id="cloud" hidden>
+      <p id="location"></p>
+      <div class="row controls">
+        <label
+          >Workload<select id="mode">
+            <option value="persistent">Continuing limit</option>
+            <option value="mixed">Recovery</option>
+            <option value="burst">Healthy burst</option>
+            <option value="limited">Steady limit</option>
+          </select></label
+        >
+        <label>Metric<select id="stat"></select></label>
+      </div>
+      <div class="sheet">
+        <div class="scroll" tabindex="0" role="region" aria-label="EC2 results">
+          <table id="cloudTable"></table>
+        </div>
+        <p>
+          <small
+            >Differences are cross-zone minus same-zone. Intervals resample the five matched seeds. The
+            two placements ran at different times on separate machines.</small
+          >
+        </p>
+      </div>
+      <div class="sheet">
+        <div class="row">
+          <h2>Paired differences</h2>
+          <label>Lane<select id="lane"></select></label>
+        </div>
+        <div id="deltas" class="figure"></div>
+        <small id="legend"></small>
+      </div>
+      <div class="note">
+        <p>
+          The provider is synthetic in both EC2 runs. Only the local study uses a real language model.
+          Host load and Pod startup affect both deployments, so this comparison does not isolate network
+          latency.
+        </p>
+      </div>
+    </section>
+  </main>
+  <footer>CSC4160 · Offline experiment archive · No external requests or credentials required</footer>
+  <script>
+    const data = __P2_DATA__,
+      $ = (id) => document.getElementById(id);
+    function make(tag, text, cls) {
+      const el = document.createElement(tag);
+      if (text !== undefined) el.textContent = text;
+      if (cls) el.className = cls;
+      return el;
+    }
+    function table(id, caption, head, rows) {
+      const t = $(id);
+      t.replaceChildren(make("caption", caption));
+      for (const [tag, list] of [
+        ["thead", [head]],
+        ["tbody", rows],
+      ]) {
+        const section = make(tag);
+        for (const cells of list) {
+          const tr = make("tr");
+          cells.forEach((v, j) => {
+            const header = tag === "thead" || j === 0,
+              cell = make(header ? "th" : "td", v);
+            if (header) cell.scope = tag === "thead" ? "col" : "row";
+            tr.append(cell);
+          });
+          section.append(tr);
+        }
+        t.append(section);
+      }
+    }
+    const ms = (v) => (v == null ? "–" : (1000 * v).toFixed(1));
+    const pct = (f) => (f * 100).toFixed(1) + "%";
+    function seeds() {
+      const runs = data.model[$("batch").value].runs;
+      $("seed").replaceChildren(...[...new Set(runs.map((r) => r.seed))].map((n) => new Option(n, n)));
+      model();
+    }
+    function model() {
+      const batch = data.model[$("batch").value],
+        mix = $("mix").value;
+      const runs = batch.runs
+        .filter((t) => t.mix === mix && t.seed === +$("seed").value)
+        .sort((a, b) => a.n - b.n);
+      const metric = $("metric").value,
+        idx = { duration: 4, queue: 2, first: 3, provider: 9 }[metric],
+        display = $("metric").selectedOptions[0].text;
+      const all = runs.flatMap((r) => r.rows);
+      const limit = Math.max(0.001, ...all.map((row) => row[idx] || 0));
+      $("barLabel").textContent = display;
+      $("barLabel").nextElementSibling.hidden = metric !== "duration";
+      $("scale").textContent = "Common scale 0 to " + ms(limit) + " ms";
+      $("cards").replaceChildren();
+      const details = [];
+      for (const run of runs) {
+        const panel = make("article"),
+          head = make("div", undefined, "row");
+        const timely = run.rows.filter((r) => r[7] === "success" && r[3] <= 0.5).length;
+        head.append(
+          make("h2", run.n === 1 ? "One gateway" : "Two gateways"),
+          make("small", timely + " of 8 timely"),
+        );
+        panel.append(head);
+        const figure = make("div", undefined, "figure");
+        for (const row of run.rows) {
+          const [rid, kind, wait, first, duration, finish, tokens, outcome, events, upstream] = row;
+          const line = make("div", undefined, "trace" + (outcome !== "success" ? " failed" : ""));
+          const rail = make("div", undefined, "rail"),
+            bar = make("span", undefined, "bar");
+          bar.style.left = "0";
+          bar.style.width = (100 * (row[idx] || 0)) / limit + "%";
+          rail.append(bar);
+          if (metric === "duration" && first != null) {
+            const mark = make("span", undefined, "mark");
+            mark.style.left = (100 * first) / limit + "%";
+            rail.append(mark);
+          }
+          rail.setAttribute("aria-hidden", "true");
+          line.append(make("span", "#" + (rid + 1) + " · " + kind), rail, make("span", ms(row[idx])));
+          line.setAttribute(
+            "aria-label",
+            "Request " +
+              (rid + 1) +
+              " " +
+              kind +
+              " " +
+              display +
+              " " +
+              ms(row[idx]) +
+              " ms, first text " +
+              ms(first) +
+              " ms, " +
+              outcome,
+          );
+          figure.append(line);
+          details.push([
+            run.n + " / " + (rid + 1),
+            kind,
+            ms(wait),
+            ms(upstream),
+            ms(first),
+            ms(duration),
+            events,
+            tokens ?? "–",
+            outcome === "success" ? finish : outcome,
+          ]);
+        }
+        panel.append(
+          figure,
+          make(
+            "small",
+            run.rows.filter((r) => r[7] === "success").length +
+              " delivered · " +
+              run.rows.filter((r) => r[5] === "length").length +
+              " reached the cap",
+          ),
+        );
+        $("cards").append(panel);
+      }
+      const failed = all.filter((r) => r[7] !== "success").length;
+      $("analysis").textContent = failed
+        ? failed +
+          " incomplete streams in this pair. They stay in the denominator. Missing token usage is never estimated from event counts."
+        : "All 16 streams reached a protocol terminator. First text excludes role-only events. Select a different seed to inspect variation.";
+      table(
+        "modelTable",
+        "All seeds in this experiment · latency in ms",
+        [
+          "Mix / gateways",
+          "Delivered",
+          "Natural",
+          "Limit",
+          "Queue p95",
+          "Upstream p95",
+          "First p95",
+          "Timely",
+          "Tokens/s",
+        ],
+        ["short", "mixed", "long"].flatMap((k) =>
+          [1, 2].map((n) => {
+            const r = batch.summary[k + "-" + n];
+            return [
+              k + " / " + n,
+              r.delivered + " / " + r.offered,
+              r.natural_stops,
+              r.length_stops,
+              r.queue_ms_p95?.toFixed(1) ?? "–",
+              r.upstream_ms_p95?.toFixed(1) ?? "–",
+              r.first_ms_p95?.toFixed(1) ?? "–",
+              pct(r.timely_fraction),
+              r.token_rate.toFixed(1),
+            ];
+          }),
+        ),
+      );
+      table(
+        "requests",
+        "Selected pair · times in ms",
+        [
+          "Gateways / ID",
+          "Type",
+          "Queue",
+          "Upstream",
+          "First",
+          "Total",
+          "Text events",
+          "Tokens",
+          "Finish",
+        ],
+        details,
+      );
+    }
+    const measures = {
+      timely_pct: "Timely share (%)",
+      p95_s: "First p95 (s)",
+      pod_s: "Pod-seconds",
+      rejected: "Rejected",
+      goodput: "Timely / s",
+      extra_timely: "Extra timely streams",
+      per100: "Extra per 100",
+      extra_pod_s: "Extra Pod-seconds",
+    };
+    function conditions() {
+      const isStep = ["burst", "limited"].includes($("mode").value);
+      $("stat").replaceChildren(
+        ...(isStep
+          ? ["extra_timely", "per100", "extra_pod_s"]
+          : ["timely_pct", "p95_s", "pod_s", "rejected", "goodput"]
+        ).map((k) => new Option(measures[k], k)),
+      );
+      const group = data.cloud[isStep ? "A2_contrast" : "A1_contrast"][$("mode").value];
+      $("lane").replaceChildren(
+        ...(isStep ? ["step"] : Object.keys(group.lanes)).map(
+          (k) => new Option(k.replaceAll("-", " "), k),
+        ),
+      );
+      cloud();
+    }
+    function cloud() {
+      const metric = $("stat").value,
+        lane = $("lane").value,
+        isStep = lane === "step";
+      const group = data.cloud[isStep ? "A2_contrast" : "A1_contrast"][$("mode").value];
+      const entries = isStep ? { step: group.step } : group.lanes;
+      $("location").textContent =
+        "The provider and driver stay in " +
+        data.zones.control +
+        ". Gateways move from " +
+        data.zones.control +
+        " to " +
+        data.zones.gateway +
+        ". Each point compares the same seed across two K3s deployments.";
+      const fmt = (x) => x.toFixed(2);
+      table(
+        "cloudTable",
+        measures[metric] + " · five-seed means",
+        ["Lane", "Same AZ", "Cross AZ", "Difference", "95% bootstrap interval"],
+        Object.entries(entries).map(([name, fields]) => {
+          const r = fields[metric];
+          return [
+            name === "step" ? "Add one Pod" : name.replaceAll("-", " "),
+            fmt(r.same),
+            fmt(r.cross),
+            fmt(r.delta.mean),
+            r.delta.ci95.map(fmt).join(" to "),
+          ];
+        }),
+      );
+      const values = entries[lane][metric].delta.values;
+      const extent = Math.max(0.01, ...values.map(Math.abs));
+      $("deltas").replaceChildren();
+      values.forEach((v, i) => {
+        const line = make("div", undefined, "trace"),
+          rail = make("div", undefined, "rail"),
+          bar = make("span", undefined, "bar"),
+          zero = make("span", undefined, "mark");
+        bar.style.left = 50 + (50 * Math.min(0, v)) / extent + "%";
+        bar.style.width = (50 * Math.abs(v)) / extent + "%";
+        bar.style.background = v < 0 ? "var(--rust)" : "var(--accent)";
+        zero.style.left = "50%";
+        zero.style.width = "1px";
+        zero.style.background = "var(--ink)";
+        rail.append(bar, zero);
+        line.append(
+          make("span", "Seed " + ((isStep ? 4161 : 4501) + i)),
+          rail,
+          make("span", (v > 0 ? "+" : "") + fmt(v)),
+        );
+        $("deltas").append(line);
+      });
+      $("legend").textContent =
+        "Center = no change. Left = lower cross-zone value. Right = higher cross-zone value. " +
+        (metric === "timely_pct" ? "Differences are in percentage points." : measures[metric]);
+    }
+    function choose(real) {
+      $("toModel").setAttribute("aria-pressed", String(real));
+      $("toCloud").setAttribute("aria-pressed", String(!real));
+      $("model").hidden = !real;
+      $("cloud").hidden = real;
+      $("title").textContent = real ? "Where does a stream wait?" : "Does placement change the result?";
+    }
+    $("toModel").onclick = () => choose(true);
+    $("toCloud").onclick = () => choose(false);
+    $("batch").onchange = seeds;
+    for (const key of ["mix", "metric", "seed"]) $(key).onchange = model;
+    $("mode").onchange = conditions;
+    $("lane").onchange = cloud;
+    $("stat").onchange = cloud;
+    seeds();
+    conditions();
+  </script>
+</html>
