@@ -19,6 +19,7 @@ RATES = (5, 10, 15, 20, 30, 40, 60)
 CAPACITIES = (2, 4, 8, 16, 64)
 LANES = tuple(f"slot-{i:02}" for i in range(2 * len(RATES)))
 SEEDS = {"pilot": (4600,), "surface": tuple(range(4601, 4606)),
+         "focus": tuple(range(4901, 4911)),
          "probe": tuple(range(4801, 4806)), "tune": (4800,)}
 PROBES = {
     "partial": [("limited", 8, 10), ("partial", 22, 16)],
@@ -38,6 +39,9 @@ class Cell:
 def design(batch):
     if batch not in SEEDS:
         raise ValueError(batch)
+    if batch == "focus":
+        # Follow-up selected after seeing the sweep. Retain the original slot IDs.
+        return [[Cell("grid-30-8", key, LANES[8+i]) for i,key in enumerate(("one","plus"))]]
     if batch in ("probe", "tune"):
         return [[Cell(scenario, policy, LANES[i])
                  for i, (scenario, policy) in enumerate(

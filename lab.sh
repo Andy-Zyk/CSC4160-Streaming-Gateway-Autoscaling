@@ -65,7 +65,7 @@ case "${1:-}" in
     p1)
         ns=p1-study
         batch=${2:?Provide a batch}
-        case "$batch" in pilot|surface|tune|probe) ;; *) exit 2 ;; esac
+        case "$batch" in pilot|surface|tune|probe|focus) ;; *) exit 2 ;; esac
         name="p1-$batch-$(date +%Y%m%d-%H%M%S)-$$"
         dest="results/studies/$name"
         mkdir -p results/studies
