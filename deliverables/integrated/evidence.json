@@ -1,0 +1,281 @@
+{
+  "totals": {
+    "trials": 1013,
+    "requests": 405744
+  },
+  "studies": {
+    "formal": {
+      "trials": 175,
+      "requests": 70175,
+      "seeds": [
+        4161,
+        4162,
+        4163,
+        4164,
+        4165
+      ]
+    },
+    "replication": {
+      "trials": 60,
+      "requests": 23145,
+      "seeds": [
+        4211,
+        4212,
+        4213,
+        4214,
+        4215
+      ]
+    },
+    "validation": {
+      "trials": 30,
+      "requests": 15780,
+      "seeds": [
+        4301,
+        4302,
+        4303,
+        4304,
+        4305
+      ]
+    },
+    "windows/mixed": {
+      "trials": 15,
+      "requests": 11835,
+      "seeds": [
+        4301,
+        4302,
+        4303,
+        4304,
+        4305
+      ]
+    },
+    "windows/persistent": {
+      "trials": 15,
+      "requests": 3945,
+      "seeds": [
+        4301,
+        4302,
+        4303,
+        4304,
+        4305
+      ]
+    },
+    "paired/L1": {
+      "trials": 80,
+      "requests": 42080,
+      "seeds": [
+        4501,
+        4502,
+        4503,
+        4504,
+        4505
+      ]
+    },
+    "paired/L2": {
+      "trials": 40,
+      "requests": 31560,
+      "seeds": [
+        4511,
+        4512,
+        4513,
+        4514,
+        4515
+      ]
+    },
+    "paired/A1": {
+      "trials": 40,
+      "requests": 21040,
+      "seeds": [
+        4501,
+        4502,
+        4503,
+        4504,
+        4505
+      ],
+      "ec2_workload_only": {
+        "measured_workload_s": 333.531,
+        "timely": 7131,
+        "modeled_window_usd": 0.009084,
+        "modeled_usd_per_1000_timely": 0.001274
+      }
+    },
+    "paired/A2": {
+      "trials": 20,
+      "requests": 8280,
+      "seeds": [
+        4161,
+        4162,
+        4163,
+        4164,
+        4165
+      ],
+      "ec2_workload_only": {
+        "measured_workload_s": 252.633,
+        "timely": 1823,
+        "modeled_window_usd": 0.00688,
+        "modeled_usd_per_1000_timely": 0.003774
+      }
+    },
+    "p1/surface": {
+      "trials": 350,
+      "requests": 115000,
+      "seeds": [
+        4601,
+        4602,
+        4603,
+        4604,
+        4605
+      ]
+    },
+    "p1/probe": {
+      "trials": 60,
+      "requests": 25600,
+      "seeds": [
+        4801,
+        4802,
+        4803,
+        4804,
+        4805
+      ]
+    },
+    "p1/focus": {
+      "trials": 20,
+      "requests": 7600,
+      "seeds": [
+        4901,
+        4902,
+        4903,
+        4904,
+        4905,
+        4906,
+        4907,
+        4908,
+        4909,
+        4910
+      ]
+    },
+    "p2/cross/A1": {
+      "trials": 40,
+      "requests": 21040,
+      "seeds": [
+        4501,
+        4502,
+        4503,
+        4504,
+        4505
+      ],
+      "ec2_workload_only": {
+        "measured_workload_s": 333.623,
+        "timely": 7240,
+        "modeled_window_usd": 0.009086,
+        "modeled_usd_per_1000_timely": 0.001255
+      }
+    },
+    "p2/cross/A2": {
+      "trials": 20,
+      "requests": 8280,
+      "seeds": [
+        4161,
+        4162,
+        4163,
+        4164,
+        4165
+      ],
+      "ec2_workload_only": {
+        "measured_workload_s": 252.925,
+        "timely": 1795,
+        "modeled_window_usd": 0.006888,
+        "modeled_usd_per_1000_timely": 0.003837
+      }
+    },
+    "p2/model": {
+      "trials": 30,
+      "requests": 240,
+      "seeds": [
+        5201,
+        5202,
+        5203,
+        5204,
+        5205
+      ]
+    },
+    "p2/repeat": {
+      "trials": 18,
+      "requests": 144,
+      "seeds": [
+        5301,
+        5302,
+        5303
+      ]
+    }
+  },
+  "video_excluded_from_totals": {
+    "limited": {
+      "adaptive-fixed-fifo": {
+        "offered": 263,
+        "completed": 200,
+        "timely": 15,
+        "rejected": 63
+      },
+      "adaptive-fixed-local": {
+        "offered": 263,
+        "completed": 200,
+        "timely": 17,
+        "rejected": 63
+      },
+      "confirmed-fixed-local": {
+        "offered": 263,
+        "completed": 200,
+        "timely": 15,
+        "rejected": 63
+      },
+      "confirmed-fixed-fifo": {
+        "offered": 263,
+        "completed": 200,
+        "timely": 15,
+        "rejected": 63
+      }
+    },
+    "recovery": {
+      "adaptive-fixed-local": {
+        "offered": 789,
+        "completed": 760,
+        "timely": 516,
+        "rejected": 29
+      },
+      "adaptive-fixed-fifo": {
+        "offered": 789,
+        "completed": 773,
+        "timely": 539,
+        "rejected": 16
+      },
+      "confirmed-fixed-local": {
+        "offered": 789,
+        "completed": 760,
+        "timely": 516,
+        "rejected": 29
+      },
+      "confirmed-fixed-fifo": {
+        "offered": 789,
+        "completed": 762,
+        "timely": 511,
+        "rejected": 27
+      }
+    },
+    "drain": {
+      "accepted": 40,
+      "successful": 40,
+      "exiting_pod_success": 20,
+      "replicas_before": 2,
+      "replicas_after": 1,
+      "slowest_exiting_stream_s": 3.8381538779999858,
+      "scale_to_drained_s": 3.8358267179999928,
+      "received_at": 36793.437
+    }
+  },
+  "sha256_lf_text": {
+    "124090902_Final_Report.pdf": "a199299fe3a4e7151f050ca53f5c444c68ad36b835d3876372a4c3be1faee9d0",
+    "124090902_Demo.mp4": "df1726a2e80e08497dda7055819528721ebfab8386e26c0abdb706c1c5e68fe7",
+    "124090902_Demo.srt": "46922737af40c7591f02d969e6c4e857643ea084ebeef300ba8eb9e3ed3bf8cc",
+    "recordings/drain.jsonl": "7c9c7277734235e39abea8859d701c6c47053953528a5abfd5af74f5a0fea9f3"
+  }
+}

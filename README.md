@@ -2,6 +2,12 @@
 
 When a streaming request waits several seconds for its first reply, would one more gateway replica help? This project measures the effect on a real Kubernetes Deployment. A controlled upstream emits five ordered server-sent events (SSE) and an end event. Each gateway has four active stream slots. The client records first content, completion and inter-chunk stalls.
 
+## Integrated review
+
+Read the [five-page report](deliverables/integrated/124090902_Final_Report.pdf) or watch the [3:57 demonstration](deliverables/integrated/124090902_Demo.mp4) with [English captions](deliverables/integrated/124090902_Demo.srt). The recording uses synthetic narration and live local K3s traffic. Its last section compares archived runs. The [evidence guide](docs/integrated-review.md) maps the report and video to the measurements and explains the cost estimates.
+
+To inspect the recording, run `uv run --locked python -m experiments.console`, open the [local panel](http://127.0.0.1:14163/) and choose **Replay · recovery**. Seek to 19 s to see which Pods still hold old work. Replay needs neither Docker nor AWS.
+
 ![Five-run results and paired scale-out effects](results/overview.png)
 
 ## Real inference and cross-zone validation
@@ -18,11 +24,11 @@ The [P1 study](docs/p1-experiments.md) examines **when a second gateway helps** 
 
 The age trigger improved partial recovery, but the measurement window sometimes closed before the backlog drained. Review the [seed-level results](results/p1/probe/summary.json) before selecting a policy. The [operational checks](results/p1/diagnostics/summary.json) cover real image pulls, a Pod replacement, controller restart, missing scrapes, a delayed TCP link and upstream HTTP errors.
 
-Run `uv run --locked python -m experiments.verify` to check archived evidence without starting a cluster. See [reproduction commands](docs/p1-experiments.md#reproduction) for new runs. The existing report and video below cover the earlier queue study.
+Run `uv run --locked python -m experiments.verify` to check archived evidence without starting a cluster. See [reproduction commands](docs/p1-experiments.md#reproduction) for new runs.
 
 ## Queue placement study
 
-Review copies of the [five-page report](deliverables/124090902_Final_Report.pdf), [live demonstration](deliverables/124090902_Demo.mp4) and [captions](deliverables/124090902_Demo.srt) accompany the code. The video uses synthetic English narration, local K3s telemetry captured at normal speed (seed 4701), and a separate analysis of the recorded EC2 trials. Its live runs are excluded from the published study totals.
+The earlier [queue study report](deliverables/124090902_Final_Report.pdf), [demo](deliverables/124090902_Demo.mp4) and [captions](deliverables/124090902_Demo.srt) remain available for comparison. Both demonstration seeds (4701 and 4702) are excluded from the study totals.
 
 The same 68-request admission limit applies to all fixed-budget lanes. Local routing sends each arrival directly to the least loaded Ready Pod, where the gateway waits for a slot. Shared FIFO reserves a free slot before forwarding the oldest waiting request. This is an experiment in the **runner**, with one queue per deployment. It does not change the normal Kubernetes Service into a distributed queue. Neither mode migrates active streams.
 

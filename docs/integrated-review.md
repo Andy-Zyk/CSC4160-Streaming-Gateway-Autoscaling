@@ -1,0 +1,52 @@
+# Reading the experiments
+
+The [report](../deliverables/integrated/124090902_Final_Report.pdf) and [video](../deliverables/integrated/124090902_Demo.mp4) are review copies. The first three minutes show live tests and an archived queue comparison. The closing minute covers a capacity sweep and real text generation. [Subtitles](../deliverables/integrated/124090902_Demo.srt) match the synthetic English narration.
+
+## Trace a claim
+
+| Report | Measurement | Where to check |
+| --- | --- | --- |
+| 1–2 | Controller inputs, five-chunk success, drain on termination | [Driver](../src/lab.py), [controller](../src/control.py), [scale-in](../results/drain.json) |
+| 3 | Additional timely completions after a second Pod was requested | [Original pairs](../results/formal.json), [35 cells](../results/p1/surface/summary.json), [selected cell rerun](../results/p1/focus/summary.json) |
+| 4 | False recovery and the short probe window | [Follow-up](../results/replication.json), [recovery](../results/validation.json), [held-out probes](../results/p1/probe/summary.json) |
+| 5 | Persistent limit under fixed admission | [Local](../results/paired/L1/summary.json), [one zone](../results/paired/A1/summary.json), [two zones](../results/p2/cross/A1/summary.json) |
+| 5 | Matched EC2 step effects and model timeouts | [Placement](../results/p2/comparison.json), [model](../results/p2/model/summary.json), [repeat](../results/p2/repeat/summary.json) |
+
+The [inventory](../deliverables/integrated/evidence.json) counts a trial once per workload, seed and configuration. It covers 935 Kubernetes trials, 30 Windows loopback trials and 48 local inference trials, totaling 405,744 requests. Matched arrivals recur across configurations. This count describes experimental volume. It does not represent independent observations or a common success rate. The simulator needs five numbered chunks and an end event. Model streams use [separate completion rules](p2-validation.md#definition-of-delivery).
+
+## Follow the recording
+
+Run `uv run --locked python -m experiments.console`. At [the panel](http://127.0.0.1:14163/) choose a replay and press **Play** or focus the timeline and use the arrow keys. Each replay opens at its final observation. Times in the panel start at the beginning of the selected trial. Samples are ordered by elapsed time in each lane. The video shows samples as they reached the recorder, so individual frames can differ slightly.
+
+| Video | Source | Check |
+| --- | --- | --- |
+| 0:34 | [Still limited](../deliverables/integrated/recordings/limited/) | Seed 4702. Each lane received 263 requests and rejected 63. Adaptive with Pod queues served 17 on time, versus 15 with FIFO. |
+| 1:11 | [Recovery](../deliverables/integrated/recordings/recovery/) | Seed 4702. At 19 s compare the oldest Pod's queue to the newly used Pods. Each lane received 789 arrivals. |
+| 2:06 | [Scale in](../deliverables/integrated/recordings/drain.jsonl) | The main lab scaled down from two Pods. All 40 streams finished, including 20 on the retiring Pod. No randomized arrivals. |
+| 2:21 | Archived comparisons | Local and EC2 seed pairs 4501–4505, capacity seeds 4601–4605 and 4901–4910, then long outputs 5301–5303. |
+
+Live traffic uses seed 4700. Follow the [lab setup](../README.md) and rebuild with `./lab.sh study-up` before starting a fresh run. The timeline pauses the view only. **Stop arrivals** drains accepted requests. The scale-in preset admits a single batch and completes on its own. Losing the feed leaves the last observation marked disconnected. Replays require an explicit selection. The [queue notes](queue-study.md) describe isolation and the older archive.
+
+## Fixed fleet cost
+
+The [launcher](../deploy/aws/lab.py) uses historical assumptions of $0.0418 per instance-hour, $0.005 per public IPv4-hour and $0.08 per GB-month for 20 GB per node over 720 hours. Two nodes together cost about $0.09804 per modeled hour. For each seed and workload, the lanes start together, so the estimate counts only the longest elapsed lane through drain. The denominator sums timely completions across those same lanes.
+
+| Placement and batch | Workload seconds | Timely | Modeled USD per 1,000 timely |
+| --- | ---: | ---: | ---: |
+| Same zone A1 | 333.531 | 7,131 | 0.001274 |
+| Same zone A2 | 252.633 | 1,823 | 0.003774 |
+| Cross zone A1 | 333.623 | 7,240 | 0.001255 |
+| Cross zone A2 | 252.925 | 1,795 | 0.003837 |
+
+These workload windows exclude boot, idle gaps, failed launches, cleanup, storage outside the window, transfer, object storage and extra CPU credits. They cannot establish actual charges or remaining Learner Lab credit. The [original resource checks](../results/paired/provenance.json) and [cross-zone placement record](../results/p2/cross/topology.json) describe different deployments. Placement alone does not certify deletion. Use the [cleanup procedure](../deploy/aws/README.md) on any new deployment.
+
+## Offline checks
+
+```bash
+uv sync --locked
+uv run --locked python -m pytest -q
+uv run --locked python -m experiments.verify
+uv run --locked python -m experiments.release
+```
+
+The last command prints the inventory without changing the archive. The verifier compares summaries and the inventory, validates both recorded workloads against their manifests, checks the final scale-in counts and matches file hashes. Text hashes use LF line endings. Pilots, interactive traffic, diagnostics and both video captures are excluded. Hashes identify the review files. They cannot judge presentation quality or certify submission.

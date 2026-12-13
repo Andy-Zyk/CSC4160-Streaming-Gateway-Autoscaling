@@ -110,6 +110,38 @@
     }
     #run {
       margin: 12px 0 0;
+      overflow-wrap: anywhere;
+    }
+    .timeline {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid #dae1e7;
+      margin-top: 12px;
+    }
+    input[type="range"],
+    progress {
+      min-width: 0;
+      width: 100%;
+      accent-color: #244976;
+    }
+    #pods {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+    #pods p {
+      border-top: 1px solid #dae1e7;
+      padding: 7px 0;
+      font-size: 0.94rem;
+    }
+    #pods strong {
+      display: block;
+      color: #244976;
+      margin-bottom: 6px;
     }
     #message {
       color: #933c21;
@@ -216,77 +248,108 @@
   <header>
     <svg aria-hidden="true" viewBox="0 0 36 28">
       <path d="M1 16H9L15 4L21 24L26 11H35" stroke="#2f5584" stroke-width="3" fill="none" /></svg
-    ><strong>Streaming gateway lab</strong><a href="/download" download>Export events</a
+    ><strong>Streaming gateway lab</strong
+    ><a id="export" href="/download" download="study-events.json">Export events</a
     ><a href="http://127.0.0.1:14160/d/streaming/streaming-gateway-experiments"
       >Grafana · main cluster</a
     >
   </header>
   <main>
     <h1>Who gets the next free slot?</h1>
-    <p>Local K3s · Four independent deployments · 68 requests per lane · Seed 4700</p>
+    <p id="context">Local K3s · queue-study</p>
+    <p id="freshness"></p>
     <section>
       <div class="controls">
+        <label for="source">Source</label>
+        <select id="source">
+          <option value="">Live · local K3s</option>
+          <option value="limited">Replay · still limited</option>
+          <option value="recovery">Replay · recovery</option>
+          <option value="drain">Replay · scale in</option>
+        </select>
         <label for="preset">Workload</label>
         <select id="preset">
           <option value="limited">Still limited · 15 s</option>
           <option value="recovery">Recovery · 44 s</option>
           <option value="burst">Healthy burst · 21 s</option>
+          <option value="drain">Scale in · 40 streams</option>
         </select>
-        <button id="start" disabled>Start run</button><button id="stop" disabled>Stop arrivals</button
-        ><button id="pause">Pause view</button>
+        <button id="start" disabled>Start run</button
+        ><button id="stop" disabled>Stop arrivals</button><button id="pause">Pause view</button>
         <span id="state" role="status">Connecting</span>
       </div>
       <p id="run"></p>
       <small id="detail"></small>
+      <div class="timeline">
+        <label for="seek">Timeline</label>
+        <input type="range" id="seek" min="0" max="0" step="0.01" value="0" disabled />
+        <output id="clock" for="seek">0.00 s</output>
+      </div>
       <p id="message" role="alert"></p>
     </section>
-    <section class="wrap" role="region" aria-label="Live policy comparison" tabindex="0">
-      <table>
-        <caption>
-          Requests and capacity
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">Policy / queue</th>
-            <th scope="col">Target</th>
-            <th scope="col">Ready</th>
-            <th scope="col">Busy Pods</th>
-            <th scope="col">Waiting</th>
-            <th scope="col">Oldest</th>
-            <th scope="col">First¹</th>
-            <th scope="col">Timely</th>
-            <th scope="col">Rejected</th>
-          </tr>
-        </thead>
-        <tbody id="matrix"></tbody>
-      </table>
-      <small
-        >¹ Upstream median from recent completions. Timely requires all five chunks and first content
-        within 500 ms, including ingress wait. Capacity metrics show the last observation. The counts
-        finalize after drain.</small
-      >
+    <section id="drain" hidden>
+      <h2>Scale in from two Pods to one</h2>
+      <p id="drainStatus"></p>
+      <progress id="drained" max="40" value="0" aria-label="Verified streams"></progress>
     </section>
-    <div class="grid">
-      <article>
-        <h2>Adaptive · oldest waiting request</h2>
-        <div class="key"><span>Pod queue</span><span>Shared FIFO</span></div>
-        <div id="age"></div>
-      </article>
-      <article>
-        <h2>Confirmed · oldest waiting request</h2>
-        <div class="key"><span>Pod queue</span><span>Shared FIFO</span></div>
-        <div id="confirm"></div>
-      </article>
+    <div id="comparison">
+      <section class="wrap" role="region" aria-label="Policy comparison" tabindex="0">
+        <table>
+          <caption>
+            Requests and capacity
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Policy / queue</th>
+              <th scope="col">Target</th>
+              <th scope="col">Ready</th>
+              <th scope="col">Busy Pods</th>
+              <th scope="col">Waiting</th>
+              <th scope="col">Oldest</th>
+              <th scope="col">First¹</th>
+              <th scope="col">Timely</th>
+              <th scope="col">Rejected</th>
+            </tr>
+          </thead>
+          <tbody id="matrix"></tbody>
+        </table>
+        <small
+          >¹ Upstream median from recent completions. Timely requires all five chunks and first
+          content within 500 ms, including ingress wait. Capacity metrics show the last observation.
+          The counts finalize after drain.</small
+        >
+      </section>
+      <section>
+        <h2>Where requests are waiting</h2>
+        <small
+          >Last sampled Ready Pods · Four slots each · First use is the first assignment since run
+          start.</small
+        >
+        <div id="pods"></div>
+      </section>
+      <div class="grid">
+        <article>
+          <h2>Adaptive · oldest waiting request</h2>
+          <div class="key"><span>Pod queue</span><span>Shared FIFO</span></div>
+          <div id="age"></div>
+        </article>
+        <article>
+          <h2>Confirmed · oldest waiting request</h2>
+          <div class="key"><span>Pod queue</span><span>Shared FIFO</span></div>
+          <div id="confirm"></div>
+        </article>
+      </div>
+      <section>
+        <h2>Scaling decisions</h2>
+        <p>Changes in target or reason, newest first. Export events for all samples.</p>
+        <ol id="decisions" tabindex="0"></ol>
+      </section>
     </div>
-    <section>
-      <h2>Scaling decisions</h2>
-      <p>Only changes in target or reason appear here.</p>
-      <ol id="decisions"></ol>
-    </section>
   </main>
   <footer>
-    Live measurements from the queue-study namespace. The plots show the oldest request waiting for
-    dispatch or a gateway slot. The event export retains all observations for this run.
+    Replay reads the video recordings. Live uses the queue-study namespace. Plots show the oldest
+    request waiting for dispatch or a gateway slot. The event export retains all observations for
+    this run.
   </footer>
   <script>
     const el = (id) => document.getElementById(id),
@@ -301,21 +364,40 @@
       limited: "11 to 25 requests/s. The provider keeps four slots.",
       recovery: "12 to 33 to 4 requests/s. The limit lifts at 15 s.",
       burst: "7 to 32 requests/s. The provider stays healthy.",
+      drain: "20 streams per Pod. Scale down once all 40 are accepted, then verify every stream.",
     };
+    const viewingReplay = () => !!el("source").value;
+    const running = () => ["Starting", "Running", "Draining"].includes(meta.status);
     let events = [],
       meta = { status: "Idle" },
+      sourceId = 0,
+      feed,
+      cursor = null,
+      previousTick = 0,
       connected = false,
       paused = false;
     function status() {
-      const active = ["Starting", "Running", "Draining"].includes(meta.status);
-      const stale = meta.status === "Running" && meta.last && Date.now() / 1000 - meta.last > 6;
-      const label = !connected ? "Disconnected" : stale ? "Stale data" : meta.status;
-      const state = label + (paused ? " · View paused" : "");
+      const replay = viewingReplay(),
+        active = running();
+      const age = meta.last ? Math.max(0, Date.now() / 1000 - meta.last) : null;
+      const label = !connected ? "Disconnected" : active && age > 6 ? "Stale data" : meta.status;
+      const state = (replay ? "Replay" : "Live") + " · " + label + (paused ? " · Paused" : "");
       if (el("state").textContent !== state) el("state").textContent = state;
-      el("start").disabled = active || !connected;
-      el("preset").disabled = active;
-      el("stop").disabled = !connected || !active || meta.status === "Draining";
-      el("detail").textContent = detail[el("preset").value];
+      el("freshness").textContent =
+        !replay && age !== null ? "Last update " + Math.floor(age) + " s ago" : "";
+      el("start").disabled = replay || active || !connected;
+      el("preset").disabled = replay || active;
+      el("source").disabled = active;
+      el("pause").disabled = !events.length;
+      el("pause").textContent = paused ? (replay ? "Play" : "Latest") : "Pause view";
+      el("stop").disabled =
+        replay || !connected || !active || meta.status === "Draining" || meta.preset === "drain";
+      el("detail").textContent = "Selected workload · " + detail[el("preset").value];
+      el("context").textContent =
+        (replay ? "Recorded K3s run" : "Local K3s · queue-study") +
+        ((meta.preset || el("preset").value) === "drain"
+          ? " · Scale in"
+          : " · 68 requests per lane · Seed " + (meta.seed ?? 4700));
     }
     function plot(id, rows, max, duration) {
       let svg =
@@ -352,36 +434,93 @@
       });
       el(id).innerHTML = svg + "</svg>";
     }
+    function phase(preset, t) {
+      if (preset === "drain") return "Scale in";
+      if (preset === "limited") return t < 8 ? "11/s" : t < 15 ? "25/s · still limited" : "Drain";
+      if (preset === "burst") return t < 3 ? "7/s" : t < 21 ? "32/s" : "Drain";
+      return t < 15 ? "12/s · limited" : t < 32 ? "33/s · recovery" : t < 44 ? "4/s" : "Drain";
+    }
     function draw() {
       status();
-      if (paused) return;
-      const series = lanes.map((l) => events.filter((e) => e.lane === l && !e.final));
-      const final = events.filter((e) => e.final);
-      const last = series.map((s) => s.at(-1));
-      const t = Math.max(0, ...events.map((e) => e.t));
+      const durationS = Math.max(0, ...events.map((e) => e.t ?? e.scale_to_drained_s));
+      const t = cursor === null ? durationS : Math.min(cursor, durationS);
+      const visible = events.filter((e) => (e.t ?? e.scale_to_drained_s) <= t);
+      el("seek").max = durationS;
+      el("seek").value = t;
+      el("seek").disabled = !durationS;
+      el("clock").textContent = t.toFixed(2) + " s";
+      const drain = (meta.preset || el("preset").value) === "drain";
+      el("drain").hidden = !drain;
+      el("comparison").hidden = drain;
       el("run").textContent = meta.run
         ? meta.run +
-          "  ·  " +
+          " · " +
           meta.preset +
-          "  ·  " +
-          t.toFixed(1) +
-          " s  ·  " +
-          events.length +
-          " observations"
-        : "Select a workload to run on the local cluster.";
+          " · " +
+          visible.length +
+          " observations" +
+          (visible.length ? " · Scheduled phase · " + phase(meta.preset, t) : "")
+        : viewingReplay()
+          ? "Waiting for recording."
+          : "Select a workload to run on the local cluster.";
+      if (drain) {
+        const last = visible.at(-1);
+        el("drained").value = last?.successful ?? last?.complete ?? 0;
+        el("drainStatus").textContent = last
+          ? el("drained").value +
+            " / 40 complete · " +
+            (last.ready ?? last.replicas_after) +
+            " Ready" +
+            (last.successful ? " · " + last.exiting_pod_success + " on retiring Pod" : "")
+          : "No samples yet.";
+        return;
+      }
+      const series = lanes.map((l) => visible.filter((e) => e.lane === l && !e.final));
+      const final = visible.filter((e) => e.final);
+      const last = series.map((s) => s.at(-1));
+      el("pods").replaceChildren();
       el("matrix").replaceChildren();
       for (let i = 0; i < 4; i++) {
         const row = document.createElement("tr"),
           s = last[i],
           end = final.find((e) => e.lane === lanes[i]) || s;
         const drained = end?.final;
+        const panel = document.createElement("div");
+        const heading = document.createElement("strong");
+        heading.textContent = names[i];
+        panel.append(heading);
+        const line = (value) => {
+          const p = document.createElement("p");
+          p.textContent = value;
+          panel.append(p);
+        };
+        if (!s) line("No samples yet");
+        else {
+          line(drained ? "Drained · last observation below" : s.ingress + " waiting at ingress");
+          for (const pod of s.ready_pods) {
+            const used = s.first_use_s?.[pod];
+            line(
+              pod.slice(-5) +
+                " · " +
+                (s.pod_active[pod] ?? "–") +
+                "/4 active · " +
+                (s.pod_waiting[pod] ?? "–") +
+                " queued · First use " +
+                (used == null ? "–" : used.toFixed(2) + " s"),
+            );
+          }
+          if (!s.ready_pods.length) line("No Ready Pods");
+        }
+        el("pods").append(panel);
         const vals = s
           ? [
               s.target,
               s.ready,
-              drained ? "–" : Object.values(s.pod_active).filter((v) => v > 0).length,
-              drained ? 0 : s.queued,
-              drained ? "–" : s.oldest_s.toFixed(2) + " s",
+              drained || s.observed < s.ready
+                ? "–"
+                : Object.values(s.pod_active).filter((v) => v > 0).length,
+              drained ? 0 : s.observed < s.ready ? "–" : s.queued,
+              drained || s.observed < s.ready ? "–" : s.oldest_s.toFixed(2) + " s",
               s.upstream ? Math.round(s.upstream * 1000) + " ms" : "–",
               end.timely + " / " + end.offered,
               end.rejected,
@@ -395,13 +534,16 @@
         });
         el("matrix").append(row);
       }
-      const max = Math.max(2, Math.ceil(Math.max(0, ...series.flat().map((x) => x.oldest_s)) / 2) * 2);
+      const max = Math.max(
+        2,
+        Math.ceil(Math.max(0, ...series.flat().map((x) => x.oldest_s)) / 2) * 2,
+      );
       const duration = Math.max(25, Math.ceil(t / 5) * 5);
       plot("age", series.slice(0, 2), max, duration);
       plot("confirm", series.slice(2), max, duration);
       const seen = {},
         changes = [];
-      for (const e of events) {
+      for (const e of visible) {
         if (e.final || e.reason === "observe") continue;
         const state = e.reason + " " + e.target;
         if (seen[e.lane] !== state) {
@@ -430,28 +572,65 @@
         }),
       );
     }
-    const feed = new EventSource("/events");
-    feed.onopen = () => {
-      connected = true;
-      events = [];
-      status();
-    };
-    feed.onerror = () => {
-      connected = false;
-      status();
-    };
-    feed.onmessage = (e) => {
-      const next = JSON.parse(e.data);
-      if (meta.run !== next.run) {
-        events = [];
-        paused = false;
-        el("pause").textContent = "Pause view";
-        if (next.preset) el("preset").value = next.preset;
-      }
-      events.push(...next.events);
-      meta = next;
+    function pause(at) {
+      cursor = at;
+      paused = true;
       draw();
-    };
+    }
+    async function source() {
+      const id = ++sourceId;
+      feed?.close();
+      events = [];
+      meta = { status: "Idle" };
+      connected = paused = false;
+      cursor = null;
+      const preset = el("source").value;
+      el("message").textContent = "";
+      el("export").href = preset ? "/recordings/" + preset : "/download";
+      draw();
+      if (preset) {
+        el("preset").value = preset;
+        try {
+          const response = await fetch(el("export").href);
+          if (!response.ok) throw new Error("Cannot open recording.");
+          const data = await response.json();
+          if (id !== sourceId) return;
+          meta = data;
+          events = data.events;
+          connected = true;
+          pause(null);
+        } catch (error) {
+          if (id === sourceId) el("message").textContent = error.message;
+        }
+        return;
+      }
+      feed = new EventSource("/events");
+      let reset = true;
+      feed.onopen = () => {
+        reset = true;
+      };
+      feed.onerror = () => {
+        if (id !== sourceId) return;
+        connected = false;
+        status();
+      };
+      feed.onmessage = (e) => {
+        if (id !== sourceId) return;
+        connected = true;
+        const next = JSON.parse(e.data);
+        if (meta.run !== next.run) {
+          paused = false;
+          cursor = null;
+          reset = true;
+        }
+        if (reset) events = [];
+        reset = false;
+        if (next.preset && next.run !== meta.run) el("preset").value = next.preset;
+        events.push(...next.events);
+        meta = next;
+        draw();
+      };
+    }
     async function control(name) {
       el("message").textContent = "";
       el("start").disabled = true;
@@ -471,13 +650,27 @@
     }
     el("start").onclick = () => control(el("preset").value);
     el("stop").onclick = () => control("stop");
+    el("source").onchange = source;
+    el("seek").oninput = () => pause(Number(el("seek").value));
     el("pause").onclick = () => {
-      paused = !paused;
-      el("pause").textContent = paused ? "Resume view" : "Pause view";
+      if (!paused) return pause(Number(el("seek").value));
+      paused = false;
+      if (viewingReplay()) {
+        if (cursor === null || cursor >= Number(el("seek").max) - 0.005) cursor = 0;
+        previousTick = performance.now();
+      } else cursor = null;
       draw();
     };
-    el("preset").onchange = status;
+    el("preset").onchange = draw;
     setInterval(status, 1000);
-    draw();
+    setInterval(() => {
+      if (!viewingReplay() || paused || !connected) return;
+      const now = performance.now();
+      cursor += (now - previousTick) / 1000;
+      previousTick = now;
+      if (cursor >= Number(el("seek").max)) pause(null);
+      else draw();
+    }, 100);
+    source();
   </script>
 </html>

@@ -1,6 +1,7 @@
 """Loopback-only live control panel for the dedicated local K3s study runner."""
 
 import asyncio
+import hashlib
 import json
 import secrets
 import time
@@ -8,20 +9,89 @@ from pathlib import Path
 
 from aiohttp import web
 
+from experiments.evaluate import read, timely
+from src.study import BLOCKS, FIXED
+
 ROOT = Path(__file__).resolve().parents[1]
-PRESETS = ("burst", "recovery", "limited")
-RUNNER = (
-    "docker",
-    "exec",
-    "csc4160-lab",
-    "kubectl",
-    "-n",
-    "queue-study",
-    "exec",
-    "deploy/runner",
-    "--",
-)
+PRESETS = ("burst", "recovery", "limited", "drain")
+RECORDINGS = ROOT / "deliverables" / "integrated" / "recordings"
+DOCKER = ("docker", "exec")
+KUBECTL = ("csc4160-lab", "kubectl", "-n", "queue-study", "exec")
+RUNNER = (*DOCKER, *KUBECTL, "deploy/runner", "--")
 ORIGIN = "http://127.0.0.1:14163"
+
+
+def outcome(data):
+    events = data["events"]
+    if data["preset"] == "drain":
+        last = events[-1] if events else {}
+        expected = {
+            "accepted": 40,
+            "successful": 40,
+            "exiting_pod_success": 20,
+            "replicas_before": 2,
+            "replicas_after": 1,
+        }
+        return "Complete" if expected.items() <= last.items() else "Incomplete"
+    finals = [e for e in events if e.get("final")]
+    if len(finals) != len(FIXED) or {e["lane"] for e in finals} != {
+        c.lane for c in FIXED
+    }:
+        return "Incomplete"
+    return "Stopped" if any(e["stopped"] for e in finals) else "Complete"
+
+
+def replay(preset):
+    if preset == "drain":
+        rows = (RECORDINGS / "drain.jsonl").read_text().splitlines()
+        data = {
+            "run": "video-drain",
+            "preset": preset,
+            "events": [json.loads(r) for r in rows],
+        }
+    else:
+        if preset not in ("limited", "recovery"):
+            raise web.HTTPNotFound()
+        folder = RECORDINGS / preset
+        manifest = json.loads((folder / "manifest.json").read_text())
+        events = []
+        index = json.loads((folder / "checksums.json").read_text())
+        for name, digest in index.items():
+            path = folder / name
+            if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                raise ValueError(f"Changed recording: {name}")
+            trial = read(path)
+            rows = trial["rows"]
+            lane = trial["lane"]
+            first = {}
+            for r in rows:
+                if r["pod"] is not None:
+                    first[r["pod"]] = min(
+                        first.get(r["pod"], float("inf")), r["assigned_s"]
+                    )
+            for s in trial["samples"]:
+                used = {p: t for p, t in first.items() if t <= s["t"]}
+                events.append(dict(s, lane=lane, first_use_s=used))
+            events.append(
+                {
+                    "t": trial["elapsed_s"],
+                    "lane": lane,
+                    "final": True,
+                    "stopped": False,
+                    "offered": len(rows),
+                    "completed": sum(r["outcome"] == "success" for r in rows),
+                    "timely": sum(map(timely, rows)),
+                    "rejected": sum(r["outcome"] == "queue_full" for r in rows),
+                }
+            )
+        data = {
+            "run": manifest["run_id"],
+            "preset": preset,
+            "seed": manifest["seeds"][0],
+            "records": index,
+            "events": sorted(events, key=lambda e: e["t"]),
+        }
+    return dict(data, status=outcome(data))
 
 
 class Panel:
@@ -44,8 +114,30 @@ class Panel:
             "--output",
             "/tmp/" + data["run"],
         ]
+        drain = data["preset"] == "drain"
+        if drain:
+            command = [
+                *DOCKER,
+                "-i",
+                *KUBECTL,
+                "-i",
+                "deploy/runner",
+                "--",
+                "python",
+                "-u",
+                "-",
+                "--study",
+            ]
         try:
-            proc = await asyncio.create_subprocess_exec(*command, stdout=asyncio.subprocess.PIPE)
+            proc = await asyncio.create_subprocess_exec(
+                *command,
+                stdout=asyncio.subprocess.PIPE,
+                stdin=asyncio.subprocess.PIPE if drain else None,
+            )
+            if drain:
+                proc.stdin.write(Path(__file__).with_name("drain.py").read_bytes())
+                await proc.stdin.drain()
+                proc.stdin.close()
             async for line in proc.stdout:
                 if not line.startswith(b"{"):
                     continue
@@ -58,33 +150,41 @@ class Panel:
             if await proc.wait():
                 data["status"] = "Failed"
             else:
-                finals = [r for r in data["events"] if r.get("final")]
-                if len(finals) != 4:
-                    data["status"] = "Incomplete"
-                else:
-                    data["status"] = "Stopped" if any(r["stopped"] for r in finals) else "Complete"
+                data["status"] = outcome(data)
+                if not drain and data["status"] == "Complete":
+                    scenario, cases = BLOCKS[data["preset"]][0]
+                    data["runner_files"] = [
+                        f"{data['run']}/{scenario}-{data['seed']}-{case.lane}.json.gz"
+                        for case in cases
+                    ]
         except (OSError, ValueError):
             data["status"] = "Failed"
         finally:
             self.version += 1
             directory = ROOT / "results" / "console"
             directory.mkdir(exist_ok=True, parents=True)
-            (directory / (data["run"] + ".json")).write_text(json.dumps(data, allow_nan=False))
+            (directory / (data["run"] + ".json")).write_text(
+                json.dumps(data, allow_nan=False)
+            )
 
     async def control(self, request):
-        if request.headers.get("Origin") != ORIGIN or request.headers.get("X-Study") != "local":
+        if (
+            request.headers.get("Origin") != ORIGIN
+            or request.headers.get("X-Study") != "local"
+        ):
             raise web.HTTPForbidden()
         action = request.match_info["action"]
         running = self.job and not self.job.done()
         if action == "stop":
-            if not running:
+            if not running or self.state["preset"] == "drain":
                 raise web.HTTPConflict()
+            job = self.job
             proc = await asyncio.create_subprocess_exec(
                 *RUNNER, "touch", "/tmp/" + self.state["run"] + ".stop"
             )
             if await proc.wait():
                 raise web.HTTPServiceUnavailable()
-            if not self.job.done():
+            if job is self.job and not job.done():
                 self.state["status"] = "Draining"
         elif action in PRESETS:
             if running:
@@ -92,7 +192,7 @@ class Panel:
             self.state = {
                 "run": "demo-" + secrets.token_hex(6),
                 "preset": action,
-                "seed": 4700,
+                "seed": None if action == "drain" else 4700,
                 "last": time.time(),
                 "status": "Starting",
                 "events": [],
@@ -120,7 +220,9 @@ class Panel:
                         cursor = 0
                     event = dict(self.state, events=self.state["events"][cursor:])
                     cursor = len(self.state["events"])
-                    await response.write(("data: " + json.dumps(event) + "\n\n").encode())
+                    await response.write(
+                        ("data: " + json.dumps(event) + "\n\n").encode()
+                    )
                 await asyncio.sleep(0.25)
                 if not request.transport or request.transport.is_closing():
                     break
@@ -130,7 +232,8 @@ class Panel:
 
     async def download(self, request):
         return web.json_response(
-            self.state, headers={"Content-Disposition": 'attachment; filename="study-events.json"'}
+            self.state,
+            headers={"Content-Disposition": 'attachment; filename="study-events.json"'},
         )
 
     async def finish(self, app):
@@ -152,9 +255,15 @@ def application():
     async def home(request):
         return web.FileResponse(Path(__file__).with_name("console.html"))
 
+    async def recording(request):
+        return web.json_response(
+            await asyncio.to_thread(replay, request.match_info["preset"])
+        )
+
     app.router.add_get("/", home)
     app.router.add_get("/events", panel.feed)
     app.router.add_get("/download", panel.download)
+    app.router.add_get("/recordings/{preset}", recording)
     app.router.add_post("/control/{action}", panel.control)
     app.on_cleanup.append(panel.finish)
     return app

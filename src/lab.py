@@ -155,7 +155,9 @@ async def trial(cluster, lane, scenario, seed, output, barrier, upstream=None, *
                 sample.update(completed=outcomes['success'], rejected=outcomes['queue_full'],
                               offered=dispatch.arrivals, ready_pods=sorted(pods))
                 if on_sample:
-                    on_sample(sample)
+                    on_sample(dict(sample, first_use_s={
+                        name: assigned - origin for name, assigned in dispatch.first_use.items()
+                    }))
             samples.append(sample)
             LIVE[lane] = sample
             if upstream and sample['target'] != sample['desired']:
