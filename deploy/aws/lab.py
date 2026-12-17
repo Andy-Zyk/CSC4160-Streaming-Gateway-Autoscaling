@@ -225,7 +225,7 @@ class Lab:
 
     def status(self):
         bucket = self.state["bucket"]
-        keys = [i["Key"] for i in self.s3.list_objects_v2(Bucket=bucket)["Contents"]]
+        keys = [i["Key"] for i in self.s3.list_objects_v2(Bucket=bucket).get("Contents", [])]
         for role in ROLES:
             status = (
                 self.s3.get_object(Bucket=bucket, Key=role)["Body"].read(80).decode()

@@ -71,7 +71,7 @@ async def test_cancel_at_handoff_and_transport_error_release_exactly_once():
         task.cancel()
         with pytest.raises(asyncio.CancelledError):
             await task
-        assert d.busy["q"] == 0
+        assert "q" not in d.busy
         with pytest.raises(ConnectionError):
             async with d.route(d.arrive()) as t:
                 assert t.pod == "q"

@@ -50,9 +50,13 @@ class ChatStream:
         if not isinstance(choices, list) or len(choices) != 1 or not isinstance(choices[0], dict):
             raise ValueError("Expected one streamed choice")
         choice = choices[0]
-        if choice.get("index") != 0 or self.finish is not None:
+        if choice.get("index") != 0:
             raise ValueError("Unexpected choice")
         delta = choice.get("delta")
+        if self.finish is not None:
+            if usage is not None and delta == {} and choice.get("finish_reason") is None:
+                return False
+            raise ValueError("Unexpected choice after finish")
         if not isinstance(delta, dict):
             # The caller supplied valid bytes. The encoded protocol value is wrong.
             raise ValueError("Invalid delta")  # noqa: TRY004

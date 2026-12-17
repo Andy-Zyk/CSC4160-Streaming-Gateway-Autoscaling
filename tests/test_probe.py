@@ -1,7 +1,11 @@
+import time
 from dataclasses import replace
+from unittest.mock import AsyncMock
 
 import pytest
 
+from src.control import watch
+from src.dispatch import Dispatcher
 from src.probe import AgeAwarePolicy, Observation
 
 BASE = Observation(0.4, 1, 30, {"original": 0.01})
@@ -85,6 +89,41 @@ def test_probe_without_traffic_expires():
         2,
         "probe-unknown",
     )
+
+
+def test_slow_rollout_can_start_a_measurement_on_first_assignment():
+    p = probe()
+    late = replace(USED, first_use={"original": 0.01, "new": 12.1})
+    assert decide(p, 12.5, late) == (2, "measuring")
+    assert decide(p, 14.5, replace(late, arrivals=65, goodput=1.5)) == (4, "probe-gain")
+
+
+@pytest.mark.parametrize(
+    "pods", [{}, {"old": "http://old"}, {"old": "http://old", "new": "http://new"}]
+)
+async def test_incomplete_scrape_reaches_policy_even_during_rollout(monkeypatch, pods):
+    complete = []
+    original = AgeAwarePolicy.decide
+
+    def observe(self, *args, observation, **kwargs):
+        complete.append(observation.complete)
+        return original(self, *args, observation=observation, **kwargs)
+
+    monkeypatch.setattr(AgeAwarePolicy, "decide", observe)
+    cluster = AsyncMock()
+    cluster.scale.return_value = 2
+    cluster.pods.return_value = pods, 2
+    observed = {"cpu_seconds": 0, "outstanding": 1, "active": 1, "peak_rss_kib": 100,
+                "upstream": .18, "queue": 0, "gap": .04, "throttled": 0}
+    cluster.metrics.side_effect = [observed, None] if len(pods) == 2 else [None]
+    stream = watch(cluster, "age", time.monotonic(), dispatch=Dispatcher("fixed", "fifo"))
+    try:
+        _, sample = await anext(stream)
+        assert complete == [False]
+        assert (sample["target"], sample["reason"]) == (2, "missing")
+        cluster.scale.assert_awaited_once_with("age")
+    finally:
+        await stream.aclose()
 
 
 def test_ablation_switches_are_independent():

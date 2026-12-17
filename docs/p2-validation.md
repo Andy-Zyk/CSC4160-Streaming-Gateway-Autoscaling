@@ -10,6 +10,8 @@ One llama.cpp server ran on Windows x64 with Vulkan device selection left automa
 
 For each seed the generator issued eight requests about 10 ms apart. One-gateway and two-gateway trials ran sequentially in seeded random order. The generator uses the same prompt, order, generation seed and scheduled offsets for each matching request. It assigns requests round-robin and does not wait for earlier streams. Short prompts request an integer with a 16-token cap. Long prompts request a 400-word introduction with a 128-token cap. Mixed runs contain four of each.
 
+The Qwen trials measure the effect of a fixed gateway slot count on delivery and waiting time. Each trial starts all gateways before the first request and keeps its round-robin assignment throughout. Evidence for controller decisions, Pod startup and dynamic routing comes from the separate K3s trials with a simulated provider.
+
 The [initial run](../results/p2/model/summary.json) used five seeds, 5201–5205. Single short and long requests warmed up the server. The [repeat](../results/p2/repeat/summary.json) used three new seeds, 5301–5303, and added eight-request long bursts through each gateway configuration before measurement. The repeat was selected after observing stalls. Different seeds and the already-running server prevent a causal estimate of the effect of warm-up.
 
 | Workload | Initial timely, one / two | Repeat timely, one / two | Repeat first text p95, one / two |
@@ -36,6 +38,8 @@ Use [llama.cpp b13171](https://github.com/ggml-org/llama.cpp/releases/tag/b13171
 llama-server -m "$WEIGHTS" --host 127.0.0.1 --port 18162 -a csc4160-qwen \
   -np 4 -c 8192 -ngl 99 --no-webui --no-cache-prompt
 ```
+
+Before collecting a new cohort, compare the running server's `GET /props` fields `model_path`, `total_slots` and `build_info` with the weights path, four slots and engine build used for the experiment. Check the total context setting against the launch command (`-c 8192`). The benchmark hashes the file passed to `--weights` and checks the server's model alias. The archived slot count and context are the operator's launch settings, and the engine and hardware labels are supplied by the operator. The archive contains no independent binding between those settings, the hashed file and the running process.
 
 From another terminal, record the actual build and hardware. Reuse the same server for both commands. Each destination must be new.
 
