@@ -29,7 +29,8 @@ async def watch(cluster, lane, origin, duration=float('inf'), *, dispatch=None, 
         for pod, m in observed.items():
             if pod in previous_cpu:
                 then, total = previous_cpu[pod]
-                cpu.append((m['cpu_seconds'] - total) / (now - then))
+                if now > then:
+                    cpu.append((m['cpu_seconds'] - total) / (now - then))
             previous_cpu[pod] = now, m['cpu_seconds']
         previous_cpu = {pod: previous_cpu[pod] for pod in observed}
         values = list(observed.values())

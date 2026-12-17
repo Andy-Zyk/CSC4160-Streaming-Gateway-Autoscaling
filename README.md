@@ -6,6 +6,8 @@ When a streaming request waits several seconds for its first reply, would one mo
 
 ## Queue placement study
 
+The following files document the queue study milestone. Use the integrated report and video from PR #4 for the course submission.
+
 Review copies of the [five-page report](deliverables/124090902_Final_Report.pdf), [live demonstration](deliverables/124090902_Demo.mp4) and [captions](deliverables/124090902_Demo.srt) accompany the code. The video uses synthetic English narration, local K3s telemetry captured at normal speed (seed 4701), and a separate analysis of the recorded EC2 trials. Its live runs are excluded from the published study totals.
 
 The same 68-request admission limit applies to all fixed-budget lanes. Local routing sends each arrival directly to the least loaded Ready Pod, where the gateway waits for a slot. Shared FIFO reserves a free slot before forwarding the oldest waiting request. This is an experiment in the **runner**, with one queue per deployment. It does not change the normal Kubernetes Service into a distributed queue. Neither mode migrates active streams.

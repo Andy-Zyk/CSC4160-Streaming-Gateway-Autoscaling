@@ -86,6 +86,8 @@ class Dispatcher:
                 self.waiting.remove(ticket)
             else:
                 self.busy[ticket.pod] -= 1
+                if not self.busy[ticket.pod]:
+                    del self.busy[ticket.pod]
             self._pump()
 
     def arrive(self):
