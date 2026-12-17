@@ -6,9 +6,19 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.lab import LANES
+from src.study import BLOCKS
 
 followup = os.getenv('FOLLOWUP') == '1'
+if followup:
+    LANES = (*LANES, 'confirmed')
 IMAGE = 'csc4160/gateway:followup' if followup else 'csc4160/gateway:lab'
+study = os.getenv('STUDY_ENV')
+if study:
+    followup = True
+    batches = ('A1', 'A2') if study == 'aws' else ('L1',)
+    LANES = tuple(dict.fromkeys(case.lane for batch in batches
+                                for _, cases in BLOCKS[batch] for case in cases))
+    IMAGE = os.environ['STUDY_IMAGE']
 items = []
 
 
@@ -21,6 +31,9 @@ def deployment(name, container, replicas=1, account=None):
                 terminationGracePeriodSeconds=30)
     if account:
         spec['serviceAccountName'] = account
+    if study == 'aws':
+        role = 'gateway' if name.startswith('gw-') else 'control'
+        spec['nodeSelector'] = {'study-role': role}
     labels = dict(app=name)
     add('Deployment', name, 'apps/v1', spec=dict(
         replicas=replicas, selector=dict(matchLabels=labels),
@@ -69,7 +82,9 @@ add('RoleBinding', 'runner', rbac,
     roleRef=dict(apiGroup='rbac.authorization.k8s.io', kind='Role', name='runner'))
 deployment('runner', dict(name='runner', image=IMAGE, imagePullPolicy='IfNotPresent',
                           command=['sleep', 'infinity'],
-                          env=[dict(name='FOLLOWUP', value='1' if followup else '0')],
+                          env=([dict(name='STUDY_ENV', value=study),
+                                dict(name='STUDY_IMAGE', value=IMAGE)] if study else
+                               [dict(name='FOLLOWUP', value='1' if followup else '0')]),
                           resources=dict(requests=dict(cpu='500m', memory='128Mi'))),
            account='runner')
 service('runner', 9091)

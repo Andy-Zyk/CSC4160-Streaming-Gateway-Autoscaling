@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Run from the project root. All kubectl calls target the dedicated Docker node.
 set -euo pipefail
+# Git Bash must leave Linux paths in docker exec arguments unchanged.
+export MSYS_NO_PATHCONV=1
 node=csc4160-lab
 ns=streaming
-k() { docker exec -i "$node" k3s kubectl -n "$ns" "$@"; }
+k() { docker exec -i "$node" kubectl -n "$ns" "$@"; }
 
 wait_for_cluster() {
     for attempt in {1..90}; do
@@ -33,6 +35,39 @@ pause_live() {
 }
 
 case "${1:-}" in
+    aws-plan|aws-up|aws-status|aws-collect|aws-down)
+        action=${1#aws-}
+        shift
+        uv run --no-project --with boto3 --with aiohttp --python 3.13 python deploy/aws/lab.py "$action" "$@"
+        ;;
+    console)
+        uv run --locked python -m experiments.console
+        ;;
+    study-up)
+        ns=queue-study
+        wait_for_cluster
+        tag=$(sha256sum Dockerfile requirements.txt src/*.py | sha256sum | cut -c1-16)
+        export STUDY_IMAGE="csc4160/gateway:study-$tag" STUDY_ENV=local-k3s
+        docker build -t "$STUDY_IMAGE" .
+        docker save "$STUDY_IMAGE" | docker exec -i "$node" ctr -n k8s.io images import -
+        k create namespace "$ns" --dry-run=client -o yaml | k apply -f -
+        uv run --locked python deploy/render.py | k apply -f -
+        k rollout status deployment --timeout=180s
+        ;;
+    study)
+        ns=queue-study
+        shift
+        batch=${1:?Provide a study batch}
+        case "$batch" in D|L1|L2|recovery|limited|burst) ;; *) exit 2 ;; esac
+        name="$batch-$(date +%Y%m%d-%H%M%S)-$$"
+        dest="results/studies/$name"
+        mkdir -p results/studies
+        mkdir "$dest"
+        echo "Run $dest"
+        k exec deploy/runner -- python -m src.study "$@" --output "/tmp/$name"
+        k exec deploy/runner -- tar -C "/tmp/$name" -cf - . | tar -xf - -C "$dest"
+        echo "Saved $dest"
+        ;;
     up)
         if ! docker container inspect "$node" >/dev/null 2>&1; then
             docker run -d --name "$node" --privileged --tmpfs /run --tmpfs /var/run \
@@ -49,7 +84,7 @@ case "${1:-}" in
             docker image inspect "$image" >/dev/null 2>&1 || docker pull "$image"
         done
         docker save csc4160/gateway:lab csc4160/gateway:followup csc4160/gateway:live \
-            prom/prometheus:v3.5.0 grafana/grafana:12.3.1 | docker exec -i "$node" k3s ctr images import -
+            prom/prometheus:v3.5.0 grafana/grafana:12.3.1 | docker exec -i "$node" ctr -n k8s.io images import -
         for ns in followup streaming; do
             k create namespace "$ns" --dry-run=client -o yaml | k apply -f -
             if [[ "$ns" == followup ]]; then
@@ -98,7 +133,7 @@ case "${1:-}" in
         docker stop "$node"
         ;;
     *)
-        echo 'Usage: ./lab.sh up | status | live | demo | run | replicate | drain | stop' >&2
+        echo 'Usage: ./lab.sh up | status | live | demo | run | replicate | drain | study-up | study BATCH | console | aws-{plan,up,status,collect,down} | stop' >&2
         exit 2
         ;;
 esac

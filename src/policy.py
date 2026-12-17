@@ -37,9 +37,21 @@ class Policy:
         return target, 'queue' if queue >= .05 else 'concurrency'
 
 
-class AdaptivePolicy(Policy):
-    """Respond to a sudden increase in backlog even when delay samples are stale."""
+class FastDecodePolicy(Policy):
+    """Keep the longer hold but scale directly when only chunk gaps are slow."""
     hold_seconds = 24
+
+    def decide(self, now, ready, outstanding, upstream, gap, pressure,
+               queue=0, throttled=False):
+        target, reason = super().decide(now, ready, outstanding, upstream, gap,
+                                        pressure, queue, throttled)
+        if reason == 'probe' and upstream < self.threshold and not throttled:
+            return min(4, ceil(outstanding / 3)), 'decode'
+        return target, reason
+
+
+class AdaptivePolicy(FastDecodePolicy):
+    """Respond to a sudden increase in backlog even when delay samples are stale."""
 
     def __init__(self):
         super().__init__()
@@ -56,6 +68,19 @@ class AdaptivePolicy(Policy):
             if outstanding - count >= 10 * (now - then):
                 self.hold_since = None
                 return min(4, ceil(outstanding / 3)), 'surge'
-        if reason == 'probe' and upstream < self.threshold and not throttled:
-            return min(4, ceil(outstanding / 3)), 'decode'
+        return target, reason
+
+
+class ConfirmedPolicy(FastDecodePolicy):
+    """Release a stale upstream hold only on recent, consistently fast first chunks."""
+
+    def decide(self, now, ready, outstanding, upstream, gap, pressure,
+               queue=0, throttled=False, *, fresh_count=0, fresh_max=0):
+        recovered = (upstream >= self.threshold and not throttled and not pressure
+                     and fresh_count >= 3 and 0 < fresh_max < self.threshold)
+        target, reason = super().decide(now, ready, outstanding,
+                                        fresh_max if recovered else upstream,
+                                        gap, pressure, queue, throttled)
+        if recovered and target > ready:
+            return target, 'recovered'
         return target, reason

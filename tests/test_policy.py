@@ -33,3 +33,27 @@ def test_adaptive_rapid_backlog_releases_hold_and_decode_uses_full_target():
     assert policy.decide(2.5, 1, 25, .24, .04, False) == (4, 'surge')
     assert policy.decide(4, 1, 10, .04, .18, False) == (4, 'decode')
     assert policy.decide(5, 1, 20, .24, .04, False, throttled=True)[0] == 1
+
+
+def test_confirmed_ignores_surges_until_first_content_recovers():
+    from src.policy import ConfirmedPolicy
+    policy = ConfirmedPolicy()
+    assert policy.decide(0, 1, 8, .24, .04, False) == (1, 'hold')
+    assert policy.decide(.5, 1, 20, .24, .04, False,
+                         fresh_count=3, fresh_max=.24) == (1, 'hold')
+    assert policy.decide(1, 1, 24, .24, .04, False,
+                         fresh_count=2, fresh_max=.04) == (1, 'hold')
+    fresh = dict(fresh_count=3, fresh_max=.06)
+    assert policy.decide(1.5, 1, 30, .24, .04, False, throttled=True, **fresh) == (1, 'hold')
+    assert policy.decide(2, 1, 40, .24, .04, False, **fresh) == (4, 'recovered')
+
+
+def test_confirmed_preserves_probe_pressure_decode_and_stabilization():
+    from src.policy import ConfirmedPolicy
+    policy = ConfirmedPolicy()
+    assert policy.decide(0, 1, 12, .24, .04, False) == (1, 'hold')
+    assert policy.decide(24, 1, 12, .24, .04, False) == (2, 'probe')
+    assert policy.decide(26, 2, 12, .24, .04, True) == (4, 'pressure')
+    assert policy.decide(28, 4, 2, .04, .04, False) == (4, 'stabilize')
+    assert policy.decide(36, 4, 2, .04, .04, False) == (1, 'drain')
+    assert policy.decide(38, 1, 12, .04, .18, False) == (4, 'decode')

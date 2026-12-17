@@ -40,7 +40,9 @@ def append(path, row):
 
 
 async def spawn(role, log, **options):
-    args = [sys.executable, str(ROOT / 'src/services.py'), role, '--log', str(log)]
+    args = [sys.executable, str(ROOT / 'src/services.py'), role]
+    if log is not None:
+        args.extend(['--log', str(log)])
     for key, value in options.items():
         args.extend(['--' + key.replace('_', '-'), str(value)])
     process = await asyncio.create_subprocess_exec(*args, stdout=asyncio.subprocess.PIPE,

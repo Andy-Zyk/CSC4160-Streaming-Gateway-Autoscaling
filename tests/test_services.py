@@ -93,5 +93,24 @@ async def test_profile_change_and_stage_observations():
                     assert metrics['upstream'] >= .22
                     assert metrics['gap'] >= .04
                     assert metrics['completed'] == 1
+                    assert metrics['fresh_count'] == 1
+                    assert metrics['fresh_max'] == metrics['upstream']
                 async with client.get(gateway.make_url('/prometheus')) as response:
                     assert 'gateway_outstanding 0' in await response.text()
+
+
+async def test_first_content_visible_before_completion_and_expires():
+    async with TestServer(make_upstream(first_delay=.01, gap=.3)) as upstream:
+        async with TestServer(make_gateway(str(upstream.make_url('/')))) as gateway:
+            async with ClientSession() as client:
+                async with client.get(gateway.make_url('/stream')) as stream:
+                    assert b'index' in await stream.content.readline()
+                    async with client.get(gateway.make_url('/metrics')) as response:
+                        snapshot = await response.json()
+                    assert snapshot['fresh_count'] == 1
+                    assert snapshot['completed'] == 0
+                    await stream.read()
+                async with client.get(gateway.make_url('/metrics')) as response:
+                    snapshot = await response.json()
+                assert snapshot['fresh_count'] == 0
+                assert snapshot['fresh_max'] == 0

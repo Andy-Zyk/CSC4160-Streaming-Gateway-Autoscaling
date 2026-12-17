@@ -1,0 +1,21 @@
+{
+  "backend": "loopback-prestarted",
+  "platform": "win32",
+  "python": "3.13.16 (main, Oct  9 2026, 15:21:05) [MSC v.1944 64 bit (AMD64)]",
+  "aiohttp": "3.14.5",
+  "seeds": [
+    4301,
+    4302,
+    4303,
+    4304,
+    4305
+  ],
+  "scenarios": [
+    "persistent"
+  ],
+  "lanes": [
+    "guard",
+    "adaptive",
+    "confirmed"
+  ]
+}

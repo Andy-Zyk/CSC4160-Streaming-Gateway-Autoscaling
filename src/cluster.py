@@ -8,9 +8,25 @@ from aiohttp import ClientError, ClientTimeout
 SERVICE = Path('/var/run/secrets/kubernetes.io/serviceaccount')
 
 
-class Cluster:
+class GatewayPool:
+    """HTTP observation shared by Kubernetes and loopback routing."""
+
     def __init__(self, session):
         self.session = session
+
+    async def metrics(self, url):
+        try:
+            async with self.session.get(url + '/metrics', timeout=ClientTimeout(total=1)) as r:
+                r.raise_for_status()
+                return await r.json()
+        except (ClientError, asyncio.TimeoutError):
+            # A disappearing Pod will be absent on the next discovery pass.
+            return None
+
+
+class Cluster(GatewayPool):
+    def __init__(self, session):
+        super().__init__(session)
         self.context = ssl.create_default_context(cafile=str(SERVICE / 'ca.crt'))
         self.namespace = (SERVICE / 'namespace').read_text().strip()
         self.server = 'https://kubernetes.default.svc'
@@ -47,12 +63,3 @@ class Cluster:
                    for c in status.get('conditions', [])):
                 ready[pod['metadata']['name']] = 'http://' + status['podIP'] + ':8080'
         return ready, scheduled
-
-    async def metrics(self, url):
-        try:
-            async with self.session.get(url + '/metrics', timeout=ClientTimeout(total=1)) as r:
-                r.raise_for_status()
-                return await r.json()
-        except (ClientError, asyncio.TimeoutError):
-            # A disappearing Pod will be absent on the next discovery pass.
-            return None

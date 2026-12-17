@@ -1,0 +1,13 @@
+{
+  "backend": "k3s-amd64",
+  "platform": "Windows, Docker Desktop Linux containers, x86_64",
+  "node": "rancher/k3s:v1.34.3-k3s1",
+  "docker_cpus": 16,
+  "docker_memory_bytes": 16294735872,
+  "gateway_image_index": "sha256:5fc98fe9e15106a5ef727e5f2959d5d59c5465bf153e3c158763a25f61fcdbdd",
+  "seeds": [4301,4302,4303,4304,4305],
+  "scenarios": ["mixed","persistent"],
+  "lanes": ["guard","adaptive","confirmed"],
+  "source": "lab.sh replicate, followup namespace, 2026-12-12",
+  "limitations": "The same arrival seeds were used in loopback and K3s. Three concurrent policies share one Docker node. Single-host synthetic measurements."
+}

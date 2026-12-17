@@ -4,13 +4,25 @@ import argparse
 import asyncio
 import json
 import signal
-import resource
+import sys
 from collections import deque
 from statistics import median
 import time
 from pathlib import Path
 
 from aiohttp import ClientError, ClientSession, ClientTimeout, TCPConnector, web
+
+if sys.platform == 'win32':
+    import psutil
+
+    def peak_rss_kib():
+        return psutil.Process().memory_info().peak_wset // 1024
+else:
+    import resource
+
+    def peak_rss_kib():
+        peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        return peak // 1024 if sys.platform == 'darwin' else peak
 
 
 def emit(records, path, row):
@@ -92,6 +104,9 @@ def make_gateway(upstream, active_limit=4, queue_limit=64, records=None, log=Non
     app = web.Application()
     session = None
     recent = deque(maxlen=2048)
+    # Record first content immediately, including streams still in progress.
+    first_chunks = deque(maxlen=3)
+    waiting_since = {}
     state['completed'] = 0
     state['rejected'] = 0
 
@@ -117,8 +132,11 @@ def make_gateway(upstream, active_limit=4, queue_limit=64, records=None, log=Non
         acquired = False
         dispatch = None
         response = None
+        pending = object()
+        waiting_since[pending] = arrival
         try:
             await slots.acquire()
+            waiting_since.pop(pending)
             acquired = True
             state['active'] += 1
             dispatch = time.perf_counter()
@@ -127,8 +145,12 @@ def make_gateway(upstream, active_limit=4, queue_limit=64, records=None, log=Non
                                    params={'rid': row['rid']}) as upstream_response:
                 if upstream_response.status != 200:
                     row['outcome'] = 'throttled' if upstream_response.status == 429 else 'upstream_error'
-                    return web.Response(status=502)
-                response = web.StreamResponse(headers={'Content-Type': 'text/event-stream'})
+                    return web.Response(status=502, headers={
+                        'X-Upstream-Status': str(upstream_response.status),
+                        'X-Gateway-Queue-S': str(row['queue_s'])})
+                response = web.StreamResponse(headers={
+                    'Content-Type': 'text/event-stream',
+                    'X-Gateway-Queue-S': str(row['queue_s'])})
                 await response.prepare(request)
                 previous = None
                 async for chunk in upstream_response.content:
@@ -136,6 +158,7 @@ def make_gateway(upstream, active_limit=4, queue_limit=64, records=None, log=Non
                         now = time.perf_counter()
                         if previous is None:
                             row['upstream_first_s'] = now - dispatch
+                            first_chunks.append((now, row['upstream_first_s']))
                         else:
                             row['gap_s'] = max(row.get('gap_s', 0), now - previous)
                         previous = now
@@ -153,6 +176,7 @@ def make_gateway(upstream, active_limit=4, queue_limit=64, records=None, log=Non
             return web.Response(status=502)
         finally:
             end = time.perf_counter()
+            waiting_since.pop(pending, None)
             if acquired:
                 state['active'] -= 1
                 slots.release()
@@ -164,12 +188,15 @@ def make_gateway(upstream, active_limit=4, queue_limit=64, records=None, log=Non
             emit(records, log, row)
 
     def snapshot():
-        cutoff = time.perf_counter() - 4
+        now = time.perf_counter()
+        cutoff = now - 4
         while recent and recent[0][0] < cutoff:
             recent.popleft()
-        usage = resource.getrusage(resource.RUSAGE_SELF)
-        values = dict(state, cpu_seconds=usage.ru_utime + usage.ru_stime,
-                      peak_rss_kib=usage.ru_maxrss,
+        fresh = [delay for stamp, delay in first_chunks if now - stamp <= 1]
+        values = dict(state, cpu_seconds=time.process_time(),
+                      oldest_wait_s=now-min(waiting_since.values(), default=now),
+                      fresh_count=len(fresh), fresh_max=max(fresh, default=0),
+                      peak_rss_kib=peak_rss_kib(),
                       throttled=sum(r['outcome'] == 'throttled' for _, r in recent))
         for key, field in [('queue', 'queue_s'), ('upstream', 'upstream_first_s'),
                            ('gap', 'gap_s')]:
@@ -198,14 +225,17 @@ async def serve(args):
     await runner.setup()
     site = web.TCPSite(runner, args.host, args.port)
     await site.start()
-    port = site._server.sockets[0].getsockname()[1]
+    port = runner.addresses[0][1]
     print(json.dumps({'port': port}), flush=True)
     stop = asyncio.Event()
     loop = asyncio.get_running_loop()
-    for sig in (signal.SIGTERM, signal.SIGINT):
-        loop.add_signal_handler(sig, stop.set)
-    await stop.wait()
-    await runner.cleanup()
+    if sys.platform != 'win32':
+        for sig in (signal.SIGTERM, signal.SIGINT):
+            loop.add_signal_handler(sig, stop.set)
+    try:
+        await stop.wait()
+    finally:
+        await runner.cleanup()
 
 
 if __name__ == '__main__':

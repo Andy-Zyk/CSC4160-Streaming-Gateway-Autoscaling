@@ -26,7 +26,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     command = ['kubectl']
     if args.container:
-        command = ['docker', 'exec', args.container, 'k3s', 'kubectl']
+        command = ['docker', 'exec', args.container, 'kubectl']
     with args.output.open('x') as output:
         while True:
             print(json.dumps(sample(command)), file=output, flush=True)
