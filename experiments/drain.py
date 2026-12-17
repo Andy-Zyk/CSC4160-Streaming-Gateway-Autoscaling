@@ -64,7 +64,13 @@ async def verify(lane="plus", live=False):
                             await asyncio.sleep(0.1)
                 else:
                     remaining = await wait_ready(cluster, lane, 1)
-            (exiting,) = pods.keys() - remaining.keys()
+            departed = pods.keys() - remaining.keys()
+            if len(departed) != 1:
+                raise RuntimeError(
+                    "Cannot attribute streams to one retiring Pod after scale-in: "
+                    f"initial={sorted(pods)}, ready_after={sorted(remaining)}"
+                )
+            (exiting,) = departed
             completed = [t.result() for t in tasks[exiting]]
             if any(
                 t.result()["outcome"] != "success"

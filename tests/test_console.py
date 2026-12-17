@@ -1,8 +1,11 @@
+import asyncio
 from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
 import pytest
 from aiohttp import web
 
+from experiments import console, drain
 from experiments.console import ORIGIN, Panel, outcome, replay
 from experiments.release import estimate
 
@@ -64,3 +67,30 @@ def test_concurrent_cost_window_and_zero_goodput():
     assert window["modeled_usd_per_1000_timely"] is None
     hour = estimate([[3600, 3500]], 1000)
     assert hour["modeled_window_usd"] == hour["modeled_usd_per_1000_timely"] == 0.098044
+
+
+async def test_shutdown_waits_for_drain_without_sending_a_study_stop(monkeypatch):
+    stop = AsyncMock()
+    monkeypatch.setattr(console, "stop_arrivals", stop)
+    panel = Panel()
+    panel.state.update(preset="drain", status="Running")
+    panel.job = asyncio.create_task(asyncio.sleep(0))
+    await panel.finish(None)
+    stop.assert_not_awaited()
+    assert panel.job.done()
+
+
+async def test_drain_reports_replacement_and_restores_healthy_service(monkeypatch):
+    cluster = AsyncMock()
+    cluster.metrics.return_value = {"outstanding": 20}
+    monkeypatch.setattr(drain, "Cluster", lambda session: cluster)
+    monkeypatch.setattr(drain, "stream", AsyncMock(return_value={"outcome": "success"}))
+    monkeypatch.setattr(drain, "wait_ready", AsyncMock(side_effect=[
+        {"old-a": "a", "old-b": "b"}, {"replacement": "c"}
+    ]))
+    profile = AsyncMock()
+    monkeypatch.setattr(drain, "profile", profile)
+    with pytest.raises(RuntimeError, match="old-a.*old-b.*replacement"):
+        await drain.verify()
+    assert profile.await_args.args[-1] == "healthy"
+    cluster.scale.assert_awaited_with("plus", 1)

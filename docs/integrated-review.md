@@ -14,6 +14,8 @@ The [report](../deliverables/integrated/124090902_Final_Report.pdf) and [video](
 
 The [inventory](../deliverables/integrated/evidence.json) counts a trial once per workload, seed and configuration. It covers 935 Kubernetes trials, 30 Windows loopback trials and 48 local inference trials, totaling 405,744 requests. Matched arrivals recur across configurations. This count describes experimental volume. It does not represent independent observations or a common success rate. The simulator needs five numbered chunks and an end event. Model streams use [separate completion rules](p2-validation.md#definition-of-delivery).
 
+In the Qwen trials the [driver](../experiments/model.py) assigns each request round-robin to one or two gateway applications fixed at trial start. Both share one four-slot inference server. These timings measure how static gateway capacity moves waiting between the gateway and the model. The dynamic scaling policies were evaluated with the simulated provider.
+
 ## Follow the recording
 
 Run `uv run --locked python -m experiments.console`. At [the panel](http://127.0.0.1:14163/) choose a replay and press **Play** or focus the timeline and use the arrow keys. Each replay opens at its final observation. Times in the panel start at the beginning of the selected trial. Samples are ordered by elapsed time in each lane. The video shows samples as they reached the recorder, so individual frames can differ slightly.
@@ -41,6 +43,8 @@ The [launcher](../deploy/aws/lab.py) uses historical assumptions of $0.0418 per 
 These workload windows exclude boot, idle gaps, failed launches, cleanup, storage outside the window, transfer, object storage and extra CPU credits. They cannot establish actual charges or remaining Learner Lab credit. The [original resource checks](../results/paired/provenance.json) and [cross-zone placement record](../results/p2/cross/topology.json) describe different deployments. Placement alone does not certify deletion. Use the [cleanup procedure](../deploy/aws/README.md) on any new deployment.
 
 ## Offline checks
+
+The changes form a stacked series. Integrate PRs #1, #2, #3 and #4 in that order. Before each merge, check that its base contains the previous PR and its diff contains only the intended work. Merge commits retain the stack's ancestry. If an earlier PR was squash-merged, rebase its successor onto the merged base and recheck the diff before continuing.
 
 ```bash
 uv sync --locked

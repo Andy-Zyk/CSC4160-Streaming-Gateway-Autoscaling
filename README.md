@@ -6,6 +6,8 @@ When a streaming request waits several seconds for its first reply, would one mo
 
 Read the [five-page report](deliverables/integrated/124090902_Final_Report.pdf) or watch the [3:57 demonstration](deliverables/integrated/124090902_Demo.mp4) with [English captions](deliverables/integrated/124090902_Demo.srt). The recording uses synthetic narration and live local K3s traffic. Its last section compares archived runs. The [evidence guide](docs/integrated-review.md) maps the report and video to the measurements and explains the cost estimates.
 
+For course submission, use only the final-report PDF and demo MP4 in `deliverables/integrated/`. Its SRT provides optional captions. Files directly under `deliverables/` archive the earlier queue study.
+
 To inspect the recording, run `uv run --locked python -m experiments.console`, open the [local panel](http://127.0.0.1:14163/) and choose **Replay · recovery**. Seek to 19 s to see which Pods still hold old work. Replay needs neither Docker nor AWS.
 
 ![Five-run results and paired scale-out effects](results/overview.png)
