@@ -4,6 +4,7 @@ import asyncio
 import json
 import secrets
 import time
+from contextlib import suppress
 from pathlib import Path
 
 from aiohttp import web
@@ -22,6 +23,32 @@ RUNNER = (
     "--",
 )
 ORIGIN = "http://127.0.0.1:14163"
+
+
+async def reap(proc):
+    if proc is None or proc.returncode is not None:
+        return
+    with suppress(ProcessLookupError):
+        proc.terminate()
+    try:
+        async with asyncio.timeout(2):
+            await proc.communicate()
+    except TimeoutError:
+        with suppress(ProcessLookupError):
+            proc.kill()
+        await proc.communicate()
+
+
+async def stop_arrivals(run):
+    proc = None
+    try:
+        async with asyncio.timeout(5):
+            proc = await asyncio.create_subprocess_exec(*RUNNER, "touch", f"/tmp/{run}.stop")
+            return await proc.wait() == 0
+    except OSError:
+        return False
+    finally:
+        await reap(proc)
 
 
 class Panel:
@@ -44,6 +71,7 @@ class Panel:
             "--output",
             "/tmp/" + data["run"],
         ]
+        proc = None
         try:
             proc = await asyncio.create_subprocess_exec(*command, stdout=asyncio.subprocess.PIPE)
             async for line in proc.stdout:
@@ -63,9 +91,15 @@ class Panel:
                     data["status"] = "Incomplete"
                 else:
                     data["status"] = "Stopped" if any(r["stopped"] for r in finals) else "Complete"
+        except asyncio.CancelledError:
+            data["status"] = "Interrupted"
+            raise
         except (OSError, ValueError):
             data["status"] = "Failed"
         finally:
+            if proc is not None and proc.returncode is None:
+                await stop_arrivals(data["run"])
+                await reap(proc)
             self.version += 1
             directory = ROOT / "results" / "console"
             directory.mkdir(exist_ok=True, parents=True)
@@ -79,12 +113,10 @@ class Panel:
         if action == "stop":
             if not running:
                 raise web.HTTPConflict()
-            proc = await asyncio.create_subprocess_exec(
-                *RUNNER, "touch", "/tmp/" + self.state["run"] + ".stop"
-            )
-            if await proc.wait():
+            job = self.job
+            if not await stop_arrivals(self.state["run"]):
                 raise web.HTTPServiceUnavailable()
-            if not self.job.done():
+            if job is self.job and not job.done():
                 self.state["status"] = "Draining"
         elif action in PRESETS:
             if running:
@@ -134,8 +166,13 @@ class Panel:
         )
 
     async def finish(self, app):
-        if self.job:
-            await self.job
+        if self.job is None:
+            return
+        if not self.job.done() and self.state["status"] != "Draining":
+            if await stop_arrivals(self.state["run"]) and not self.job.done():
+                self.state["status"] = "Draining"
+        # Allow for the readiness deadline and the final accepted streams.
+        await asyncio.wait_for(self.job, timeout=120)
 
 
 @web.middleware
