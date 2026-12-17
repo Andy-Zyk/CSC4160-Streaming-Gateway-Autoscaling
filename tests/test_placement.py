@@ -65,6 +65,18 @@ def test_audited_placement_excludes_instance_ids():
     assert "n1" not in str(report) and "n2" not in str(report)
 
 
+def test_collect_legacy_same_zone_state():
+    state, instances, pods = placement()
+    state["zone"] = "a"
+    del state["zones"], state["cross_az"]
+    with pytest.raises(ValueError, match="Actual zones"):
+        audit_placement(state, instances, pods)
+    instances["n2"]["Placement"]["AvailabilityZone"] = "a"
+    report = audit_placement(state, instances, pods)
+    assert report["zones"] == {"control": "a", "gateway": "a"}
+    assert report["cross_az"] is False
+
+
 @pytest.mark.parametrize("fault", ["node", "tag", "zone", "topology", "pod", "missing"])
 def test_incompatible_evidence_rejected(fault):
     state, instances, pods = placement()

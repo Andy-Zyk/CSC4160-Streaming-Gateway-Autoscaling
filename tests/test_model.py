@@ -84,6 +84,33 @@ def test_multiline_event():
     assert chat.summary()["completion_tokens"] is None
 
 
+@pytest.mark.parametrize("finish", ["stop", "length"])
+def test_usage_after_finish_may_have_an_empty_choice(finish):
+    chat = ChatStream()
+    assert feed(chat, event({"content": "hello"}, finish=finish))
+    assert not feed(chat, dict(event(), usage=usage()["usage"]))
+    assert not feed(chat, b"[DONE]")
+    summary = chat.summary()
+    assert summary["outcome"] == "success" and summary["finish"] == finish
+    assert summary["content_events"] == 1 and summary["completion_tokens"] == 4
+
+
+@pytest.mark.parametrize(
+    "trailer",
+    [
+        event(),
+        dict(event({"content": "late"}), usage=usage()["usage"]),
+        dict(event(finish="stop"), usage=usage()["usage"]),
+        dict(usage(), choices=[{"index": 1, "delta": {}, "finish_reason": None}]),
+    ],
+)
+def test_post_finish_choice_must_only_report_usage(trailer):
+    chat = ChatStream()
+    feed(chat, event({"content": "hello"}, finish="stop"))
+    with pytest.raises(ValueError):
+        feed(chat, trailer)
+
+
 @pytest.mark.parametrize("issue", ["none", "missing_done", "wrong_mime", "throttle"])
 async def test_real_gateway_protocol(issue):
     async def provider(req):

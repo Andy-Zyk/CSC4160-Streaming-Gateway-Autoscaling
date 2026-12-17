@@ -31,7 +31,12 @@ def audit_placement(state, instances, placements):
         if tags.get("StudyRun") != state["bucket"] or node["State"]["Name"] != "running":
             raise ValueError("Unexpected instance identity or state")
         zones[role] = node["Placement"]["AvailabilityZone"]
-    if zones != state["zones"] or (len(set(zones.values())) == 2) != state["cross_az"]:
+    if "zones" in state:
+        requested_zones, cross_az = state["zones"], state["cross_az"]
+    else:
+        # The original launcher recorded the shared subnet's zone once.
+        requested_zones, cross_az = dict.fromkeys(ROLES, state["zone"]), False
+    if zones != requested_zones or (len(set(zones.values())) == 2) != cross_az:
         raise ValueError("Actual zones do not match the requested topology")
     apps = {}
     for line in placements.splitlines()[1:]:
@@ -46,7 +51,7 @@ def audit_placement(state, instances, placements):
         raise ValueError("Missing matching upstream deployment")
     return {
         "zones": zones,
-        "cross_az": state["cross_az"],
+        "cross_az": cross_az,
         "placement": apps,
         "archive_sha256": state["digest"],
     }
