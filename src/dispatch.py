@@ -17,6 +17,7 @@ class Ticket:
     assigned: float | None = None
     slot: int | None = None
     error: str | None = None
+    submitted: bool = False
 
 
 class Dispatcher:
@@ -77,6 +78,9 @@ class Dispatcher:
 
     @asynccontextmanager
     async def route(self, ticket):
+        if ticket.submitted:
+            raise ValueError("A ticket can only enter the dispatcher once")
+        ticket.submitted = True
         if not self.pods:
             ticket.error = "no_ready"
         elif self.outstanding >= self.limit:

@@ -83,6 +83,21 @@ def test_matched_scenarios_change_only_the_provider():
     assert trace("mixed", 4511) == trace("unrecovered", 4511)
 
 
+async def test_duplicate_route_cannot_reserve_or_release_twice():
+    dispatcher = Dispatcher("fixed", "fifo")
+    dispatcher.update({"p": "url"})
+    ticket = dispatcher.arrive()
+    async with dispatcher.route(ticket):
+        with pytest.raises(ValueError, match="only enter"):
+            async with dispatcher.route(ticket):
+                pytest.fail("duplicate callback")
+        assert dispatcher.outstanding == 1
+    with pytest.raises(ValueError, match="only enter"):
+        async with dispatcher.route(ticket):
+            pytest.fail("reused after completion")
+    assert dispatcher.assignments == 1 and dispatcher.outstanding == 0
+
+
 async def test_first_content_includes_ingress_wait():
     async with (
         TestServer(make_upstream(first_delay=0.01, gap=0.005)) as up,

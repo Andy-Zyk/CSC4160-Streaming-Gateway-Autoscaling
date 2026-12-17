@@ -1,0 +1,121 @@
+"""Rebuild the submission inventory without cloud access or media dependencies."""
+
+import hashlib
+import json
+from collections import defaultdict
+from pathlib import Path
+
+from experiments.console import RECORDINGS, replay
+from experiments.evaluate import read, timely
+from experiments.fairness import evaluate
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = RECORDINGS.parent
+INDEX = PACKAGE / "evidence.json"
+# Only named study directories count. Exclude diagnostics, pilots and live demonstrations.
+STUDIES = (
+    "formal",
+    "replication",
+    "validation",
+    "windows/mixed",
+    "windows/persistent",
+    "paired/L1",
+    "paired/L2",
+    "paired/A1",
+    "paired/A2",
+    "p1/surface",
+    "p1/probe",
+    "p1/focus",
+    "p2/cross/A1",
+    "p2/cross/A2",
+    "p2/model",
+    "p2/repeat",
+)
+
+
+def estimate(blocks, count):
+    """Both EC2 instances run for the longest lane in each concurrent block."""
+    seconds = sum(max(times) for times in blocks)
+    usd = seconds / 3600 * 2 * (0.0418 + 0.005 + 20 * 0.08 / 720)
+    return {
+        "measured_workload_s": round(seconds, 3),
+        "timely": count,
+        "modeled_window_usd": round(usd, 6),
+        "modeled_usd_per_1000_timely": round(usd * 1000 / count, 6) if count else None,
+    }
+
+
+def inventory():
+    groups = {}
+    for name in STUDIES:
+        folder = ROOT / "results" / name
+        model = name in ("p2/model", "p2/repeat")
+        if model:
+            trials = json.loads((folder / "trials.json").read_text())["runs"]
+        else:
+            trials = [read(p) for p in sorted(folder.glob("*.json.gz"))]
+        if not trials:
+            raise ValueError(f"Missing measurements in {name}")
+        row = groups[name] = {
+            "trials": len(trials),
+            "requests": sum(len(t["rows"]) for t in trials),
+            "seeds": sorted({t["seed"] for t in trials}),
+        }
+        if name.startswith(("paired/A", "p2/cross/")):
+            blocks = defaultdict(list)
+            for trial in trials:
+                blocks[trial["scenario"], trial["seed"]].append(trial["elapsed_s"])
+            count = sum(timely(r) for t in trials for r in t["rows"])
+            row["ec2_workload_only"] = estimate(blocks.values(), count)
+
+    recordings = {}
+    for preset in ("limited", "recovery", "drain"):
+        data = replay(preset)
+        if data["status"] != "Complete":
+            raise ValueError(f"Incomplete video recording: {preset}")
+        if preset == "drain":
+            recordings[preset] = data["events"][-1]
+            continue
+        result = evaluate(RECORDINGS / preset, partial=True)
+        groups_by_lane = next(iter(result["results"].values()))["runs"]
+        finals = {}
+        for event in data["events"]:
+            if not event.get("final"):
+                continue
+            counts = {
+                k: event[k] for k in ("offered", "completed", "timely", "rejected")
+            }
+            (stats,) = groups_by_lane[event["lane"]]
+            if counts != {
+                "offered": stats["offered"],
+                "completed": stats["outcomes"]["success"],
+                "timely": stats["timely"],
+                "rejected": stats["rejected"],
+            }:
+                raise ValueError("Replay disagrees with trial summary")
+            finals[event["lane"]] = counts
+        recordings[preset] = finals
+    files = [
+        "124090902_Final_Report.pdf",
+        "124090902_Demo.mp4",
+        "124090902_Demo.srt",
+        "recordings/drain.jsonl",
+    ]
+    hashes = {}
+    for name in files:
+        content = (PACKAGE / name).read_bytes()
+        if name.endswith((".srt", ".jsonl")):
+            content = content.replace(b"\r\n", b"\n")
+        hashes[name] = hashlib.sha256(content).hexdigest()
+    return {
+        "totals": {
+            k: sum(r[k] for r in groups.values()) for k in ("trials", "requests")
+        },
+        "studies": groups,
+        "video_excluded_from_totals": recordings,
+        "sha256_lf_text": hashes,
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(inventory(), indent=2))

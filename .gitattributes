@@ -2,6 +2,7 @@
 *.py text eol=lf
 *.html text eol=lf
 *.json.gz binary
+*.jsonl text eol=lf
 *.srt text eol=lf
 *.mp4 binary
 *.pdf binary
