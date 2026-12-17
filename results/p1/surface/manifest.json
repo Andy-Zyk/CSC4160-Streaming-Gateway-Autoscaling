@@ -1,0 +1,808 @@
+{
+  "batch": "surface",
+  "schema": 1,
+  "image": "csc4160/gateway:study-902d93cf08604af9",
+  "source_sha256": {
+    "cluster.py": "dc58d5e690f3f3999026de7e285ca99abeac8d98b9ea9b44046eb61008be9745",
+    "control.py": "9eb57526cf975f63ae8301eacc887c5e169b886fb0005f0ce7dcbf325279633f",
+    "dispatch.py": "ae98715d3334bceec965511f10272b9383671246ad684fcadd4f5c0831eb69a5",
+    "lab.py": "ba22734c3c89e1b3c4528263d017667d16ad453be723db30fe4f03ebee45ee36",
+    "p1.py": "d78f5b3464c41e8689e0bd70d3af24ea13b65dec24b59d358d4d641e008ee2ae",
+    "policy.py": "64e9ce25d7e51bec3b38a0a1a63dd2819710caf7f4630e13dd498884d4621191",
+    "services.py": "994dd2ff739ebd6dd759d503b829afb9b00137911938c39a780402262bd826ff",
+    "study.py": "9ebb851b54bc2c5f0053fc296cf7e6f76fe392177e10910da3f87434eb14e8ad"
+  },
+  "seeds": [
+    4601,
+    4602,
+    4603,
+    4604,
+    4605
+  ],
+  "blocks": [
+    [
+      {
+        "scenario": "grid-5-2",
+        "strategy": "one",
+        "lane": "slot-00"
+      },
+      {
+        "scenario": "grid-5-2",
+        "strategy": "plus",
+        "lane": "slot-01"
+      },
+      {
+        "scenario": "grid-10-2",
+        "strategy": "one",
+        "lane": "slot-02"
+      },
+      {
+        "scenario": "grid-10-2",
+        "strategy": "plus",
+        "lane": "slot-03"
+      },
+      {
+        "scenario": "grid-15-2",
+        "strategy": "one",
+        "lane": "slot-04"
+      },
+      {
+        "scenario": "grid-15-2",
+        "strategy": "plus",
+        "lane": "slot-05"
+      },
+      {
+        "scenario": "grid-20-2",
+        "strategy": "one",
+        "lane": "slot-06"
+      },
+      {
+        "scenario": "grid-20-2",
+        "strategy": "plus",
+        "lane": "slot-07"
+      },
+      {
+        "scenario": "grid-30-2",
+        "strategy": "one",
+        "lane": "slot-08"
+      },
+      {
+        "scenario": "grid-30-2",
+        "strategy": "plus",
+        "lane": "slot-09"
+      },
+      {
+        "scenario": "grid-40-2",
+        "strategy": "one",
+        "lane": "slot-10"
+      },
+      {
+        "scenario": "grid-40-2",
+        "strategy": "plus",
+        "lane": "slot-11"
+      },
+      {
+        "scenario": "grid-60-2",
+        "strategy": "one",
+        "lane": "slot-12"
+      },
+      {
+        "scenario": "grid-60-2",
+        "strategy": "plus",
+        "lane": "slot-13"
+      }
+    ],
+    [
+      {
+        "scenario": "grid-5-4",
+        "strategy": "one",
+        "lane": "slot-00"
+      },
+      {
+        "scenario": "grid-5-4",
+        "strategy": "plus",
+        "lane": "slot-01"
+      },
+      {
+        "scenario": "grid-10-4",
+        "strategy": "one",
+        "lane": "slot-02"
+      },
+      {
+        "scenario": "grid-10-4",
+        "strategy": "plus",
+        "lane": "slot-03"
+      },
+      {
+        "scenario": "grid-15-4",
+        "strategy": "one",
+        "lane": "slot-04"
+      },
+      {
+        "scenario": "grid-15-4",
+        "strategy": "plus",
+        "lane": "slot-05"
+      },
+      {
+        "scenario": "grid-20-4",
+        "strategy": "one",
+        "lane": "slot-06"
+      },
+      {
+        "scenario": "grid-20-4",
+        "strategy": "plus",
+        "lane": "slot-07"
+      },
+      {
+        "scenario": "grid-30-4",
+        "strategy": "one",
+        "lane": "slot-08"
+      },
+      {
+        "scenario": "grid-30-4",
+        "strategy": "plus",
+        "lane": "slot-09"
+      },
+      {
+        "scenario": "grid-40-4",
+        "strategy": "one",
+        "lane": "slot-10"
+      },
+      {
+        "scenario": "grid-40-4",
+        "strategy": "plus",
+        "lane": "slot-11"
+      },
+      {
+        "scenario": "grid-60-4",
+        "strategy": "one",
+        "lane": "slot-12"
+      },
+      {
+        "scenario": "grid-60-4",
+        "strategy": "plus",
+        "lane": "slot-13"
+      }
+    ],
+    [
+      {
+        "scenario": "grid-5-8",
+        "strategy": "one",
+        "lane": "slot-00"
+      },
+      {
+        "scenario": "grid-5-8",
+        "strategy": "plus",
+        "lane": "slot-01"
+      },
+      {
+        "scenario": "grid-10-8",
+        "strategy": "one",
+        "lane": "slot-02"
+      },
+      {
+        "scenario": "grid-10-8",
+        "strategy": "plus",
+        "lane": "slot-03"
+      },
+      {
+        "scenario": "grid-15-8",
+        "strategy": "one",
+        "lane": "slot-04"
+      },
+      {
+        "scenario": "grid-15-8",
+        "strategy": "plus",
+        "lane": "slot-05"
+      },
+      {
+        "scenario": "grid-20-8",
+        "strategy": "one",
+        "lane": "slot-06"
+      },
+      {
+        "scenario": "grid-20-8",
+        "strategy": "plus",
+        "lane": "slot-07"
+      },
+      {
+        "scenario": "grid-30-8",
+        "strategy": "one",
+        "lane": "slot-08"
+      },
+      {
+        "scenario": "grid-30-8",
+        "strategy": "plus",
+        "lane": "slot-09"
+      },
+      {
+        "scenario": "grid-40-8",
+        "strategy": "one",
+        "lane": "slot-10"
+      },
+      {
+        "scenario": "grid-40-8",
+        "strategy": "plus",
+        "lane": "slot-11"
+      },
+      {
+        "scenario": "grid-60-8",
+        "strategy": "one",
+        "lane": "slot-12"
+      },
+      {
+        "scenario": "grid-60-8",
+        "strategy": "plus",
+        "lane": "slot-13"
+      }
+    ],
+    [
+      {
+        "scenario": "grid-5-16",
+        "strategy": "one",
+        "lane": "slot-00"
+      },
+      {
+        "scenario": "grid-5-16",
+        "strategy": "plus",
+        "lane": "slot-01"
+      },
+      {
+        "scenario": "grid-10-16",
+        "strategy": "one",
+        "lane": "slot-02"
+      },
+      {
+        "scenario": "grid-10-16",
+        "strategy": "plus",
+        "lane": "slot-03"
+      },
+      {
+        "scenario": "grid-15-16",
+        "strategy": "one",
+        "lane": "slot-04"
+      },
+      {
+        "scenario": "grid-15-16",
+        "strategy": "plus",
+        "lane": "slot-05"
+      },
+      {
+        "scenario": "grid-20-16",
+        "strategy": "one",
+        "lane": "slot-06"
+      },
+      {
+        "scenario": "grid-20-16",
+        "strategy": "plus",
+        "lane": "slot-07"
+      },
+      {
+        "scenario": "grid-30-16",
+        "strategy": "one",
+        "lane": "slot-08"
+      },
+      {
+        "scenario": "grid-30-16",
+        "strategy": "plus",
+        "lane": "slot-09"
+      },
+      {
+        "scenario": "grid-40-16",
+        "strategy": "one",
+        "lane": "slot-10"
+      },
+      {
+        "scenario": "grid-40-16",
+        "strategy": "plus",
+        "lane": "slot-11"
+      },
+      {
+        "scenario": "grid-60-16",
+        "strategy": "one",
+        "lane": "slot-12"
+      },
+      {
+        "scenario": "grid-60-16",
+        "strategy": "plus",
+        "lane": "slot-13"
+      }
+    ],
+    [
+      {
+        "scenario": "grid-5-64",
+        "strategy": "one",
+        "lane": "slot-00"
+      },
+      {
+        "scenario": "grid-5-64",
+        "strategy": "plus",
+        "lane": "slot-01"
+      },
+      {
+        "scenario": "grid-10-64",
+        "strategy": "one",
+        "lane": "slot-02"
+      },
+      {
+        "scenario": "grid-10-64",
+        "strategy": "plus",
+        "lane": "slot-03"
+      },
+      {
+        "scenario": "grid-15-64",
+        "strategy": "one",
+        "lane": "slot-04"
+      },
+      {
+        "scenario": "grid-15-64",
+        "strategy": "plus",
+        "lane": "slot-05"
+      },
+      {
+        "scenario": "grid-20-64",
+        "strategy": "one",
+        "lane": "slot-06"
+      },
+      {
+        "scenario": "grid-20-64",
+        "strategy": "plus",
+        "lane": "slot-07"
+      },
+      {
+        "scenario": "grid-30-64",
+        "strategy": "one",
+        "lane": "slot-08"
+      },
+      {
+        "scenario": "grid-30-64",
+        "strategy": "plus",
+        "lane": "slot-09"
+      },
+      {
+        "scenario": "grid-40-64",
+        "strategy": "one",
+        "lane": "slot-10"
+      },
+      {
+        "scenario": "grid-40-64",
+        "strategy": "plus",
+        "lane": "slot-11"
+      },
+      {
+        "scenario": "grid-60-64",
+        "strategy": "one",
+        "lane": "slot-12"
+      },
+      {
+        "scenario": "grid-60-64",
+        "strategy": "plus",
+        "lane": "slot-13"
+      }
+    ]
+  ],
+  "workloads": {
+    "grid-5-2": [
+      [
+        "slots-2",
+        4,
+        5
+      ],
+      [
+        "slots-2",
+        12,
+        5
+      ]
+    ],
+    "grid-10-2": [
+      [
+        "slots-2",
+        4,
+        5
+      ],
+      [
+        "slots-2",
+        12,
+        10
+      ]
+    ],
+    "grid-15-2": [
+      [
+        "slots-2",
+        4,
+        5
+      ],
+      [
+        "slots-2",
+        12,
+        15
+      ]
+    ],
+    "grid-20-2": [
+      [
+        "slots-2",
+        4,
+        5
+      ],
+      [
+        "slots-2",
+        12,
+        20
+      ]
+    ],
+    "grid-30-2": [
+      [
+        "slots-2",
+        4,
+        5
+      ],
+      [
+        "slots-2",
+        12,
+        30
+      ]
+    ],
+    "grid-40-2": [
+      [
+        "slots-2",
+        4,
+        5
+      ],
+      [
+        "slots-2",
+        12,
+        40
+      ]
+    ],
+    "grid-60-2": [
+      [
+        "slots-2",
+        4,
+        5
+      ],
+      [
+        "slots-2",
+        12,
+        60
+      ]
+    ],
+    "grid-5-4": [
+      [
+        "slots-4",
+        4,
+        5
+      ],
+      [
+        "slots-4",
+        12,
+        5
+      ]
+    ],
+    "grid-10-4": [
+      [
+        "slots-4",
+        4,
+        5
+      ],
+      [
+        "slots-4",
+        12,
+        10
+      ]
+    ],
+    "grid-15-4": [
+      [
+        "slots-4",
+        4,
+        5
+      ],
+      [
+        "slots-4",
+        12,
+        15
+      ]
+    ],
+    "grid-20-4": [
+      [
+        "slots-4",
+        4,
+        5
+      ],
+      [
+        "slots-4",
+        12,
+        20
+      ]
+    ],
+    "grid-30-4": [
+      [
+        "slots-4",
+        4,
+        5
+      ],
+      [
+        "slots-4",
+        12,
+        30
+      ]
+    ],
+    "grid-40-4": [
+      [
+        "slots-4",
+        4,
+        5
+      ],
+      [
+        "slots-4",
+        12,
+        40
+      ]
+    ],
+    "grid-60-4": [
+      [
+        "slots-4",
+        4,
+        5
+      ],
+      [
+        "slots-4",
+        12,
+        60
+      ]
+    ],
+    "grid-5-8": [
+      [
+        "slots-8",
+        4,
+        5
+      ],
+      [
+        "slots-8",
+        12,
+        5
+      ]
+    ],
+    "grid-10-8": [
+      [
+        "slots-8",
+        4,
+        5
+      ],
+      [
+        "slots-8",
+        12,
+        10
+      ]
+    ],
+    "grid-15-8": [
+      [
+        "slots-8",
+        4,
+        5
+      ],
+      [
+        "slots-8",
+        12,
+        15
+      ]
+    ],
+    "grid-20-8": [
+      [
+        "slots-8",
+        4,
+        5
+      ],
+      [
+        "slots-8",
+        12,
+        20
+      ]
+    ],
+    "grid-30-8": [
+      [
+        "slots-8",
+        4,
+        5
+      ],
+      [
+        "slots-8",
+        12,
+        30
+      ]
+    ],
+    "grid-40-8": [
+      [
+        "slots-8",
+        4,
+        5
+      ],
+      [
+        "slots-8",
+        12,
+        40
+      ]
+    ],
+    "grid-60-8": [
+      [
+        "slots-8",
+        4,
+        5
+      ],
+      [
+        "slots-8",
+        12,
+        60
+      ]
+    ],
+    "grid-5-16": [
+      [
+        "slots-16",
+        4,
+        5
+      ],
+      [
+        "slots-16",
+        12,
+        5
+      ]
+    ],
+    "grid-10-16": [
+      [
+        "slots-16",
+        4,
+        5
+      ],
+      [
+        "slots-16",
+        12,
+        10
+      ]
+    ],
+    "grid-15-16": [
+      [
+        "slots-16",
+        4,
+        5
+      ],
+      [
+        "slots-16",
+        12,
+        15
+      ]
+    ],
+    "grid-20-16": [
+      [
+        "slots-16",
+        4,
+        5
+      ],
+      [
+        "slots-16",
+        12,
+        20
+      ]
+    ],
+    "grid-30-16": [
+      [
+        "slots-16",
+        4,
+        5
+      ],
+      [
+        "slots-16",
+        12,
+        30
+      ]
+    ],
+    "grid-40-16": [
+      [
+        "slots-16",
+        4,
+        5
+      ],
+      [
+        "slots-16",
+        12,
+        40
+      ]
+    ],
+    "grid-60-16": [
+      [
+        "slots-16",
+        4,
+        5
+      ],
+      [
+        "slots-16",
+        12,
+        60
+      ]
+    ],
+    "grid-5-64": [
+      [
+        "slots-64",
+        4,
+        5
+      ],
+      [
+        "slots-64",
+        12,
+        5
+      ]
+    ],
+    "grid-10-64": [
+      [
+        "slots-64",
+        4,
+        5
+      ],
+      [
+        "slots-64",
+        12,
+        10
+      ]
+    ],
+    "grid-15-64": [
+      [
+        "slots-64",
+        4,
+        5
+      ],
+      [
+        "slots-64",
+        12,
+        15
+      ]
+    ],
+    "grid-20-64": [
+      [
+        "slots-64",
+        4,
+        5
+      ],
+      [
+        "slots-64",
+        12,
+        20
+      ]
+    ],
+    "grid-30-64": [
+      [
+        "slots-64",
+        4,
+        5
+      ],
+      [
+        "slots-64",
+        12,
+        30
+      ]
+    ],
+    "grid-40-64": [
+      [
+        "slots-64",
+        4,
+        5
+      ],
+      [
+        "slots-64",
+        12,
+        40
+      ]
+    ],
+    "grid-60-64": [
+      [
+        "slots-64",
+        4,
+        5
+      ],
+      [
+        "slots-64",
+        12,
+        60
+      ]
+    ]
+  },
+  "admission": "fixed",
+  "routing": "fifo"
+}

@@ -35,5 +35,15 @@ results/paired/**
 !results/paired/*/checksums.json
 !results/paired/*/summary.json
 !results/paired/provenance.json
+!results/p1/
+results/p1/**
+!results/p1/surface/
+!results/p1/probe/
+!results/p1/focus/
+!results/p1/diagnostics/
+!results/p1/*/*.json.gz
+!results/p1/*/*.json
+!results/p1/surface/surface.png
+!results/p1/provenance.json
 private-state.json
 private-state.tmp

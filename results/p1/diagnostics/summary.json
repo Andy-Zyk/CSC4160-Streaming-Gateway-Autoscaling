@@ -1,0 +1,213 @@
+{
+  "cold_boot": [
+    {
+      "cold": {
+        "rollout_s": 22.241314699989744,
+        "outcomes": {
+          "ClientConnectorError": 187,
+          "success": 53
+        },
+        "first_delivered_s": 23.418642267999985,
+        "first_timely_end_s": 23.58095592899997,
+        "timely_by_prefix": {
+          "3": 0,
+          "10": 0,
+          "30": 53
+        }
+      },
+      "warm": {
+        "rollout_s": 2.0320320000173524,
+        "outcomes": {
+          "ClientConnectorError": 25,
+          "TimeoutError": 1,
+          "success": 214
+        },
+        "first_delivered_s": 3.302852467999969,
+        "first_timely_end_s": 3.470580132000009,
+        "timely_by_prefix": {
+          "3": 0,
+          "10": 54,
+          "30": 214
+        }
+      }
+    },
+    {
+      "cold": {
+        "rollout_s": 48.88114199999836,
+        "outcomes": {
+          "ClientConnectorError": 240
+        },
+        "first_delivered_s": null,
+        "first_timely_end_s": null,
+        "timely_by_prefix": {
+          "3": 0,
+          "10": 0,
+          "30": 0
+        }
+      },
+      "warm": {
+        "rollout_s": 3.8064475000137463,
+        "outcomes": {
+          "ClientConnectorError": 39,
+          "success": 201
+        },
+        "first_delivered_s": 4.920908339999983,
+        "first_timely_end_s": 5.086699583999916,
+        "timely_by_prefix": {
+          "3": 0,
+          "10": 41,
+          "30": 201
+        }
+      }
+    },
+    {
+      "cold": {
+        "rollout_s": 26.190860399976373,
+        "outcomes": {
+          "ClientConnectorError": 211,
+          "TimeoutError": 1,
+          "success": 28
+        },
+        "first_delivered_s": 26.551619328000015,
+        "first_timely_end_s": 26.712010482000096,
+        "timely_by_prefix": {
+          "3": 0,
+          "10": 0,
+          "30": 28
+        }
+      },
+      "warm": {
+        "rollout_s": 1.9608027000213042,
+        "outcomes": {
+          "ClientConnectorError": 24,
+          "TimeoutError": 1,
+          "success": 215
+        },
+        "first_delivered_s": 3.1716277250000076,
+        "first_timely_end_s": 3.3350924710000527,
+        "timely_by_prefix": {
+          "3": 0,
+          "10": 55,
+          "30": 215
+        }
+      }
+    }
+  ],
+  "cni_ready": {
+    "cold": {
+      "rollout_s": 6.234725799993612,
+      "outcomes": {
+        "ClientConnectorError": 52,
+        "success": 188
+      },
+      "first_delivered_s": 6.602568318000067,
+      "first_timely_end_s": 6.7727527859999554,
+      "timely_by_prefix": {
+        "3": 0,
+        "10": 28,
+        "30": 188
+      }
+    },
+    "warm": {
+      "rollout_s": 1.2413613999960944,
+      "outcomes": {
+        "ClientConnectorError": 19,
+        "success": 221
+      },
+      "first_delivered_s": 2.4200162479999108,
+      "first_timely_end_s": 2.5848786109997945,
+      "timely_by_prefix": {
+        "3": 5,
+        "10": 61,
+        "30": 221
+      }
+    }
+  },
+  "interruption": {
+    "outcomes": {
+      "success": 222,
+      "ClientConnectorError": 11,
+      "TimeoutError": 7
+    },
+    "first_delivered_s": 0.04695577699999376,
+    "first_timely_end_s": 0.20941594500004612,
+    "timely_by_prefix": {
+      "3": 24,
+      "10": 62,
+      "30": 222
+    },
+    "after_last_failure_s": 2.625003234003316
+  },
+  "network": [
+    {
+      "delay_ms": 0,
+      "threshold_s": 0.16143349998048506,
+      "healthy_s": 0.04233110000495799,
+      "limited_s": 0.24214419999043457,
+      "fixed": [
+        4,
+        1
+      ],
+      "calibrated": [
+        4,
+        1
+      ]
+    },
+    {
+      "delay_ms": 50,
+      "threshold_s": 0.21325219999300316,
+      "healthy_s": 0.09281389997340739,
+      "limited_s": 0.2924842000065837,
+      "fixed": [
+        4,
+        1
+      ],
+      "calibrated": [
+        4,
+        1
+      ]
+    },
+    {
+      "delay_ms": 150,
+      "threshold_s": 0.3124507000076119,
+      "healthy_s": 0.19283139999606647,
+      "limited_s": 0.39326949999667704,
+      "fixed": [
+        1,
+        1
+      ],
+      "calibrated": [
+        4,
+        1
+      ]
+    },
+    {
+      "delay_ms": 300,
+      "threshold_s": 0.45999999999999996,
+      "healthy_s": 0.3426069999986794,
+      "limited_s": 0.5440441000100691,
+      "fixed": [
+        1,
+        1
+      ],
+      "calibrated": [
+        4,
+        1
+      ]
+    }
+  ],
+  "errors": {
+    "throttle": {
+      "success": 4,
+      "429": 4
+    },
+    "unavailable": {
+      "503": 8
+    },
+    "healthy": {
+      "success": 8
+    }
+  },
+  "missing_scrapes": 3,
+  "restarted_scale_in_s": 10.221431853000013
+}

@@ -1,0 +1,128 @@
+{
+  "batch": "probe",
+  "schema": 1,
+  "image": "csc4160/gateway:study-562314b91584b74f",
+  "source_sha256": {
+    "cluster.py": "dc58d5e690f3f3999026de7e285ca99abeac8d98b9ea9b44046eb61008be9745",
+    "control.py": "6fd4b24629347641d134786e3fc65dabe78c444da531a915e6fad7fa6a25d267",
+    "dispatch.py": "b77be010f4c49edfcf9d916ee7d54d8baf0491ab37becdae928892fe8bea7c90",
+    "lab.py": "6f8b976dbd34f941ce5bb1f76916c74c1eadb0bcad01c2ed810ed528aaa6add6",
+    "p1.py": "e6eebd9b131563a94cf827fd3d466e42a4612f8bceae7f77b26140f475bc5d3e",
+    "policy.py": "64e9ce25d7e51bec3b38a0a1a63dd2819710caf7f4630e13dd498884d4621191",
+    "probe.py": "bd3e549999780db097c41cf6549c1c9bafe71ab93fab067b482387107cc17136",
+    "resilience.py": "e98d9bbe8d96c89f1cf84a3329624c66a9e699c15dfd4fbdcdf9fd48ffac4487",
+    "services.py": "de72fa339a82c82f937601b7e2abf2f1310a70b6fd28d972f5b07f44b568dd15",
+    "study.py": "9ebb851b54bc2c5f0053fc296cf7e6f76fe392177e10910da3f87434eb14e8ad"
+  },
+  "seeds": [
+    4801,
+    4802,
+    4803,
+    4804,
+    4805
+  ],
+  "blocks": [
+    [
+      {
+        "scenario": "partial",
+        "strategy": "confirmed",
+        "lane": "slot-00"
+      },
+      {
+        "scenario": "partial",
+        "strategy": "age",
+        "lane": "slot-01"
+      },
+      {
+        "scenario": "partial",
+        "strategy": "noage",
+        "lane": "slot-02"
+      },
+      {
+        "scenario": "partial",
+        "strategy": "nofeedback",
+        "lane": "slot-03"
+      },
+      {
+        "scenario": "capped",
+        "strategy": "confirmed",
+        "lane": "slot-04"
+      },
+      {
+        "scenario": "capped",
+        "strategy": "age",
+        "lane": "slot-05"
+      },
+      {
+        "scenario": "capped",
+        "strategy": "noage",
+        "lane": "slot-06"
+      },
+      {
+        "scenario": "capped",
+        "strategy": "nofeedback",
+        "lane": "slot-07"
+      },
+      {
+        "scenario": "relief",
+        "strategy": "confirmed",
+        "lane": "slot-08"
+      },
+      {
+        "scenario": "relief",
+        "strategy": "age",
+        "lane": "slot-09"
+      },
+      {
+        "scenario": "relief",
+        "strategy": "noage",
+        "lane": "slot-10"
+      },
+      {
+        "scenario": "relief",
+        "strategy": "nofeedback",
+        "lane": "slot-11"
+      }
+    ]
+  ],
+  "workloads": {
+    "partial": [
+      [
+        "limited",
+        8,
+        10
+      ],
+      [
+        "partial",
+        22,
+        16
+      ]
+    ],
+    "capped": [
+      [
+        "limited",
+        8,
+        10
+      ],
+      [
+        "capped",
+        22,
+        16
+      ]
+    ],
+    "relief": [
+      [
+        "limited",
+        8,
+        10
+      ],
+      [
+        "healthy",
+        14,
+        24
+      ]
+    ]
+  },
+  "admission": "fixed",
+  "routing": "fifo"
+}

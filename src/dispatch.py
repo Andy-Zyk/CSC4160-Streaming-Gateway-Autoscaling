@@ -30,6 +30,8 @@ class Dispatcher:
         self.waiting = deque()
         self.busy = Counter()
         self.arrivals = self.assignments = 0
+        self.first_use = {}
+        self.timely_ends = deque()
 
     @property
     def outstanding(self):
@@ -52,6 +54,7 @@ class Dispatcher:
             ticket = self.waiting.popleft()
             ticket.pod, ticket.url = pod, self.pods[pod]
             ticket.assigned = time.monotonic()
+            self.first_use.setdefault(pod, ticket.assigned)
             ticket.slot = self.assignments
             self.assignments += 1
             self.busy[pod] += 1
@@ -66,6 +69,11 @@ class Dispatcher:
             "budget": self.limit,
             "reserved": dict(+self.busy),
         }
+
+    def goodput(self, now, window):
+        while self.timely_ends and self.timely_ends[0] <= now - window:
+            self.timely_ends.popleft()
+        return len(self.timely_ends) / window
 
     @asynccontextmanager
     async def route(self, ticket):
