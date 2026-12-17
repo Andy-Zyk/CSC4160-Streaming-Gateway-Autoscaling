@@ -41,12 +41,8 @@ def startup(pair):
     return result
 
 
-def evaluate(directory):
-    def load(name):
-        return json.loads((directory / name).read_text())
-
-    ready = load("ready.json")
-    disturbed = ready["interruption"]
+def fixture(record):
+    disturbed = record["interruption"]
     if not disturbed["replaced"]:
         raise ValueError("No replacement Pod")
     rows = disturbed["rows"]
@@ -58,6 +54,20 @@ def evaluate(directory):
         (r["sent_s"] for r in rows if r["sent_s"] > last_failure and r["outcome"] == "success"),
         default=None,
     )
+    return {
+        "startup": startup(record["startup"]),
+        "interruption": dict(
+            **requests(rows),
+            after_last_failure_s=None if resumed is None else resumed - disturbed["requested_s"],
+        ),
+    }
+
+
+def evaluate(directory):
+    def load(name):
+        return json.loads((directory / name).read_text())
+
+    ready = fixture(load("ready.json"))
     link = load("link.json")
     if [r["delay_ms"] for r in link["delay"]] != [0, 50, 150, 300]:
         raise ValueError("Missing delay level")
@@ -117,11 +127,8 @@ def evaluate(directory):
         raise ValueError("Unsafe recovery")
     return {
         "cold_boot": [startup(load(f"pair-{i}.json")) for i in range(3)],
-        "cni_ready": startup(ready["startup"]),
-        "interruption": dict(
-            **requests(rows),
-            after_last_failure_s=None if resumed is None else resumed - disturbed["requested_s"],
-        ),
+        "cni_ready": ready["startup"],
+        "interruption": ready["interruption"],
         "network": network,
         "errors": errors,
         "missing_scrapes": len(gaps),
@@ -131,7 +138,10 @@ def evaluate(directory):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("folder", type=Path)
+    parser.add_argument("source", type=Path, help="published archive directory or fresh startup pair JSON")
     args = parser.parse_args()
-    data = evaluate(args.folder)
-    (args.folder / "summary.json").write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
+    if args.source.is_file():
+        print(json.dumps(fixture(json.loads(args.source.read_text())), indent=2, allow_nan=False))
+    else:
+        data = evaluate(args.source)
+        (args.source / "summary.json").write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")

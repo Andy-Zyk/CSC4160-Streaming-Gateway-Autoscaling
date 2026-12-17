@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -91,3 +93,12 @@ def test_real_deployment_and_relay_evidence():
     assert out["interruption"]["after_last_failure_s"] is not None
     assert out["network"][-1]["fixed"] == [1, 1]
     assert out["network"][-1]["calibrated"] == [4, 1]
+
+
+def test_fresh_pair_can_be_summarized_without_the_archive(tmp_path):
+    pair = tmp_path / "pair-0.json"
+    pair.write_bytes((ARCHIVE / "diagnostics/ready.json").read_bytes())
+    output = subprocess.check_output([sys.executable, "-m", "experiments.diagnostics", str(pair)])
+    result = json.loads(output)
+    archive = json.loads((ARCHIVE / "diagnostics/summary.json").read_text())
+    assert result == {"startup": archive["cni_ready"], "interruption": archive["interruption"]}

@@ -34,7 +34,8 @@ async def watch(cluster, lane, origin, duration=float('inf'), *, dispatch=None, 
         for pod, m in observed.items():
             if pod in previous_cpu:
                 then, total = previous_cpu[pod]
-                cpu.append((m['cpu_seconds'] - total) / (now - then))
+                if now > then:
+                    cpu.append((m['cpu_seconds'] - total) / (now - then))
             previous_cpu[pod] = now, m['cpu_seconds']
         previous_cpu = {pod: previous_cpu[pod] for pod in observed}
         values = list(observed.values())
@@ -53,31 +54,31 @@ async def watch(cluster, lane, origin, duration=float('inf'), *, dispatch=None, 
         peak = max((m['peak_rss_kib'] for m in values), default=0)
         stages = {k: median([m[k] for m in values if m[k] > 0] or [0])
                   for k in ('upstream', 'queue', 'gap')}
-        fresh = dict(fresh_count=sum(m.get('fresh_count', 0) for m in values),
-                     fresh_max=max((m.get('fresh_max', 0) for m in values), default=0))
+        fresh = {'fresh_count': sum(m.get('fresh_count', 0) for m in values),
+                 'fresh_max': max((m.get('fresh_max', 0) for m in values), default=0)}
         reason = 'observe'
         target = desired
         extra = {}
-        if policy and (len(observed) != len(pods) or not pods):
+        complete = bool(pods) and len(observed) == len(pods)
+        if policy and not complete:
             # A gap in observations is not idle time. Require stabilization again.
             policy.last_busy = now
             policy.hold_since = None
             if isinstance(policy, AdaptivePolicy):
                 policy.last_observation = None
-            if probing:
-                reason = 'missing'
         if isinstance(policy, ConfirmedPolicy):
             extra.update(fresh)
         if probing:
             rate = dispatch.goodput(time.monotonic(), policy.window)
             used = {pod: dispatch.first_use[pod]-origin if pod in dispatch.first_use else None
                     for pod in pods}
-            extra['observation'] = Observation(ledger['oldest_s'], rate, dispatch.arrivals, used)
+            extra['observation'] = Observation(ledger['oldest_s'], rate, dispatch.arrivals,
+                                               used, complete=complete)
             ledger['goodput_2s'] = rate
-            if len(observed) != len(pods) or not pods:
-                policy.invalidate()
-        if now >= next_tick and now < duration and pods and len(observed) == len(pods) == desired:
-            next_tick = now + 1.9
+        due = now >= next_tick and now < duration and complete and len(pods) == desired
+        if due or (probing and not complete):
+            if due:
+                next_tick = now + 1.9
             if policy is not None:
                 pressure = max(cpu, default=0) >= .35 or peak >= 100 * 1024
                 target, reason = policy.decide(
