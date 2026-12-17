@@ -13,6 +13,14 @@ The first four-node attempt lost two nodes to Lab automation. No measurements fr
 - The launcher requests instance termination on guest shutdown and schedules shutdown after 120 minutes during boot. This fallback depends on successful boot and does not remove S3 or networking. Always run explicit cleanup.
 - At the study's reference rates, two nodes for two hours cost roughly USD 0.20 before extra CPU credits, transfer and S3. Recheck [EC2](https://aws.amazon.com/ec2/instance-types/t3/), [gp3](https://aws.amazon.com/ebs/pricing/) and [public IPv4](https://aws.amazon.com/vpc/pricing/) prices. Fees can lag. Stop starting batches at a projected USD 6 and reserve the last USD 2 of the project budget for collection and cleanup. Node time is not application Pod time.
 
+## Optional cross-zone repeat
+
+The default uses the same subnet for both nodes. Add `--cross-az` to **both** plan and up to require two subnets in distinct Availability Zones within one VPC. The command fails if they are unavailable. Inter-zone transfer may incur additional charges. The P2 comparison expects the same control zone and image archive as the P0 measurement. A fresh rebuild of the latest source is a different experiment. Preserve the original compressed archive outside Git for exact replication.
+
+The pinned Linux binary can be staged in the temporary private bucket with `--k3s-binary /path/to/k3s`. The launch tool checks its SHA-256 against the [K3s v1.34.3+k3s1 release](https://github.com/k3s-io/k3s/releases/tag/v1.34.3%2Bk3s1). Without that option nodes fetch the same pinned binary directly. Staging removes a dependency on external GitHub connectivity during node initialization.
+
+Run `aws-collect` **before** terminating instances. It verifies actual instance states, run tags, zones and workload placement, then exports a sanitized `topology.json`. Keep the state file and signed bootstrap scripts private. Only the topology, selected batch manifests, checksums and compressed measurements are suitable for the experiment archive. If a launch fails, clean up its unique state directory before retrying with a different one.
+
 ## Commands
 
 Run from repository root with Bash, Docker and uv. Keep the state directory private, outside the repository and outside synced coursework folders. The AWS SDK uses the normal profile chain. An isolated credentials file also works with AWS_SHARED_CREDENTIALS_FILE and AWS_PROFILE. No credential values belong in command arguments.

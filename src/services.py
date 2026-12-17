@@ -12,6 +12,11 @@ from pathlib import Path
 
 from aiohttp import ClientError, ClientSession, ClientTimeout, TCPConnector, web
 
+if __package__:
+    from .chat_stream import ChatStream
+else:
+    from chat_stream import ChatStream
+
 if sys.platform == 'win32':
     import psutil
 
@@ -103,7 +108,7 @@ def make_upstream(capacity=64, first_delay=.04, gap=.04, records=None, log=None)
     return app
 
 
-def make_gateway(upstream, active_limit=4, queue_limit=64, records=None, log=None):
+def make_gateway(upstream, active_limit=4, queue_limit=64, records=None, log=None, *, model=None):
     slots = asyncio.Semaphore(active_limit)
     state = {'active': 0, 'outstanding': 0, 'active_limit': active_limit,
              'queue_limit': queue_limit}
@@ -126,6 +131,18 @@ def make_gateway(upstream, active_limit=4, queue_limit=64, records=None, log=Non
 
     async def stream(request):
         arrival = time.perf_counter()
+        payload = None
+        if model:
+            try:
+                payload = await request.json()
+            except (ValueError, UnicodeError):
+                raise web.HTTPBadRequest(text='Invalid JSON')
+            if (not isinstance(payload, dict) or payload.get('model') != model
+                    or payload.get('stream') is not True or payload.get('n', 1) != 1
+                    or not isinstance(payload.get('messages'), list) or not payload['messages']
+                    or any(not isinstance(m, dict) or not isinstance(m.get('content'), str)
+                           for m in payload['messages'])):
+                raise web.HTTPBadRequest(text='Expected a single streamed response from the configured model')
         row = {'rid': request.query.get('rid', ''), 'outcome': 'cancelled',
                'queue_s': None, 'upstream_first_s': None, 'service_s': None}
         if state['outstanding'] >= active_limit + queue_limit:
@@ -147,20 +164,28 @@ def make_gateway(upstream, active_limit=4, queue_limit=64, records=None, log=Non
             state['active'] += 1
             dispatch = time.perf_counter()
             row['queue_s'] = dispatch - arrival
-            async with session.get(upstream.rstrip('/') + '/stream',
-                                   params={'rid': row['rid']}) as upstream_response:
+            base = upstream.rstrip('/')
+            call = (session.post(base + '/v1/chat/completions', json=payload, allow_redirects=False)
+                    if model else session.get(base + '/stream', params={'rid': row['rid']}))
+            async with call as upstream_response:
                 if upstream_response.status != 200:
                     row['outcome'] = 'throttled' if upstream_response.status == 429 else 'upstream_error'
                     return web.Response(status=502, headers={
                         'X-Upstream-Status': str(upstream_response.status),
                         'X-Gateway-Queue-S': str(row['queue_s'])})
+                if model and upstream_response.content_type != 'text/event-stream':
+                    row['outcome'] = 'invalid_content_type'
+                    return web.Response(status=502)
                 response = web.StreamResponse(headers={
                     'Content-Type': 'text/event-stream',
                     'X-Gateway-Queue-S': str(row['queue_s'])})
                 await response.prepare(request)
                 previous = None
+                chat = ChatStream() if model else None
                 async for chunk in upstream_response.content:
-                    if chunk.startswith(b'data: ') and b'"index"' in chunk:
+                    content = (chat.feed(chunk) if chat else
+                               chunk.startswith(b'data: ') and b'"index"' in chunk)
+                    if content:
                         now = time.perf_counter()
                         if previous is None:
                             row['upstream_first_s'] = now - dispatch
@@ -170,11 +195,14 @@ def make_gateway(upstream, active_limit=4, queue_limit=64, records=None, log=Non
                         previous = now
                     await response.write(chunk)
                 await response.write_eof()
-                row['outcome'] = 'success'
+                if chat:
+                    row.update(chat.summary())
+                else:
+                    row['outcome'] = 'success'
                 return response
         except asyncio.CancelledError:
             raise
-        except (ClientError, ConnectionError, asyncio.TimeoutError) as error:
+        except (ClientError, ConnectionError, asyncio.TimeoutError, ValueError) as error:
             row['outcome'] = type(error).__name__
             if response is not None and response.prepared:
                 request.transport.close() if request.transport else None
@@ -217,7 +245,10 @@ def make_gateway(upstream, active_limit=4, queue_limit=64, records=None, log=Non
         return web.Response(text=''.join(f'gateway_{k} {v}\n' for k, v in snapshot().items()))
 
     app.router.add_get('/prometheus', prometheus)
-    app.router.add_get('/stream', stream)
+    if model:
+        app.router.add_post('/v1/chat/completions', stream)
+    else:
+        app.router.add_get('/stream', stream)
     app.router.add_get('/metrics', metrics)
     return app
 
@@ -226,7 +257,7 @@ async def serve(args):
     if args.role == 'upstream':
         app = make_upstream(args.capacity, args.first_delay, args.gap, log=args.log)
     else:
-        app = make_gateway(args.upstream, queue_limit=args.queue_limit, log=args.log)
+        app = make_gateway(args.upstream, queue_limit=args.queue_limit, log=args.log, model=args.model)
     runner = web.AppRunner(app, handler_cancellation=True, access_log=None)
     await runner.setup()
     site = web.TCPSite(runner, args.host, args.port)
@@ -250,6 +281,7 @@ if __name__ == '__main__':
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--port', type=int, default=0)
     parser.add_argument('--upstream', default='')
+    parser.add_argument('--model', help='Use the streaming chat route instead of synthetic SSE')
     parser.add_argument('--capacity', type=int, default=64)
     parser.add_argument('--first-delay', type=float, default=.04)
     parser.add_argument('--gap', type=float, default=.04)

@@ -4,6 +4,12 @@ When a streaming request waits several seconds for its first reply, would one mo
 
 ![Five-run results and paired scale-out effects](results/overview.png)
 
+## Real inference and cross-zone validation
+
+Open the [offline comparison](results/p2/explorer.html) locally to compare individual request timings for one or two gateways, then explore the same-zone and cross-zone EC2 runs by seed. [Methods, outliers and reproduction](docs/p2-validation.md) explain the two distinct protocols. All verification runs without model weights, paid API calls or cloud credentials.
+
+![Local Qwen response delivery and synthetic EC2 first-content delays](results/p2/overview.png)
+
 ## Probe feedback and capacity sweep
 
 The [P1 study](docs/p1-experiments.md) examines **when a second gateway helps** and whether the oldest queued request should trigger a one-Pod probe. It includes a 350-trial K3s sweep, an isolated ten-seed follow-up, a 60-trial policy comparison and independent failure checks. The existing default policy is unchanged.

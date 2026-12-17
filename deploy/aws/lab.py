@@ -16,8 +16,13 @@ from pathlib import Path
 import boto3
 from botocore.config import Config
 
-ROLES = ("control", "gateway")
+if __package__:
+    from .placement import ROLES, audit_placement, select_subnets
+else:
+    from placement import ROLES, audit_placement, select_subnets
+
 REGION = "us-east-1"
+K3S_AMD64 = "f95350e3997165974d1d1406f01aabaf869aed7ca790cc2d83a92a82f26a06c5"
 PROJECT = "csc4160-study"
 RATE = len(ROLES) * (0.0418 + 0.005 + 20 * 0.08 / 720)
 
@@ -37,7 +42,7 @@ class Lab:
         tmp.write_text(json.dumps(self.state))
         tmp.replace(self.path)
 
-    def plan(self):
+    def plan(self, cross_az=False):
         used = [
             i
             for r in self.ec.describe_instances(
@@ -51,11 +56,8 @@ class Lab:
         subnets = self.ec.describe_subnets(
             Filters=[{"Name": "default-for-az", "Values": ["true"]}]
         )["Subnets"]
-        candidates = sorted(
-            (s for s in subnets if s["MapPublicIpOnLaunch"] and s["AvailableIpAddressCount"] >= 4),
-            key=lambda s: s["AvailabilityZone"],
-        )
-        if not candidates or len(used) + len(ROLES) > 9 or cores + 2 * len(ROLES) > 32:
+        selected = select_subnets(subnets, cross_az)
+        if len(used) + len(ROLES) > 9 or cores + 2 * len(ROLES) > 32:
             raise RuntimeError("Insufficient capacity or missing default public subnet")
         ami = boto3.client("ssm", region_name=REGION).get_parameter(
             Name="/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
@@ -63,14 +65,14 @@ class Lab:
         print(
             len(ROLES),
             "x t3.medium",
-            candidates[0]["AvailabilityZone"],
+            {role: s["AvailabilityZone"] for role, s in selected.items()},
             "existing instances",
             len(used),
             "2h base estimate USD",
             round(2 * RATE, 2),
             flush=True,
         )
-        return candidates[0], ami
+        return selected, ami
 
     def url(self, key, write=False):
         return self.s3.generate_presigned_url(
@@ -79,17 +81,21 @@ class Lab:
             ExpiresIn=7200,
         )
 
-    def up(self, image, archive, remaining, minutes):
+    def up(self, image, archive, remaining, minutes, cross_az=False, k3s_binary=None):
         if self.state or remaining < 8 or minutes < 165:
             raise ValueError("Need a fresh directory, $8 available and at least 165 minutes")
         if not re.fullmatch("csc4160/gateway:study-[0-9a-f]{16}", image):
             raise ValueError("Supply the study image tag from study-up")
-        subnet, ami = self.plan()
+        selected, ami = self.plan(cross_az)
         manifest = subprocess.check_output(
             [sys.executable, "deploy/render.py"],
             env=dict(os.environ, STUDY_ENV="aws", STUDY_IMAGE=image, FOLLOWUP="0"),
         )
         digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+        if k3s_binary:
+            with k3s_binary.open("rb") as stream:
+                if hashlib.file_digest(stream, "sha256").hexdigest() != K3S_AMD64:
+                    raise ValueError("Expected the official K3s v1.34.3+k3s1 amd64 binary")
         run = PROJECT + "-" + secrets.token_hex(8)
         self.state = {
             "owner": self.owner,
@@ -97,7 +103,8 @@ class Lab:
             "nodes": {},
             "start": time.time(),
             "digest": digest,
-            "zone": subnet["AvailabilityZone"],
+            "zones": {role: s["AvailabilityZone"] for role, s in selected.items()},
+            "cross_az": cross_az,
         }
         self.path.parent.mkdir(exist_ok=True, parents=True)
         self.save()
@@ -121,11 +128,14 @@ class Lab:
         self.s3.put_object(Bucket=run, Key="manifest.json", Body=manifest)
         print("Uploading study image", flush=True)
         self.s3.upload_file(str(archive), run, "gateway.tar.gz")
+        if k3s_binary:
+            print("Staging pinned K3s binary", flush=True)
+            self.s3.upload_file(str(k3s_binary), run, "k3s")
         print("Preparing private node group", flush=True)
         sg = self.ec.create_security_group(
             GroupName=run,
             Description="Self-only K3s experiment",
-            VpcId=subnet["VpcId"],
+            VpcId=selected["control"]["VpcId"],
             TagSpecifications=[{"ResourceType": "security-group", "Tags": tags}],
         )["GroupId"]
         self.state["group"] = sg
@@ -149,6 +159,8 @@ class Lab:
         for role in ROLES:
             values = {
                 "ROLE": role,
+                "K3S_URL": self.url("k3s") if k3s_binary else "",
+                "K3S_DIGEST": K3S_AMD64,
                 "SERVER": server,
                 "STATUS": self.url(role, True),
                 "TOKEN": token,
@@ -184,7 +196,7 @@ class Lab:
                 NetworkInterfaces=[
                     {
                         "DeviceIndex": 0,
-                        "SubnetId": subnet["SubnetId"],
+                        "SubnetId": selected[role]["SubnetId"],
                         "AssociatePublicIpAddress": True,
                         "Groups": [sg],
                     }
@@ -258,6 +270,13 @@ class Lab:
                 ):
                     raise ValueError("Invalid measurement checksum")
             print("Verified", batch, len(list(dest.glob("*.gz"))), "trials")
+        discovered = self.ec.describe_instances(InstanceIds=list(self.state["nodes"].values()))
+        instances = {i["InstanceId"]: i for r in discovered["Reservations"] for i in r["Instances"]}
+        audit = audit_placement(
+            self.state, instances, (self.path.parent / "placement.txt").read_text()
+        )
+        (self.path.parent / "topology.json").write_text(json.dumps(audit, indent=2) + "\n")
+        print("Verified zones", audit["zones"])
 
     def down(self):
         run = self.state["bucket"]
@@ -293,7 +312,7 @@ class Lab:
             allowed = (
                 set(ROLES)
                 | {r + ".sh" for r in ROLES}
-                | {"manifest.json", "gateway.tar.gz", "A1.tar.gz", "A2.tar.gz"}
+                | {"manifest.json", "gateway.tar.gz", "k3s", "A1.tar.gz", "A2.tar.gz"}
             )
             keys = {i["Key"] for i in entries.get("Contents", [])}
             if entries["IsTruncated"] or keys - allowed:
@@ -320,9 +339,15 @@ if __name__ == "__main__":
     p.add_argument("--archive", type=Path)
     p.add_argument("--remaining", type=float, default=0)
     p.add_argument("--minutes", type=int, default=0)
+    p.add_argument("--cross-az", action="store_true", help="Require two distinct AZs in one VPC")
+    p.add_argument("--k3s-binary", type=Path, help="Stage a verified K3s Linux amd64 release")
     args = p.parse_args()
     lab = Lab(args.state)
     if args.action == "up":
-        lab.up(args.image, args.archive, args.remaining, args.minutes)
+        lab.up(
+            args.image, args.archive, args.remaining, args.minutes, args.cross_az, args.k3s_binary
+        )
+    elif args.action == "plan":
+        lab.plan(args.cross_az)
     else:
         getattr(lab, args.action)()

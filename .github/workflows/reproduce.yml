@@ -25,3 +25,4 @@ jobs:
           uv run --locked python -m pytest -q
           uv run --locked python -m experiments.verify
           uv run --locked python -m experiments.p1_plot
+          uv run --locked python -m experiments.p2_plot

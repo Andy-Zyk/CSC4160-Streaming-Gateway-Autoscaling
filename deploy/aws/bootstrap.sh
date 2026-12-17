@@ -8,9 +8,8 @@ stage=download
 trap 'report "failed at $stage (line $LINENO)" || true' ERR
 report "$stage"
 release=https://github.com/k3s-io/k3s/releases/download/v1.34.3%2Bk3s1
-curl -fsSL --retry 4 "$release/k3s" -o k3s
-curl -fsSL --retry 4 "$release/sha256sum-amd64.txt" -o sums
-grep -E ' +k3s$' sums | sha256sum --check -
+curl -fsSL --retry 2 --connect-timeout 12 --max-time 70 "${K3S_URL:-$release/k3s}" -o k3s
+echo "$K3S_DIGEST  k3s" | sha256sum --check -
 install -m 755 k3s /usr/local/bin/k3s
 export PATH=/usr/local/bin:$PATH
 stage=image
