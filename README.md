@@ -26,7 +26,7 @@ The [P1 study](docs/p1-experiments.md) examines **when a second gateway helps** 
 
 The age trigger improved partial recovery, but the measurement window sometimes closed before the backlog drained. Review the [seed-level results](results/p1/probe/summary.json) before selecting a policy. The [operational checks](results/p1/diagnostics/summary.json) cover real image pulls, a Pod replacement, controller restart, missing scrapes, a delayed TCP link and upstream HTTP errors.
 
-Run `uv run --locked python -m experiments.verify` to check archived evidence without starting a cluster. See [reproduction commands](docs/p1-experiments.md#reproduction) for new runs.
+Run `uv run --locked python -m experiments.verify` to check archived evidence without starting a cluster. The verifier rebuilds experiment summaries from stored measurements and checks that the offline P2 explorer and review inventory agree. See [reproduction commands](docs/p1-experiments.md#reproduction) for new runs.
 
 ## Queue placement study
 
