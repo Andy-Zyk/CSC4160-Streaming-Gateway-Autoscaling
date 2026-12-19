@@ -1,14 +1,30 @@
 # Bottleneck-aware autoscaling for streaming AI gateways
 
+[![Reproduce gateway evidence](https://github.com/Andy-Zyk/CSC4160-Streaming-Gateway-Autoscaling/actions/workflows/reproduce.yml/badge.svg)](https://github.com/Andy-Zyk/CSC4160-Streaming-Gateway-Autoscaling/actions/workflows/reproduce.yml)
+
 When a streaming request waits several seconds for its first reply, would one more gateway replica help? This project measures the effect on a real Kubernetes Deployment. A controlled upstream emits five ordered server-sent events (SSE) and an end event. Each gateway has four active stream slots. The client records first content, completion and inter-chunk stalls.
+
+| At a glance | Summary |
+| --- | --- |
+| **Course deliverables** | [5-page Final Report PDF](deliverables/integrated/124090902_Final_Report.pdf) · [3:57 Demo MP4](deliverables/integrated/124090902_Demo.mp4) · [English SRT](deliverables/integrated/124090902_Demo.srt) |
+| **Evidence scale** | **1,013 trials / 405,744 requests** (935 Kubernetes, 30 loopback, 48 local Qwen2.5-0.5B) |
+| **Headline findings** | +1 Pod adds **329.6** timely replies in burst vs. **3.2** under provider limit · Shared FIFO cuts `>10 s` waits **118 → 0** (`6.31% → 5.63%` timely) · On Qwen long outputs, a 2nd gateway moves wait upstream (**683 → <1 ms** queue, **37 → 702 ms** upstream, client p95 flat at **704 ms**) |
+| **Offline check** | `uv sync --locked && uv run --locked pytest -q && uv run --locked python -m experiments.verify` |
 
 ## Integrated review
 
-Read the [five-page report](deliverables/integrated/124090902_Final_Report.pdf) or watch the [3:57 demonstration](deliverables/integrated/124090902_Demo.mp4) with [English captions](deliverables/integrated/124090902_Demo.srt). The recording uses synthetic narration and live local K3s traffic. Its last section compares archived runs. The [evidence guide](docs/integrated-review.md) maps the report and video to the measurements and explains the cost estimates.
+> [!IMPORTANT]
+> For course submission, use only the final-report PDF and demo MP4 in `deliverables/integrated/`. Its SRT provides optional captions. Files directly under `deliverables/` archive the earlier queue study.
 
-For course submission, use only the final-report PDF and demo MP4 in `deliverables/integrated/`. Its SRT provides optional captions. Files directly under `deliverables/` archive the earlier queue study.
+The [evidence guide](docs/integrated-review.md) maps every report and video claim to the measurements and explains the modeled EC2 cost windows.
 
 To inspect the recording, run `uv run --locked python -m experiments.console`, open the [local panel](http://127.0.0.1:14163/) and choose **Replay · recovery**. Select **Confirmed / FIFO** and jump to **First scale-out**. Compare the recent maximum with the four-second median. Use **New Pod Ready** and **First use seen** to follow the extra capacity. Seek to 19 s to see which Pods still hold old work. Replay needs neither Docker nor AWS.
+
+![Local control panel replaying the recovery run with milestone jumps](docs/assets/console-replay.png)
+
+![Tail waits under continuing limit and Qwen 0.5B wait shift](results/p2/wait_shift.png)
+
+Rebuild the summary chart above with `uv run --locked python -m experiments.summary_plot`.
 
 ![Five-run results and paired scale-out effects](results/overview.png)
 
