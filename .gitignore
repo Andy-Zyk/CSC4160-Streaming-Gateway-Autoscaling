@@ -62,6 +62,7 @@ results/p2/**
 !results/p2/comparison.json
 !results/p2/explorer.html
 !results/p2/overview.png
+!results/p2/wait_shift.png
 *.gguf
 private-state.json
 private-state.tmp

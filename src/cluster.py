@@ -54,12 +54,12 @@ class Cluster(GatewayPool):
         scheduled = 0
         for pod in pods:
             status = pod['status']
-            if status['phase'] in ('Failed', 'Succeeded'):
+            if status.get('phase') in ('Failed', 'Succeeded'):
                 continue
             scheduled += int(bool(pod['spec'].get('nodeName')))
             if pod['metadata'].get('deletionTimestamp'):
                 continue
-            if any(c['type'] == 'Ready' and c['status'] == 'True'
-                   for c in status.get('conditions', [])):
+            if status.get('podIP') and any(c['type'] == 'Ready' and c['status'] == 'True'
+                                           for c in status.get('conditions', [])):
                 ready[pod['metadata']['name']] = 'http://' + status['podIP'] + ':8080'
         return ready, scheduled

@@ -94,3 +94,10 @@ async def test_drain_reports_replacement_and_restores_healthy_service(monkeypatc
         await drain.verify()
     assert profile.await_args.args[-1] == "healthy"
     cluster.scale.assert_awaited_with("plus", 1)
+
+
+async def test_download_rejects_nonfinite_values():
+    panel = Panel()
+    panel.state = {"status": "Idle", "events": [{"t": float("nan")}]}
+    with pytest.raises(ValueError):
+        await panel.download(None)

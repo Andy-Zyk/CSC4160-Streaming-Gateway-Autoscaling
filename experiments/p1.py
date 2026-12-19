@@ -56,8 +56,9 @@ def verify_inputs(folder):
         raise ValueError("Incomplete or unexpected trials")
     for name, (cell, seed) in files.items():
         path = folder / name
-        if hashlib.sha256(path.read_bytes()).hexdigest() != hashes[name]:
-            raise ValueError(f"Bad digest: {name}")
+        with path.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != hashes[name]:
+                raise ValueError(f"Bad digest: {name}")
         trial = read(path)
         if not all(
             trial[k] == v

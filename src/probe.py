@@ -1,7 +1,7 @@
 """A bounded, observation-only extension to the confirmed policy."""
 
 from dataclasses import dataclass
-from math import ceil
+from math import ceil, isfinite
 
 from src.policy import ConfirmedPolicy
 
@@ -33,10 +33,13 @@ class AgeAwarePolicy(ConfirmedPolicy):
     partial_limit = 0.22
     cooldown_s = 6.0
 
-    def __init__(self, age=True, feedback=True):
+    def __init__(self, age=True, feedback=True, min_gain=0.0):
         super().__init__()
+        if not isfinite(min_gain) or min_gain < 0:
+            raise ValueError("min_gain must be a finite non-negative number")
         self.age = age
         self.feedback = feedback
+        self.min_gain = min_gain
         self.old_ticks = 0
         self.probe = None
         self.cool_until = 0
@@ -68,7 +71,7 @@ class AgeAwarePolicy(ConfirmedPolicy):
             return "unknown"
         if fresh_max >= self.partial_limit:
             return "unknown"
-        return "gain" if obs.goodput > p.before.goodput else "flat"
+        return "gain" if obs.goodput > p.before.goodput + self.min_gain else "flat"
 
     def decide(
         self,

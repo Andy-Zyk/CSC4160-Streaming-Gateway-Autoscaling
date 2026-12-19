@@ -72,6 +72,8 @@ class Dispatcher:
         }
 
     def goodput(self, now, window):
+        if window <= 0:
+            raise ValueError("Goodput window must be positive")
         while self.timely_ends and self.timely_ends[0] <= now - window:
             self.timely_ends.popleft()
         return len(self.timely_ends) / window
