@@ -2,7 +2,6 @@
 
 import argparse
 import hashlib
-import itertools
 import json
 from collections import Counter
 from dataclasses import asdict
@@ -30,7 +29,23 @@ FIELDS = (
 def inversions(rows, when):
     """For each arrival count later arrivals observed before it, ignoring ties."""
     times = [when(r) for r in sorted(rows, key=lambda r: r["arrival_order"])]
-    return sum(later < t for i, t in enumerate(times) for later in times[i + 1 :])
+    if all(a <= b for a, b in zip(times, times[1:])):
+        return 0
+    # A Fenwick tree holds counts of later arrivals by timestamp rank.
+    # Query ranks strictly below the current one so ties never count.
+    rank = {t: i for i, t in enumerate(sorted(set(times)), 1)}
+    tree = [0] * (len(rank) + 1)
+    total = 0
+    for t in reversed(times):
+        i = rank[t] - 1
+        while i:
+            total += tree[i]
+            i -= i & -i
+        i = rank[t]
+        while i < len(tree):
+            tree[i] += 1
+            i += i & -i
+    return total
 
 
 def describe(t):
@@ -54,10 +69,6 @@ def describe(t):
             <= r["arrived_s"] + r["duration_s"]
         ):
             raise ValueError("Invalid completed stream")
-    if any(a["t"] >= b["t"] for a, b in itertools.pairwise(samples)) or not (
-        0 <= samples[0]["t"] <= samples[-1]["t"] <= t["elapsed_s"]
-    ):
-        raise ValueError("Invalid sample times")
     for s in samples:
         if s["budget"] != (68 if t["admission"] == "fixed" else 64 + 4 * s["ready"]):
             raise ValueError("Inconsistent sampled budget")

@@ -16,6 +16,10 @@ import aiohttp
 import psutil
 
 ROOT = Path(__file__).resolve().parents[1]
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+from src.lab import stream
+
 CONFIG = {
     'duration_s': 8, 'seeds': [20261115, 20261116, 20261117], 'replicas': [1, 4],
     'active_per_gateway': 4, 'total_queue_slots': 64, 'slo_s': .5,
@@ -25,6 +29,19 @@ CONFIG = {
                'slow_upstream': [[0, 8, 10]]},
     'request_timeout_s': 20, 'sample_interval_s': .25, 'order_seed': 4160,
 }
+
+
+def verify_smoke(folder):
+    """Require matching successful streams at all three stages, without a speed threshold."""
+    expected = {str(i) for i in range(len(arrivals('steady', 1234)))}
+    for name in ('client', 'gateway-0', 'upstream'):
+        rows = [json.loads(line) for line in (folder / f'{name}.jsonl').read_text().splitlines()]
+        measured = [r for r in rows if not r['rid'].startswith('warm-')]
+        if (len(measured) != len(expected) or {r['rid'] for r in measured} != expected
+                or any(r['outcome'] != 'success' for r in measured)):
+            raise ValueError(f'Incomplete smoke run at {name}')
+        if name == 'client' and any(len(r['chunk_gaps_s']) != 4 for r in measured):
+            raise ValueError('Expected four inter-chunk gaps per smoke request')
 
 
 def arrivals(scenario, seed):
@@ -88,8 +105,9 @@ async def trial(folder, scenario, replicas, seed):
                                          timeout=aiohttp.ClientTimeout(total=20)) as client:
             # Complete one request at each gateway before measured arrivals begin.
             for index, url in enumerate(urls):
-                async with client.get(url + '/stream', params={'rid': f'warm-{index}'}) as response:
-                    await response.read()
+                warmup = await stream(client, url, f'warm-{index}')
+                if warmup['outcome'] != 'success':
+                    raise RuntimeError(f"Gateway {index} failed warm-up: {warmup['outcome']}")
             for proc in processes:
                 psutil.Process(proc.pid).cpu_percent()
             own = psutil.Process()
@@ -129,32 +147,10 @@ async def trial(folder, scenario, replicas, seed):
                 sent = time.perf_counter()
                 row = {'rid': str(index), 'scheduled_s': offset, 'sent_s': sent - origin,
                        'lag_s': sent - origin - offset, 'first_s': None, 'outcome': 'unknown'}
-                indexes, gaps = [], []
-                terminal = False
-                previous = None
-                try:
-                    async with client.get(urls[index % replicas] + '/stream',
-                                          params={'rid': str(index)}) as response:
-                        if response.status != 200:
-                            row['outcome'] = f'http_{response.status}'
-                            await response.read()
-                        else:
-                            async for line in response.content:
-                                if line.startswith(b'event: done'):
-                                    terminal = True
-                                if line.startswith(b'data: ') and b'index' in line:
-                                    data = json.loads(line[6:])
-                                    now = time.perf_counter()
-                                    if row['first_s'] is None:
-                                        row['first_s'] = now - sent
-                                    if previous is not None:
-                                        gaps.append(now - previous)
-                                    previous = now
-                                    indexes.append(data['index'])
-                            row['outcome'] = 'success' if terminal and indexes == list(range(5)) else 'truncated'
-                except (aiohttp.ClientError, asyncio.TimeoutError) as error:
-                    row['outcome'] = type(error).__name__
-                row.update(duration_s=time.perf_counter() - sent, chunk_gaps_s=gaps)
+                gaps = []
+                result = await stream(client, urls[index % replicas], str(index), gaps=gaps)
+                row.update(first_s=result['first_s'], outcome=result['outcome'],
+                           duration_s=result['duration_s'], chunk_gaps_s=gaps)
                 append(folder / 'client.jsonl', row)
 
             trace = arrivals(scenario, seed)
@@ -185,7 +181,8 @@ async def main(smoke=False):
                 'aiohttp': aiohttp.__version__, 'logical_cpus': os.cpu_count(),
                 'memory_bytes': psutil.virtual_memory().total,
                 'source_sha256': {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
-                                  for p in [ROOT / 'src/services.py', Path(__file__).resolve(),
+                                  for p in [ROOT / 'src/services.py', ROOT / 'src/synthetic.py',
+                                            ROOT / 'src/lab.py', Path(__file__).resolve(),
                                             ROOT / 'experiments/analyze.py']}}
     path = destination / 'manifest.json'
     if path.exists():
@@ -198,7 +195,10 @@ async def main(smoke=False):
         order = [('steady', 1, 1234)]
     (destination / 'order.json').write_text(json.dumps(order))
     for index, (scenario, replicas, seed) in enumerate(order):
-        await trial(destination / f'{index:02d}-{scenario}-n{replicas}-s{seed}', scenario, replicas, seed)
+        folder = destination / f'{index:02d}-{scenario}-n{replicas}-s{seed}'
+        await trial(folder, scenario, replicas, seed)
+        if smoke:
+            verify_smoke(folder)
 
 
 if __name__ == '__main__':

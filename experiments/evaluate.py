@@ -1,7 +1,9 @@
 """Validate trace pairing and recompute results from compressed client and Pod records."""
 import argparse
 import gzip
+import itertools
 import json
+import math
 from collections import Counter
 from pathlib import Path
 from statistics import mean
@@ -38,6 +40,16 @@ def metrics(trial):
         raise ValueError('Missing or duplicated request ID')
     if not samples or not all(0 < s['ready'] <= 4 for s in samples):
         raise ValueError('Invalid Ready replica trace')
+    if not (math.isfinite(elapsed) and elapsed > 0 and 0 <= samples[0]['t']
+            and samples[-1]['t'] <= elapsed
+            and all(a['t'] < b['t'] for a, b in itertools.pairwise(samples))):
+        raise ValueError('Invalid sample times')
+    for row in rows:
+        if row['outcome'] == 'success' and not (
+            row['first_s'] is not None and 0 <= row['first_s'] <= row['duration_s']
+            and math.isfinite(row['duration_s'])
+        ):
+            raise ValueError('Invalid completed stream timing')
     stats = summarize(rows, elapsed)
     outcomes = Counter(r['outcome'] for r in rows)
     stats['error_fraction'] = 1 - (stats['success'] + outcomes['cancelled']) / len(rows)

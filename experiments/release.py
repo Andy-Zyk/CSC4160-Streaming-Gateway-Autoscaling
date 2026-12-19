@@ -45,28 +45,38 @@ def estimate(blocks, count):
     }
 
 
+def summarize_trials(trials, *, cloud=False):
+    """Keep only counts and durations as each trial is decompressed."""
+    seeds = set()
+    blocks = defaultdict(list)
+    requests = count = total = 0
+    for trial in trials:
+        total += 1
+        seeds.add(trial["seed"])
+        requests += len(trial["rows"])
+        if cloud:
+            blocks[trial["scenario"], trial["seed"]].append(trial["elapsed_s"])
+            count += sum(map(timely, trial["rows"]))
+    if not total:
+        raise ValueError("Missing measurements")
+    row = {"trials": total, "requests": requests, "seeds": sorted(seeds)}
+    if cloud:
+        row["ec2_workload_only"] = estimate(blocks.values(), count)
+    return row
+
+
 def inventory():
     groups = {}
     for name in STUDIES:
         folder = ROOT / "results" / name
-        model = name in ("p2/model", "p2/repeat")
-        if model:
+        if name in ("p2/model", "p2/repeat"):
             trials = json.loads((folder / "trials.json").read_text())["runs"]
         else:
-            trials = [read(p) for p in sorted(folder.glob("*.json.gz"))]
-        if not trials:
-            raise ValueError(f"Missing measurements in {name}")
-        row = groups[name] = {
-            "trials": len(trials),
-            "requests": sum(len(t["rows"]) for t in trials),
-            "seeds": sorted({t["seed"] for t in trials}),
-        }
-        if name.startswith(("paired/A", "p2/cross/")):
-            blocks = defaultdict(list)
-            for trial in trials:
-                blocks[trial["scenario"], trial["seed"]].append(trial["elapsed_s"])
-            count = sum(timely(r) for t in trials for r in t["rows"])
-            row["ec2_workload_only"] = estimate(blocks.values(), count)
+            trials = (read(p) for p in sorted(folder.glob("*.json.gz")))
+        try:
+            groups[name] = summarize_trials(trials, cloud=name.startswith(("paired/A", "p2/cross/")))
+        except ValueError as exc:
+            raise ValueError(f"Invalid study {name}: {exc}") from exc
 
     recordings = {}
     for preset in ("limited", "recovery", "drain"):

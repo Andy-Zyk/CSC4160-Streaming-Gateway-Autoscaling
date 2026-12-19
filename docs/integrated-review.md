@@ -29,6 +29,8 @@ Run `uv run --locked python -m experiments.console`. At [the panel](http://127.0
 
 Live traffic uses seed 4700. Follow the [lab setup](../README.md) and rebuild with `./lab.sh study-up` before starting a fresh run. The timeline pauses the view only. **Stop arrivals** drains accepted requests. The scale-in preset admits a single batch and completes on its own. Losing the feed leaves the last observation marked disconnected. Replays require an explicit selection. The [queue notes](queue-study.md) describe isolation and the older archive.
 
+Use **Inspect a lane** to jump to the first observed scaling and startup events. With **Confirmed / FIFO** in the recovery recording, the controller requests four Pods at 15.54 s and detects new capacity at 17.97 s. The 18.46 s sample contains the first assignment to a new Pod. The per-Pod list gives the actual dispatch time, which can precede that observation. A disabled jump means no matching sample was recorded. The queue charts leave gaps for incomplete measurements.
+
 ## Fixed fleet cost
 
 The [launcher](../deploy/aws/lab.py) uses historical assumptions of $0.0418 per instance-hour, $0.005 per public IPv4-hour and $0.08 per GB-month for 20 GB per node over 720 hours. Two nodes together cost about $0.09804 per modeled hour. For each seed and workload, the lanes start together, so the estimate counts only the longest elapsed lane through drain. The denominator sums timely completions across those same lanes.
@@ -44,8 +46,6 @@ These workload windows exclude boot, idle gaps, failed launches, cleanup, storag
 
 ## Offline checks
 
-The changes form a stacked series. Integrate PRs #1, #2, #3 and #4 in that order. Before each merge, check that its base contains the previous PR and its diff contains only the intended work. Merge commits retain the stack's ancestry. If an earlier PR was squash-merged, rebase its successor onto the merged base and recheck the diff before continuing.
-
 ```bash
 uv sync --locked
 uv run --locked python -m pytest -q
@@ -53,4 +53,4 @@ uv run --locked python -m experiments.verify
 uv run --locked python -m experiments.release
 ```
 
-The last command prints the inventory without changing the archive. The verifier compares summaries and the inventory, validates both recorded workloads against their manifests, checks the final scale-in counts and matches file hashes. Text hashes use LF line endings. Pilots, interactive traffic, diagnostics and both video captures are excluded. Hashes identify the review files. They cannot judge presentation quality or certify submission.
+The last command prints the inventory without changing the archive. It decompresses one trial at a time. The verifier compares summaries and the inventory, checks both Windows loopback groups against their paired schedules, validates the recorded workloads against their manifests, checks the final scale-in counts and matches file hashes. Text hashes use LF line endings. Pilots, interactive traffic, diagnostics and both video captures are excluded. Hashes identify the review files. They cannot judge presentation quality or certify submission.
