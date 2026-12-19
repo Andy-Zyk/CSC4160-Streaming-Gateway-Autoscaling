@@ -54,9 +54,14 @@ SEEDS = {
 }
 
 
+def _sha256(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
 def fingerprint():
     return {
-        p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+        p.name: _sha256(p)
         for p in sorted(Path(__file__).parent.glob("*.py"))
     }
 
@@ -129,7 +134,7 @@ async def run(args, stop=None):
                     (out / "interrupted").touch()
                     return
     hashes = {
-        p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(out.glob("*.json.gz"))
+        p.name: _sha256(p) for p in sorted(out.glob("*.json.gz"))
     }
     (out / "checksums.json").write_text(json.dumps(hashes, indent=2) + "\n")
 

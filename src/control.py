@@ -1,5 +1,6 @@
 """Observe live gateway metrics, reconcile replica targets and expose decisions."""
 import asyncio
+import math
 import time
 from statistics import median
 
@@ -103,14 +104,19 @@ async def watch(cluster, lane, origin, duration=float('inf'), *, dispatch=None, 
         await asyncio.sleep(.48)
 
 
+def _escape_label(value):
+    return str(value).replace('\\', '\\\\').replace('\n', '\\n').replace('"', '\\"')
+
+
 async def expose(request):
     lines = []
     for lane, sample in LIVE.items():
+        lane_label = _escape_label(lane)
         for key, value in sample.items():
-            if isinstance(value, (int, float)):
-                lines.append(f'lab_{key}{{lane="{lane}"}} {value}')
-        reason = sample['reason']
-        lines.append(f'lab_action{{lane="{lane}",reason="{reason}"}} 1')
+            if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value):
+                lines.append(f'lab_{key}{{lane="{lane_label}"}} {value}')
+        reason = _escape_label(sample['reason'])
+        lines.append(f'lab_action{{lane="{lane_label}",reason="{reason}"}} 1')
     return web.Response(text='\n'.join(lines) + '\n')
 
 

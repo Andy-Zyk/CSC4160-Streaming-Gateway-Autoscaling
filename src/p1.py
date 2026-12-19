@@ -117,9 +117,10 @@ async def run(batch, output):
                                 strategy=cell.strategy,
                             )
                         )
-    hashes = {
-        p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(output.glob("*.json.gz"))
-    }
+    hashes = {}
+    for p in sorted(output.glob("*.json.gz")):
+        with p.open("rb") as stream:
+            hashes[p.name] = hashlib.file_digest(stream, "sha256").hexdigest()
     (output / "checksums.json").write_text(json.dumps(hashes, indent=2) + "\n")
 
 

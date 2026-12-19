@@ -3,6 +3,7 @@
 import argparse
 import asyncio
 import json
+import math
 import signal
 import sys
 from collections import deque
@@ -32,12 +33,33 @@ else:
         return peak // 1024 if sys.platform == 'darwin' else peak
 
 
-def emit(records, path, row):
+def emit(records, path, row, handle=None):
     if records is not None:
         records.append(row)
+    if handle is not None or path:
+        line = json.dumps(row) + '\n'
+        if handle is not None:
+            handle.write(line)
+            handle.flush()
+        else:
+            with Path(path).open('a', encoding='utf-8') as output:
+                output.write(line)
+
+
+def attach_log(app, path):
+    """Open a JSONL log once per server lifecycle instead of per request."""
+    holder = [None]
     if path:
-        with Path(path).open('a') as output:
-            output.write(json.dumps(row) + '\n')
+        async def log_ctx(app):
+            with Path(path).open('a', encoding='utf-8') as handle:
+                holder[0] = handle
+                try:
+                    yield
+                finally:
+                    holder[0] = None
+
+        app.cleanup_ctx.append(log_ctx)
+    return holder
 
 
 def make_upstream(capacity=64, first_delay=.04, gap=.04, records=None, log=None):
@@ -61,6 +83,7 @@ def make_upstream(capacity=64, first_delay=.04, gap=.04, records=None, log=None)
         return web.json_response(state)
     state = {'active': 0, 'outstanding': 0, 'capacity': capacity}
     app = web.Application()
+    log_handle = attach_log(app, log)
 
     async def stream(request):
         arrival = time.perf_counter()
@@ -99,7 +122,7 @@ def make_upstream(capacity=64, first_delay=.04, gap=.04, records=None, log=None)
                     available.notify(1)
             state['outstanding'] -= 1
             row['total_s'] = time.perf_counter() - arrival
-            emit(records, log, row)
+            emit(records, log, row, log_handle[0])
 
     async def metrics(request):
         return web.json_response(state)
@@ -130,6 +153,7 @@ def make_gateway(upstream, active_limit=4, queue_limit=64, records=None, log=Non
             yield
 
     app.cleanup_ctx.append(lifecycle)
+    gw_log = attach_log(app, log)
 
     async def stream(request):
         arrival = time.perf_counter()
@@ -151,7 +175,7 @@ def make_gateway(upstream, active_limit=4, queue_limit=64, records=None, log=Non
             state['rejected'] += 1
             row['outcome'] = 'rejected'
             row['total_s'] = time.perf_counter() - arrival
-            emit(records, log, row)
+            emit(records, log, row, gw_log[0])
             return web.Response(status=503, text='Gateway admission limit reached')
         state['outstanding'] += 1
         acquired = False
@@ -219,7 +243,7 @@ def make_gateway(upstream, active_limit=4, queue_limit=64, records=None, log=Non
             row['service_s'] = None if dispatch is None else end - dispatch
             recent.append((end, row))
             state['completed'] += int(row['outcome'] == 'success')
-            emit(records, log, row)
+            emit(records, log, row, gw_log[0])
 
     def snapshot():
         now = time.perf_counter()
@@ -243,7 +267,12 @@ def make_gateway(upstream, active_limit=4, queue_limit=64, records=None, log=Non
         return web.json_response(snapshot())
 
     async def prometheus(request):
-        return web.Response(text=''.join(f'gateway_{k} {v}\n' for k, v in snapshot().items()))
+        lines = (
+            f'gateway_{k} {v}\n'
+            for k, v in snapshot().items()
+            if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+        )
+        return web.Response(text=''.join(lines))
 
     app.router.add_get('/prometheus', prometheus)
     if model:

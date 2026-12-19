@@ -144,3 +144,18 @@ def test_never_exceeds_four_replicas_and_preserves_scale_in():
     assert decide(p, 3, ready=4) == (4, "steady")
     assert decide(p, 5, ready=4, outstanding=1) == (4, "stabilize")
     assert decide(p, 12, ready=4, outstanding=1) == (1, "drain")
+
+
+def test_min_gain_filters_small_goodput_jitter():
+    with pytest.raises(ValueError, match="non-negative"):
+        AgeAwarePolicy(min_gain=-0.1)
+    p = AgeAwarePolicy(min_gain=0.5)
+    assert decide(p, 2) == (1, "hold")
+    assert decide(p, 2.5) == (2, "age-probe")
+    decide(p, 5.5, USED)
+    assert decide(p, 7.6, replace(USED, goodput=1.4, arrivals=60)) == (2, "probe-flat")
+    p2 = AgeAwarePolicy(min_gain=0.5)
+    assert decide(p2, 2) == (1, "hold")
+    assert decide(p2, 2.5) == (2, "age-probe")
+    decide(p2, 5.5, USED)
+    assert decide(p2, 7.6, replace(USED, goodput=1.6, arrivals=60)) == (4, "probe-gain")

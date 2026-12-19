@@ -59,8 +59,9 @@ def replay(preset):
         index = json.loads((folder / "checksums.json").read_text())
         for name, digest in index.items():
             path = folder / name
-            if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
-                raise ValueError(f"Changed recording: {name}")
+            with path.open("rb") as stream:
+                if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
+                    raise ValueError(f"Changed recording: {name}")
             trial = read(path)
             rows = trial["rows"]
             lane = trial["lane"]
@@ -161,6 +162,7 @@ class Panel:
                 *command,
                 stdout=asyncio.subprocess.PIPE,
                 stdin=asyncio.subprocess.PIPE if drain else None,
+                limit=1024 * 1024,
             )
             if drain:
                 proc.stdin.write(Path(__file__).with_name("drain.py").read_bytes())
@@ -196,11 +198,13 @@ class Panel:
                     await stop_arrivals(data["run"])
                 await reap(proc)
             self.version += 1
-            directory = ROOT / "results" / "console"
-            directory.mkdir(exist_ok=True, parents=True)
-            (directory / (data["run"] + ".json")).write_text(
-                json.dumps(data, allow_nan=False)
-            )
+            if data.get("run"):
+                directory = ROOT / "results" / "console"
+                directory.mkdir(exist_ok=True, parents=True)
+                target = directory / (data["run"] + ".json")
+                tmp = target.with_suffix(".tmp")
+                tmp.write_text(json.dumps(data, allow_nan=False), encoding="utf-8")
+                tmp.replace(target)
 
     async def control(self, request):
         if (
@@ -253,7 +257,7 @@ class Panel:
                     event = dict(self.state, events=self.state["events"][cursor:])
                     cursor = len(self.state["events"])
                     await response.write(
-                        ("data: " + json.dumps(event) + "\n\n").encode()
+                        ("data: " + json.dumps(event, allow_nan=False) + "\n\n").encode()
                     )
                 await asyncio.sleep(0.25)
                 if not request.transport or request.transport.is_closing():
@@ -265,6 +269,7 @@ class Panel:
     async def download(self, request):
         return web.json_response(
             self.state,
+            dumps=lambda value: json.dumps(value, allow_nan=False),
             headers={"Content-Disposition": 'attachment; filename="study-events.json"'},
         )
 

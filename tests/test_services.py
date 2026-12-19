@@ -114,3 +114,22 @@ async def test_first_content_visible_before_completion_and_expires():
                     snapshot = await response.json()
                 assert snapshot['fresh_count'] == 0
                 assert snapshot['fresh_max'] == 0
+
+
+async def test_persistent_log_writer_and_prometheus_filtering(tmp_path):
+    up_log = tmp_path / 'upstream.jsonl'
+    gw_log = tmp_path / 'gateway.jsonl'
+    async with TestServer(make_upstream(first_delay=.01, gap=.005, log=up_log)) as upstream:
+        async with TestServer(make_gateway(str(upstream.make_url('/')), log=gw_log)) as gateway:
+            async with ClientSession() as client:
+                for i in range(2):
+                    async with client.get(gateway.make_url(f'/stream?rid=log-{i}')) as response:
+                        assert 'event: done' in await response.text()
+                async with client.get(gateway.make_url('/prometheus')) as response:
+                    text = await response.text()
+                    assert 'gateway_completed 2' in text
+                    assert 'True' not in text and 'False' not in text and 'nan' not in text.lower()
+    for path in (up_log, gw_log):
+        rows = [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines()]
+        assert [r['rid'] for r in rows] == ['log-0', 'log-1']
+        assert all(r['outcome'] == 'success' for r in rows)

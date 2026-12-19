@@ -91,7 +91,8 @@ class Lab:
             [sys.executable, "deploy/render.py"],
             env=dict(os.environ, STUDY_ENV="aws", STUDY_IMAGE=image, FOLLOWUP="0"),
         )
-        digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+        with archive.open("rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
         if k3s_binary:
             with k3s_binary.open("rb") as stream:
                 if hashlib.file_digest(stream, "sha256").hexdigest() != K3S_AMD64:
@@ -264,11 +265,11 @@ class Lab:
                     else:
                         stream.extract(member, self.path.parent, filter="data")
             for name, expected in json.loads((dest / "checksums.json").read_text()).items():
-                if (
-                    Path(name).name != name
-                    or hashlib.sha256((dest / name).read_bytes()).hexdigest() != expected
-                ):
+                if Path(name).name != name:
                     raise ValueError("Invalid measurement checksum")
+                with (dest / name).open("rb") as stream:
+                    if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
+                        raise ValueError("Invalid measurement checksum")
             print("Verified", batch, len(list(dest.glob("*.gz"))), "trials")
         discovered = self.ec.describe_instances(InstanceIds=list(self.state["nodes"].values()))
         instances = {i["InstanceId"]: i for r in discovered["Reservations"] for i in r["Instances"]}

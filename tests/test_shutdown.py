@@ -64,3 +64,27 @@ async def test_equal_clock_samples_skip_cpu_rate(monkeypatch):
     _, sample = await anext(samples)
     await samples.aclose()
     assert sample["cpu"] == 0
+
+
+async def test_prometheus_expose_skips_bool_and_nonfinite_and_escapes_labels(monkeypatch):
+    monkeypatch.setattr(
+        control,
+        "LIVE",
+        {
+            'lane"1': {
+                "ready": 2,
+                "cpu": 0.25,
+                "final": True,
+                "bad": float("nan"),
+                "inf": float("inf"),
+                "reason": 'probe "x"\nnext',
+            }
+        },
+    )
+    response = await control.expose(None)
+    text = response.text
+    assert 'lab_ready{lane="lane\\"1"} 2' in text
+    assert 'lab_cpu{lane="lane\\"1"} 0.25' in text
+    assert "lab_final" not in text
+    assert "lab_bad" not in text and "lab_inf" not in text
+    assert 'lab_action{lane="lane\\"1",reason="probe \\"x\\"\\nnext"} 1' in text

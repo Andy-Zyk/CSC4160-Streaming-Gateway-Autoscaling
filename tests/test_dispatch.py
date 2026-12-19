@@ -116,3 +116,11 @@ async def test_first_content_includes_ingress_wait():
         assert detail["chunks"] == list(range(5)) and detail["end_event"]
         assert detail["gateway_wait_s"] >= 0
         assert r["outcome"] == "success"
+
+
+def test_goodput_rejects_non_positive_window():
+    d = Dispatcher("fixed", "fifo")
+    with pytest.raises(ValueError, match="positive"):
+        d.goodput(1.0, 0)
+    with pytest.raises(ValueError, match="positive"):
+        d.goodput(1.0, -2.0)
