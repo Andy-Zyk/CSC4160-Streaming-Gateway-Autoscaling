@@ -121,6 +121,45 @@
       border-top: 1px solid #dae1e7;
       margin-top: 12px;
     }
+    #moments:not([hidden]) {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px 20px;
+      align-items: center;
+      margin-top: 12px;
+    }
+    #moments label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+    #milestones {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    #milestones button {
+      text-align: left;
+      font-size: 0.88rem;
+      line-height: 1.35;
+      font-weight: 500;
+      padding: 8px 12px;
+    }
+    #milestones strong {
+      display: block;
+      font-size: 1.08rem;
+    }
+    #milestones button:enabled:hover,
+    #milestones button[aria-current="true"] {
+      color: #173d6f;
+      background: #edf3fa;
+      border-color: #476d9c;
+    }
+    #signal {
+      grid-column: 1 / -1;
+      font-size: 0.93rem;
+    }
     input[type="range"],
     progress {
       min-width: 0;
@@ -217,6 +256,9 @@
       padding: 20px 0 40px;
     }
     @container (width < 830px) {
+      #moments:not([hidden]) {
+        grid-template-columns: 1fr;
+      }
       .grid {
         grid-template-columns: 1fr;
         gap: 0;
@@ -230,6 +272,9 @@
       }
     }
     @container (width < 530px) {
+      #milestones {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
       .controls {
         gap: 8px;
       }
@@ -284,6 +329,19 @@
         <label for="seek">Timeline</label>
         <input type="range" id="seek" min="0" max="0" step="0.01" value="0" disabled />
         <output id="clock" for="seek">0.00 s</output>
+      </div>
+      <div id="moments" hidden>
+        <div>
+          <label for="lane">Inspect a lane</label>
+          <select id="lane"></select>
+        </div>
+        <div id="milestones" role="group" aria-label="Jump to an observed sample">
+          <button>First scale-out<strong>–</strong></button>
+          <button>New Pod Ready<strong>–</strong></button>
+          <button>First use seen<strong>–</strong></button>
+          <button>First scale-in<strong>–</strong></button>
+        </div>
+        <p id="signal"></p>
       </div>
       <p id="message" role="alert"></p>
     </section>
@@ -360,6 +418,8 @@
         "confirmed-fixed-fifo",
       ];
     const names = ["Adaptive / Pod", "Adaptive / FIFO", "Confirmed / Pod", "Confirmed / FIFO"];
+    lanes.forEach((lane, i) => el("lane").add(new Option(names[i], lane)));
+    el("lane").value = "confirmed-fixed-fifo";
     const detail = {
       limited: "11 to 25 requests/s. The provider keeps four slots.",
       recovery: "12 to 33 to 4 requests/s. The limit lifts at 15 s.",
@@ -399,7 +459,51 @@
           ? " · Scale in"
           : " · Max 68 outstanding requests per lane · Seed " + (meta.seed ?? 4700));
     }
-    function plot(id, rows, max, duration) {
+    const completeSample = (s) => s.ready > 0 && s.observed === s.ready;
+    function showMoments(t) {
+      const rows = events.filter((e) => e.lane === el("lane").value && !e.final);
+      const out = rows.find((s) => s.target > s.desired);
+      const initial = new Set(out?.ready_pods);
+      const after = out ? rows.filter((s) => s.t >= out.t) : [];
+      const ready = after.find((s) => s.ready_pods.some((p) => !initial.has(p)));
+      const assigned = after.find((s) =>
+        Object.entries(s.first_use_s ?? {}).some(
+          ([pod, time]) => !initial.has(pod) && time >= out.t && time <= s.t,
+        ),
+      );
+      const down = rows.find((s) => s.target < s.desired);
+      [out, ready, assigned, down].forEach((sample, i) => {
+        const button = el("milestones").children[i];
+        button.disabled = !sample;
+        button.querySelector("strong").textContent = sample ? sample.t.toFixed(2) + " s" : "–";
+        button.setAttribute("aria-current", String(sample?.t === t));
+        button.onclick = sample ? () => pause(sample.t) : null;
+      });
+      const s = rows.findLast((r) => r.t <= t);
+      const signal = el("signal");
+      if (!s || !completeSample(s)) {
+        signal.textContent = s ? "Incomplete Pod measurements at this sample." : "No sample yet.";
+        return;
+      }
+      const ms = (v) => (v ? Math.round(v * 1000) + " ms" : "–");
+      signal.textContent = [
+        s.t.toFixed(2) + " s · " + s.reason,
+        s.desired + " → " + s.target + " requested",
+        s.ready + " Ready",
+        "Recent max " + ms(s.fresh_max) + " (" + s.fresh_count + " samples)",
+        "4 s median " + ms(s.upstream),
+      ].join(" · ");
+    }
+    function plot(id, rows, max, duration, cursorS) {
+      const X = (v) => 42 + (438 * v) / duration,
+        Y = (v) => 135 - (v / max) * 115;
+      // Replays have fixed axes and a complete trace. Only the cursor moves.
+      const marker = el(id).querySelector("line");
+      if (viewingReplay() && marker && el(id).dataset.source === String(sourceId)) {
+        marker.setAttribute("x1", X(cursorS));
+        marker.setAttribute("x2", X(cursorS));
+        return;
+      }
       function svgElement(tag, attrs, text) {
         const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
         for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
@@ -407,23 +511,37 @@
         return node;
       }
       const svg = svgElement("svg", { role: "img", class: "chart", viewBox: "0 0 500 168" });
-      svg.append(svgElement("title", {}, "Oldest waiting time in seconds, local queue versus FIFO"));
-      const X = (v) => 42 + (438 * v) / duration,
-        Y = (v) => 135 - (v / max) * 115;
+      svg.append(
+        svgElement("title", {}, "Oldest waiting time in seconds, local queue versus FIFO"),
+      );
       for (const v of [0, max / 2, max]) {
         svg.append(svgElement("path", { stroke: "#d6dfe6", d: "M42 " + Y(v) + "H480" }));
         svg.append(
-          svgElement("text", { fill: "#526478", x: 34, y: Y(v) + 5, "text-anchor": "end" }, v + "s"),
+          svgElement(
+            "text",
+            { fill: "#526478", x: 34, y: Y(v) + 5, "text-anchor": "end" },
+            v + "s",
+          ),
         );
       }
       for (let i = 0; i <= 4; i++) {
         const seconds = (duration * i) / 4;
         svg.append(
-          svgElement("text", { x: X(seconds), y: 160, "text-anchor": "middle", fill: "#526478" }, seconds.toFixed(0) + "s"),
+          svgElement(
+            "text",
+            { x: X(seconds), y: 160, "text-anchor": "middle", fill: "#526478" },
+            seconds.toFixed(0) + "s",
+          ),
         );
       }
       rows.forEach((r, i) => {
-        const d = r.map((p, j) => (j ? "L" : "M") + X(p.t) + " " + Y(p.oldest_s)).join(" ");
+        const d = r
+          .map((p, j) => {
+            if (!completeSample(p)) return "";
+            const command = j && completeSample(r[j - 1]) ? "L" : "M";
+            return command + X(p.t) + " " + Y(p.oldest_s);
+          })
+          .join(" ");
         if (d)
           svg.append(
             svgElement("path", {
@@ -435,7 +553,20 @@
             }),
           );
       });
+      if (rows.some((r) => r.length)) {
+        svg.append(
+          svgElement("line", {
+            x1: X(cursorS),
+            x2: X(cursorS),
+            y1: 15,
+            y2: 135,
+            stroke: "#667586",
+            "stroke-dasharray": "3 4",
+          }),
+        );
+      }
       el(id).replaceChildren(svg);
+      el(id).dataset.source = String(sourceId);
     }
     function phase(preset, t) {
       if (preset === "drain") return "Scale in";
@@ -448,13 +579,16 @@
       const durationS = Math.max(0, ...events.map((e) => e.t ?? e.scale_to_drained_s));
       const t = cursor === null ? durationS : Math.min(cursor, durationS);
       const visible = events.filter((e) => (e.t ?? e.scale_to_drained_s) <= t);
-      el("seek").max = durationS;
-      el("seek").value = t;
+      const end = Math.ceil(durationS * 100) / 100;
+      el("seek").max = end;
+      el("seek").value = t === durationS ? end : t;
       el("seek").disabled = !durationS;
       el("clock").textContent = t.toFixed(2) + " s";
       const drain = (meta.preset || el("preset").value) === "drain";
       el("drain").hidden = !drain;
       el("comparison").hidden = drain;
+      el("moments").hidden = drain || !events.length;
+      if (!el("moments").hidden) showMoments(t);
       el("run").textContent = meta.run
         ? meta.run +
           " · " +
@@ -519,12 +653,12 @@
           ? [
               s.target,
               s.ready,
-              drained || s.observed < s.ready
+              drained || !completeSample(s)
                 ? "–"
                 : Object.values(s.pod_active).filter((v) => v > 0).length,
-              drained ? 0 : s.observed < s.ready ? "–" : s.queued,
-              drained || s.observed < s.ready ? "–" : s.oldest_s.toFixed(2) + " s",
-              s.upstream ? Math.round(s.upstream * 1000) + " ms" : "–",
+              drained ? 0 : !completeSample(s) ? "–" : s.queued,
+              drained || !completeSample(s) ? "–" : s.oldest_s.toFixed(2) + " s",
+              completeSample(s) && s.upstream ? Math.round(s.upstream * 1000) + " ms" : "–",
               end.timely + " / " + end.offered,
               end.rejected,
             ]
@@ -537,13 +671,24 @@
         });
         el("matrix").append(row);
       }
+      const chartRows = viewingReplay()
+        ? lanes.map((lane) => events.filter((e) => e.lane === lane && !e.final))
+        : series;
       const max = Math.max(
         2,
-        Math.ceil(Math.max(0, ...series.flat().map((x) => x.oldest_s)) / 2) * 2,
+        Math.ceil(
+          Math.max(
+            0,
+            ...chartRows
+              .flat()
+              .filter(completeSample)
+              .map((x) => x.oldest_s),
+          ) / 2,
+        ) * 2,
       );
-      const duration = Math.max(25, Math.ceil(t / 5) * 5);
-      plot("age", series.slice(0, 2), max, duration);
-      plot("confirm", series.slice(2), max, duration);
+      const duration = Math.max(25, Math.ceil(durationS / 5) * 5);
+      plot("age", chartRows.slice(0, 2), max, duration, t);
+      plot("confirm", chartRows.slice(2), max, duration, t);
       const seen = {},
         changes = [];
       for (const e of visible) {
@@ -654,9 +799,10 @@
     el("start").onclick = () => control(el("preset").value);
     el("stop").onclick = () => control("stop");
     el("source").onchange = source;
+    el("lane").onchange = draw;
     el("seek").oninput = () => pause(Number(el("seek").value));
     el("pause").onclick = () => {
-      if (!paused) return pause(Number(el("seek").value));
+      if (!paused) return pause(cursor ?? Number(el("seek").value));
       paused = false;
       if (viewingReplay()) {
         if (cursor === null || cursor >= Number(el("seek").max) - 0.005) cursor = 0;

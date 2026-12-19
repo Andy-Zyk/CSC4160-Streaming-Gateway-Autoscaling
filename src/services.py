@@ -14,8 +14,10 @@ from aiohttp import ClientError, ClientSession, ClientTimeout, TCPConnector, web
 
 if __package__:
     from .chat_stream import ChatStream
+    from .synthetic import SyntheticStream
 else:
     from chat_stream import ChatStream
+    from synthetic import SyntheticStream
 
 if sys.platform == 'win32':
     import psutil
@@ -173,7 +175,7 @@ def make_gateway(upstream, active_limit=4, queue_limit=64, records=None, log=Non
                     return web.Response(status=502, headers={
                         'X-Upstream-Status': str(upstream_response.status),
                         'X-Gateway-Queue-S': str(row['queue_s'])})
-                if model and upstream_response.content_type != 'text/event-stream':
+                if upstream_response.content_type != 'text/event-stream':
                     row['outcome'] = 'invalid_content_type'
                     return web.Response(status=502)
                 response = web.StreamResponse(headers={
@@ -181,11 +183,9 @@ def make_gateway(upstream, active_limit=4, queue_limit=64, records=None, log=Non
                     'X-Gateway-Queue-S': str(row['queue_s'])})
                 await response.prepare(request)
                 previous = None
-                chat = ChatStream() if model else None
+                parser = ChatStream() if model else SyntheticStream()
                 async for chunk in upstream_response.content:
-                    content = (chat.feed(chunk) if chat else
-                               chunk.startswith(b'data: ') and b'"index"' in chunk)
-                    if content:
+                    if parser.feed(chunk):
                         now = time.perf_counter()
                         if previous is None:
                             row['upstream_first_s'] = now - dispatch
@@ -195,10 +195,10 @@ def make_gateway(upstream, active_limit=4, queue_limit=64, records=None, log=Non
                         previous = now
                     await response.write(chunk)
                 await response.write_eof()
-                if chat:
-                    row.update(chat.summary())
+                if model:
+                    row.update(parser.summary())
                 else:
-                    row['outcome'] = 'success'
+                    row['outcome'] = parser.outcome
                 return response
         except asyncio.CancelledError:
             raise
@@ -231,7 +231,8 @@ def make_gateway(upstream, active_limit=4, queue_limit=64, records=None, log=Non
                       oldest_wait_s=now-min(waiting_since.values(), default=now),
                       fresh_count=len(fresh), fresh_max=max(fresh, default=0),
                       peak_rss_kib=peak_rss_kib(),
-                      throttled=sum(r['outcome'] == 'throttled' for _, r in recent))
+                      throttled=sum(r['outcome'] == 'throttled' for _, r in recent),
+                      incomplete_4s=sum(r['outcome'] in ('truncated', 'incomplete') for _, r in recent))
         for key, field in [('queue', 'queue_s'), ('upstream', 'upstream_first_s'),
                            ('gap', 'gap_s')]:
             samples = [r[field] for _, r in recent if r.get(field) is not None]

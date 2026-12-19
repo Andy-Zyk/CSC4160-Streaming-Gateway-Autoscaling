@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 
 from experiments.diagnostics import evaluate as diagnostics
+from experiments.evaluate import evaluate as evaluate_trials
 from experiments.evaluate import read
 from experiments.fairness import evaluate
 from experiments.p1 import evaluate as evaluate_p1
@@ -22,6 +23,26 @@ def check(path, actual):
     expected = json.loads(path.read_text())
     if actual != expected:
         raise ValueError(f"Cannot reproduce {path}")
+
+
+def verify_windows(folder):
+    """The two loopback workloads must retain exactly the published paired design."""
+    scenario = folder.name
+    seeds = list(range(4301, 4306))
+    lanes = ["guard", "adaptive", "confirmed"]
+    manifest = json.loads((folder / "manifest.json").read_text())
+    if (
+        manifest.get("backend") != "loopback-prestarted"
+        or manifest.get("platform") != "win32"
+        or manifest.get("scenarios") != [scenario]
+        or manifest.get("seeds") != seeds
+        or manifest.get("lanes") != lanes
+    ):
+        raise ValueError(f"Unexpected Windows trial design in {folder}")
+    expected = {f"{scenario}-{seed}-{lane}.json.gz" for seed in seeds for lane in lanes}
+    if expected != {p.name for p in folder.glob("*.json.gz")}:
+        raise ValueError(f"Missing or extra Windows trial in {folder}")
+    return evaluate_trials(folder, seeds, [scenario], lanes)[scenario]["runs"]
 
 
 def reproduce():
@@ -46,6 +67,9 @@ def reproduce():
             )
             check(results / target.name, json.loads(target.read_text()))
             print("Verified", name, flush=True)
+    for scenario in ("mixed", "persistent"):
+        runs = verify_windows(results / "windows" / scenario)
+        print("Verified Windows", scenario, sum(map(len, runs.values())), flush=True)
     studies = results / "paired"
     fingerprint = None
     for batch in ("L1", "L2", "A1", "A2"):

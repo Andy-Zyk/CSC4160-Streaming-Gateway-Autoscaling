@@ -13,6 +13,7 @@ from aiohttp import ClientError, ClientSession, ClientTimeout, TCPConnector
 
 from src.cluster import Cluster
 from src.control import LIVE, metrics_server, watch
+from src.synthetic import SyntheticStream
 
 LANES = ('one', 'four', 'cpu', 'concurrency', 'guard', 'plus', 'sensitive')
 FOLLOWUP = ('guard', 'concurrency', 'adaptive')
@@ -43,12 +44,11 @@ def trace(scenario, seed):
     return events
 
 
-async def stream(session, url, rid, cancel=False, *, started=None, details=None):
+async def stream(session, url, rid, cancel=False, *, started=None, details=None, gaps=None):
     started = time.monotonic() if started is None else started
     first = previous = None
     gap = 0
-    chunks = []
-    done = False
+    parser = SyntheticStream()
     try:
         async with session.get(url + '/stream', params={'rid': rid}) as r:
             outcome = f'http_{r.status}'
@@ -59,27 +59,29 @@ async def stream(session, url, rid, cancel=False, *, started=None, details=None)
                 if 'X-Upstream-Status' in r.headers:
                     details['upstream_status'] = int(r.headers['X-Upstream-Status'])
             if r.status == 200:
+                if r.content_type != 'text/event-stream':
+                    return dict(outcome='invalid_content_type', first_s=None, gap_s=0,
+                                duration_s=time.monotonic() - started)
                 async for line in r.content:
-                    if line.startswith(b'event: done'):
-                        done = True
-                    if line.startswith(b'data: ') and b'"index"' in line:
+                    if parser.feed(line):
                         now = time.monotonic()
-                        chunks.append(json.loads(line[6:])['index'])
                         if first is None:
                             first = now - started
                             if details is not None:
                                 details['first_s'] = first
                         if previous is not None:
                             gap = max(gap, now - previous)
+                            if gaps is not None:
+                                gaps.append(now - previous)
                         previous = now
                         if cancel:
                             break
-                outcome = 'success' if done and chunks == list(range(5)) else 'truncated'
+                outcome = parser.outcome
                 if details is not None:
-                    details.update(chunks=chunks, end_event=done)
-                if cancel and chunks:
+                    details.update(chunks=parser.chunks, end_event=parser.done)
+                if cancel and parser.chunks:
                     outcome = 'cancelled'
-    except (ClientError, asyncio.TimeoutError) as error:
+    except (ClientError, asyncio.TimeoutError, ValueError) as error:
         outcome = type(error).__name__
     return dict(outcome=outcome, first_s=first, gap_s=gap,
                 duration_s=time.monotonic() - started)

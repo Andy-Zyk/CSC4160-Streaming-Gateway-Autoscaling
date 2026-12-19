@@ -8,7 +8,7 @@ Read the [five-page report](deliverables/integrated/124090902_Final_Report.pdf) 
 
 For course submission, use only the final-report PDF and demo MP4 in `deliverables/integrated/`. Its SRT provides optional captions. Files directly under `deliverables/` archive the earlier queue study.
 
-To inspect the recording, run `uv run --locked python -m experiments.console`, open the [local panel](http://127.0.0.1:14163/) and choose **Replay · recovery**. Seek to 19 s to see which Pods still hold old work. Replay needs neither Docker nor AWS.
+To inspect the recording, run `uv run --locked python -m experiments.console`, open the [local panel](http://127.0.0.1:14163/) and choose **Replay · recovery**. Select **Confirmed / FIFO** and jump to **First scale-out**. Compare the recent maximum with the four-second median. Use **New Pod Ready** and **First use seen** to follow the extra capacity. Seek to 19 s to see which Pods still hold old work. Replay needs neither Docker nor AWS.
 
 ![Five-run results and paired scale-out effects](results/overview.png)
 
@@ -149,7 +149,9 @@ uv run --locked python -m experiments.plot
 
 For new measurements use `./lab.sh run` for the original seven lanes, then `./lab.sh replicate` for the three-lane follow-up. Each command prints its output directory. Use the printed directory as `--input` and a new file as `--output` when running the analyzer. A short demonstration can use `./lab.sh run --seeds 5555 --scenarios burst`. Pass the same filters to the analyzer for partial experiments. To sample HPA and node utilization in another terminal, run `uv run python experiments/observe.py --container csc4160-lab --output /tmp/node-samples.jsonl` and interrupt it after the run.
 
-For a lightweight HTTP check outside Kubernetes, use `uv run python -m experiments.benchmark --smoke`. It launches separate local processes and reserves a fresh `results/smoke` directory.
+For a lightweight HTTP check outside Kubernetes, use `uv run --locked python -m experiments.benchmark --smoke`. It launches separate local processes, reserves a fresh `results/smoke` directory and checks that all 64 measured request IDs succeeded at the client, gateway and provider. A rerun requires a fresh directory. Preserve any previous capture first.
+
+The gateway, load generator and smoke test share a [synthetic SSE parser](src/synthetic.py). Each event carries one JSON data line. Delivery requires integer indices 0 through 4 in order and a single `done` event with an empty object. The parser timestamps complete events at the blank line. Malformed streams and missing terminators count as truncated, even on clean HTTP EOF. The gateway exposes the recent incomplete count as `gateway_incomplete_4s`. Historical trials retain their original timings and source fingerprints. The [model protocol](docs/p2-validation.md#definition-of-delivery) uses its own parser.
 
 ## Experimental design
 

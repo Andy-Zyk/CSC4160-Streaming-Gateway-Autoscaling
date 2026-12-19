@@ -1,5 +1,6 @@
 import asyncio
 import json
+import random
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -31,6 +32,16 @@ def test_factorial_design(batch, expected):
 def test_after_arrival_inversions_ignore_ties():
     rows = [{"arrival_order": i, "t": t} for i, t in enumerate([3, 1, 1, 2])]
     assert inversions(rows[::-1], lambda r: r["t"]) == 3
+
+
+def test_inversions_match_direct_count_for_shuffled_and_tied_samples():
+    rng = random.Random(4160)
+    for size in (0, 1, 2, 10, 100, 512):
+        times = [rng.randrange(17) for _ in range(size)]
+        rows = [{"arrival_order": i, "t": t} for i, t in enumerate(times)]
+        rng.shuffle(rows)
+        expected = sum(later < t for i, t in enumerate(times) for later in times[i + 1 :])
+        assert inversions(rows, lambda r: r["t"]) == expected
 
 
 def test_matched_contrasts_reject_wrong_order():
