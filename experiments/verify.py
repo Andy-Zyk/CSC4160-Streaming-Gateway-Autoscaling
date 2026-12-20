@@ -1,5 +1,6 @@
 """Offline verification of every published summary and its named inputs."""
 
+import argparse
 import json
 import os
 import subprocess
@@ -14,7 +15,7 @@ from experiments.fairness import evaluate
 from experiments.p1 import evaluate as evaluate_p1
 from experiments.p2 import rebuild
 from experiments.p2_explorer import render
-from experiments.release import INDEX, inventory
+from experiments.release import INDEX, MEDIA, inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -45,7 +46,7 @@ def verify_windows(folder):
     return evaluate_trials(folder, seeds, [scenario], lanes)[scenario]["runs"]
 
 
-def reproduce():
+def reproduce(media_dir=None):
     results = ROOT / "results"
     with tempfile.TemporaryDirectory() as tmp:
         for name in ("formal", "replication", "validation"):
@@ -109,10 +110,23 @@ def reproduce():
         print("Verified", path.relative_to(ROOT), flush=True)
     if (results / "p2/explorer.html").read_text(encoding="utf-8") != render(results, p2):
         raise ValueError("The offline P2 explorer has drifted from the measurements")
-    check(INDEX, inventory())
-    print("Verified review files, recordings, seed groups and workload estimates.")
+    expected = json.loads(INDEX.read_text(encoding="utf-8"))
+    if media_dir is None:
+        missing = set(MEDIA) - expected["sha256_lf_text"].keys()
+        if missing:
+            raise ValueError(f"Missing external media hashes in {INDEX}: {sorted(missing)}")
+        for name in MEDIA:
+            expected["sha256_lf_text"].pop(name)
+        print("External media skipped. Use --media-dir to verify the PDF, MP4 and SRT.")
+    if inventory(media_dir) != expected:
+        raise ValueError(f"Cannot reproduce {INDEX}")
+    if media_dir is not None:
+        print("Verified external PDF, MP4 and SRT.")
+    print("Verified recordings, seed groups and workload estimates.")
     print("All summaries match. Recovery pairs use identical arrivals.")
 
 
 if __name__ == "__main__":
-    reproduce()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--media-dir", type=Path, help="Directory containing the final PDF, MP4 and SRT")
+    reproduce(parser.parse_args().media_dir)

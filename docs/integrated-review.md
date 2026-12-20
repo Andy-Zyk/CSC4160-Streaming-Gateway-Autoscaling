@@ -1,6 +1,6 @@
 # Reading the experiments
 
-The [report](../deliverables/integrated/124090902_Final_Report.pdf) and [video](../deliverables/integrated/124090902_Demo.mp4) are review copies. The first three minutes show live tests and an archived queue comparison. The closing minute covers a capacity sweep and real text generation. [Subtitles](../deliverables/integrated/124090902_Demo.srt) match the synthetic English narration.
+The final report, demo and optional English captions are kept in the course folder. The first three minutes of the demo show live tests and an archived queue comparison. The closing minute covers a capacity sweep and real text generation.
 
 ## Trace a claim
 
@@ -53,4 +53,4 @@ uv run --locked python -m experiments.verify
 uv run --locked python -m experiments.release
 ```
 
-The last command prints the inventory without changing the archive. It decompresses one trial at a time. The verifier compares summaries and the inventory, checks both Windows loopback groups against their paired schedules, validates the recorded workloads against their manifests, checks the final scale-in counts and matches file hashes. Text hashes use LF line endings. Pilots, interactive traffic, diagnostics and both video captures are excluded. Hashes identify the review files. They cannot judge presentation quality or certify submission.
+The last command prints the inventory without changing the archive. It decompresses one trial at a time. The verifier compares summaries and the inventory, checks both Windows loopback groups against their paired schedules, validates the recorded workloads against their manifests, checks the final scale-in counts and matches file hashes. Text hashes use LF line endings. Pilots, interactive traffic, diagnostics and both video captures are excluded. The default check verifies repository files only. The inventory retains the recorded hashes of the three external files. To also check the PDF, MP4 and SRT, run `uv run --locked python -m experiments.verify --media-dir "/path/to/Final Project/output/Final_review"`.
