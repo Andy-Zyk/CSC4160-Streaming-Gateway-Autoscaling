@@ -1,5 +1,6 @@
 """Rebuild the submission inventory without cloud access or media dependencies."""
 
+import argparse
 import hashlib
 import json
 from collections import defaultdict
@@ -65,7 +66,10 @@ def summarize_trials(trials, *, cloud=False):
     return row
 
 
-def inventory():
+MEDIA = ("124090902_Final_Report.pdf", "124090902_Demo.mp4", "124090902_Demo.srt")
+
+
+def inventory(media_dir=None):
     groups = {}
     for name in STUDIES:
         folder = ROOT / "results" / name
@@ -105,15 +109,12 @@ def inventory():
                 raise ValueError("Replay disagrees with trial summary")
             finals[event["lane"]] = counts
         recordings[preset] = finals
-    files = [
-        "124090902_Final_Report.pdf",
-        "124090902_Demo.mp4",
-        "124090902_Demo.srt",
-        "recordings/drain.jsonl",
-    ]
+    files = {"recordings/drain.jsonl": RECORDINGS / "drain.jsonl"}
+    if media_dir is not None:
+        files.update({name: media_dir / name for name in MEDIA})
     hashes = {}
-    for name in files:
-        content = (PACKAGE / name).read_bytes()
+    for name, path in files.items():
+        content = path.read_bytes()
         if name.endswith((".srt", ".jsonl")):
             content = content.replace(b"\r\n", b"\n")
         hashes[name] = hashlib.sha256(content).hexdigest()
@@ -128,4 +129,6 @@ def inventory():
 
 
 if __name__ == "__main__":
-    print(json.dumps(inventory(), indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--media-dir", type=Path, help="Include external PDF, MP4 and SRT hashes")
+    print(json.dumps(inventory(parser.parse_args().media_dir), indent=2))

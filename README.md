@@ -6,7 +6,7 @@ When a streaming request waits several seconds for its first reply, would one mo
 
 | At a glance | Summary |
 | --- | --- |
-| **Course deliverables** | [5-page Final Report PDF](deliverables/integrated/124090902_Final_Report.pdf) · [3:57 Demo MP4](deliverables/integrated/124090902_Demo.mp4) · [English SRT](deliverables/integrated/124090902_Demo.srt) |
+| **Course deliverables** | Five-page report and 3:57 demo stored in the course folder. [Evidence and replay guide](docs/integrated-review.md) |
 | **Evidence scale** | **1,013 trials / 405,744 requests** (935 Kubernetes, 30 loopback, 48 local Qwen2.5-0.5B) |
 | **Headline findings** | +1 Pod adds **329.6** timely replies in burst vs. **3.2** under provider limit · Shared FIFO cuts `>10 s` waits **118 → 0** (`6.31% → 5.63%` timely) · On Qwen long outputs, a 2nd gateway moves wait upstream (**683 → <1 ms** queue, **37 → 702 ms** upstream, client p95 flat at **704 ms**) |
 | **Offline check** | `uv sync --locked && uv run --locked pytest -q && uv run --locked python -m experiments.verify` |
@@ -14,7 +14,7 @@ When a streaming request waits several seconds for its first reply, would one mo
 ## Integrated review
 
 > [!IMPORTANT]
-> For course submission, use only the final-report PDF and demo MP4 in `deliverables/integrated/`. Its SRT provides optional captions. Files directly under `deliverables/` archive the earlier queue study.
+> The final PDF and MP4 are in the course folder under `Final Project/output/Submission/`. Optional captions are in `Final Project/output/Final_review/`. Files directly under `deliverables/` archive the earlier queue study.
 
 The [evidence guide](docs/integrated-review.md) maps every report and video claim to the measurements and explains the modeled EC2 cost windows.
 
