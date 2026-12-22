@@ -1,6 +1,6 @@
 # Reading the experiments
 
-The final report, demo and optional English captions are kept in the course folder. The first three minutes of the demo show live tests and an archived queue comparison. The closing minute covers a capacity sweep and real text generation.
+The final report, demo and optional English captions are kept in the course folder. The 4:38 demo distinguishes recorded comparisons from a normal-speed local K3s experiment. It also shows two scale-in tests, archived Qwen and EC2 measurements, and offline verification.
 
 ## Trace a claim
 
@@ -18,14 +18,17 @@ In the Qwen trials the [driver](../experiments/model.py) assigns each request ro
 
 ## Follow the recording
 
-Run `uv run --locked python -m experiments.console`. At [the panel](http://127.0.0.1:14163/) choose a replay and press **Play** or focus the timeline and use the arrow keys. Each replay opens at its final observation. Times in the panel start at the beginning of the selected trial. Samples are ordered by elapsed time in each lane. The video shows samples as they reached the recorder, so individual frames can differ slightly.
+Run `uv run --locked python -m experiments.console`. At [the panel](http://127.0.0.1:14163/) choose a replay and press **Play** or focus the timeline and use the arrow keys. Each replay opens at its final observation. Times in the panel start at the beginning of the selected trial. Samples are ordered by elapsed time in each lane. The times in the first column are video offsets. Times in the console are relative to the selected experiment.
 
 | Video | Source | Check |
 | --- | --- | --- |
-| 0:34 | [Still limited](../deliverables/integrated/recordings/limited/) | Seed 4702. Each lane received 263 requests and rejected 63. Adaptive with Pod queues served 17 on time, versus 15 with FIFO. |
-| 1:11 | [Recovery](../deliverables/integrated/recordings/recovery/) | Seed 4702. At 19 s compare the oldest Pod's queue to the newly used Pods. Each lane received 789 arrivals. |
-| 2:06 | [Scale in](../deliverables/integrated/recordings/drain.jsonl) | The main lab scaled down from two Pods. All 40 streams finished, including 20 on the retiring Pod. No randomized arrivals. |
-| 2:21 | Archived comparisons | Local and EC2 seed pairs 4501–4505, capacity seeds 4601–4605 and 4901–4910, then long outputs 5301–5303. |
+| 0:37 | [Still limited](../deliverables/integrated/recordings/limited/) | Replay, seed 4702. Each lane received 263 requests and rejected 63. Adaptive with Pod queues served 17 on time, versus 15 with FIFO. |
+| 1:00 | [Recovery](../deliverables/integrated/recordings/recovery/) | Replay, seed 4702. At 19 s the Confirmed rows show 54 versus 13 waiting. At 29.78 s the Pod-queue lane requests scale-in. Final timely counts in display order are 516, 539, 516 and 511 per 789 arrivals. |
+| 1:44 | Live K3s screen capture | Continuing limit, seed 4700 at normal speed. Each lane rejected 63 or 64 requests. |
+| 2:14 | [Scale-in test](../experiments/drain.py) | Both the CLI and browser runs delivered all 40 accepted streams, including 20 on the retiring Pod. The [older drain replay](../deliverables/integrated/recordings/drain.jsonl) is a separate run. |
+| 2:41 | [K3s trial explorer](../results/explorer.html) | Seed 4301. Compare recovery and a continuing limit. |
+| 3:02 | [Model and placement explorer](../results/p2/explorer.html) | Qwen long outputs with seed 5201, followed by EC2 placement under a continuing limit. The summary uses the separate long-output repeat, seeds 5301–5303. |
+| 4:04 | [Verification](../experiments/verify.py) | Check the saved experiments and explain the limits of each comparison. |
 
 Live traffic uses seed 4700. Follow the [lab setup](../README.md) and rebuild with `./lab.sh study-up` before starting a fresh run. The timeline pauses the view only. **Stop arrivals** drains accepted requests. The scale-in preset admits a single batch and completes on its own. Losing the feed leaves the last observation marked disconnected. Replays require an explicit selection. The [queue notes](queue-study.md) describe isolation and the older archive.
 

@@ -6,7 +6,7 @@ When a streaming request waits several seconds for its first reply, would one mo
 
 | At a glance | Summary |
 | --- | --- |
-| **Course deliverables** | Five-page report and 3:57 demo stored in the course folder. [Evidence and replay guide](docs/integrated-review.md) |
+| **Course deliverables** | Five-page report and 4:38 demo stored in the course folder. [Evidence and replay guide](docs/integrated-review.md) |
 | **Evidence scale** | **1,013 trials / 405,744 requests** (935 Kubernetes, 30 loopback, 48 local Qwen2.5-0.5B) |
 | **Headline findings** | +1 Pod adds **329.6** timely replies in burst vs. **3.2** under provider limit · Shared FIFO cuts `>10 s` waits **118 → 0** (`6.31% → 5.63%` timely) · On Qwen long outputs, a 2nd gateway moves wait upstream (**683 → <1 ms** queue, **37 → 702 ms** upstream, client p95 flat at **704 ms**) |
 | **Offline check** | `uv sync --locked && uv run --locked pytest -q && uv run --locked python -m experiments.verify` |
@@ -46,7 +46,7 @@ Run `uv run --locked python -m experiments.verify` to check archived evidence wi
 
 ## Queue placement study
 
-The earlier [queue study report](deliverables/124090902_Final_Report.pdf), [demo](deliverables/124090902_Demo.mp4) and [captions](deliverables/124090902_Demo.srt) remain available for comparison. Both demonstration seeds (4701 and 4702) are excluded from the study totals.
+The earlier [queue study report](deliverables/124090902_Final_Report.pdf), [demo](deliverables/124090902_Demo.mp4) and [captions](deliverables/124090902_Demo.srt) remain available for comparison. The demonstration seeds (4700, 4701 and 4702) are excluded from the study totals.
 
 The same 68-request admission limit applies to all fixed-budget lanes. Local routing sends each arrival directly to the least loaded Ready Pod, where the gateway waits for a slot. Shared FIFO reserves a free slot before forwarding the oldest waiting request. This is an experiment in the **runner**, with one queue per deployment. It does not change the normal Kubernetes Service into a distributed queue. Neither mode migrates active streams.
 
